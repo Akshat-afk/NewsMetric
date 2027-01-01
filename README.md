@@ -82,9 +82,3 @@ pytest
 The notebooks in `testing/` are the original experiments. The package replaces them: the first ranker put 9 cricket articles in its top 10, because its "events" were whole topics.
 
 The Archivo typeface in `newsmetric/static/fonts` is under the SIL Open Font License.
-
-## Contact
-
-- Akshat Bhadani: e22cseu1417@bennett.edu.in
-- Satvik Karan: e22cseu1332@bennett.edu.in
-- Sargam Tyagi: e22cseu1583@bennett.edu.in
