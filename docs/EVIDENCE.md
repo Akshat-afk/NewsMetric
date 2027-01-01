@@ -122,9 +122,27 @@ What helped most: comparing four candidate sentences, translating Arabic piece b
 
 ## 9. Is the under-reported list right?
 
-Flagging by severity words gave 33 stories, and about half were nonsense, such as a feud over Christmas decorations. With plain facts instead (10 deaths or a named kind of catastrophe), 8 were flagged and 7 were grave. The eighth, a winter storm in Japan credited with a typhoon season's deaths, led to a fix. The list on 1 January 2027 opened with Ebola passing 7,000 deaths in DR Congo, found at 1 of 78 outlets.
+Flagging by severity words gave 33 stories, and about half were nonsense, such as a feud over Christmas decorations. With plain facts instead (10 deaths or a named kind of catastrophe), 8 were flagged and 7 were grave. The eighth, a winter storm in Japan credited with a typhoon season's deaths, led to a fix. That test asked the wrong question.
 
-"We found it at no outlet in Europe" is about the feeds read here, not about every newsroom in Europe.
+**Correction.** This section used to say that Ebola passing 7,000 deaths in DR Congo was "found at 1 of 78 outlets" on 1 January 2027. That was false. Google News showed 74 outlets, and five of them are outlets this app reads. They had reported it on 26 December, five days earlier.
+
+How the mistake was made: the app looked back 72 hours, so a late follow-up looked like a story nobody had. The check "7 of 8 were grave" only asked whether the stories were serious, never whether they were under-reported. Of the seven stories shown that day, four were widely reported (Ebola 74 outlets, the attacks on Riyadh 77, beheadings in Mozambique 60, a stampede in Nigeria 47), cholera in Mozambique had 11, mostly one agency text, influenza in Mexico could not be settled, and only the arrests after the coup attempt in Benin (2) was right.
+
+**The new check** compares events, over 14 days of our own headlines and GDELT's worldwide list, and may answer "cannot tell". We tried it on those seven stories with 20 GDELT files (17 MB), about 1% of the 14 days:
+
+| Story | Answer with 1% of the data | Separate reports found |
+| --- | --- | --- |
+| Ebola, DR Congo | Widely reported | 17 |
+| Attacks on Riyadh | Widely reported | 59, some about other attacks |
+| Stampede, Nigeria | Widely reported | 13 |
+| Beheadings, Mozambique | Cannot tell | 4 |
+| Cholera, Mozambique | Cannot tell | 2 |
+| Coup arrests, Benin | Cannot tell | 2 |
+| Influenza, Mexico | Cannot tell | 0 |
+
+So none of the false claims would be shown. But neither would the true one: "few reports found" needs nearly all the data, and has only been tested with made-up headlines. The check also missed "ébola" in Spanish until a test caught it. GDELT itself does not see everything.
+
+The list stays hidden, on the page and in the API, until 30 claims from 5 days have been checked by hand and 9 in 10 were right. So far 0 have been.
 
 ## 10. Does the ranking see what will last?
 
@@ -145,7 +163,60 @@ In simulations, random outcomes got a new version accepted in 1 of 100 tries. Wh
 - A refresh takes 5 to 35 seconds, depending on how many feeds are slow. The first one also translates about 700 articles, which takes two to three minutes in the background. One laptop sent about 4,300 digests a second to 8 connections on the same machine, which leaves out the network.
 - Vote and open floods from one address are cut off. A database from the previous version upgrades in place, checked on a copy.
 
+## 12. Does an outside list of events agree?
+
+Until now one AI wrote the rules, the ratings and the tests. Wikipedia's editors list the day's events by hand, so they are an exam we do not write ourselves.
+
+- **Matching.** An event and a headline match when their meaning is close enough (0.65). That number was chosen on 14 events. On 36 other events, from 29 and 30 December, it found 10 matches: 8 right and 2 about the next step of the same story. It missed 4. So the results are a little too low.
+- **First day.** 1 January: 0 of 4 events in our top 20, and 1 further down. Not settled: the list was read early in the day and will grow.
+- **With 31 December added:** 5 of 15 in our top 20, 4 of 15 with the rules before the changes below, 2 of 15 in Google's World page. The Google page was saved half an hour earlier. These days were also used to find the mistakes, so this is not a test.
+- No earlier day was filled in, because the app did not rank on it. Ten settled days are needed.
+- The app read Wikipedia under a name that looked like a browser and was refused. Wikipedia's rules ask for an honest name and a way to reach the operator. The app now reads nothing from it until the operator sets one.
+
+## 13. Did the ranking rules get better?
+
+The known mistakes of 1 January were used to write the new rules, so this shows that the causes were found, not that the ranking is better.
+
+Ranks are places in the list of about 580 stories that the app keeps, from the same news with the old and the new code.
+
+| Story | Rank before | Rank after |
+| --- | --- | --- |
+| Former president of Panama sentenced to 10 years | 275 | 67 |
+| Tourist drowned in Australia | 22 | 81 |
+| Former minister doubts the 9/11 attacks | 41 | Too low to be kept |
+| New year fireworks | 25 | 270 |
+| South Africa and Rwanda removed from a trade deal | 62 | 20 |
+
+- **Agreement with the ratings:** 0.898 on held-out events (0.895 before), 0.904 on tuning events (0.902). Within topics nothing changed: 0.735 held out.
+- **Death tolls:** 41 events with a toll, none changed.
+- **Trivial stories in the top 20,** on news fetched half an hour later: 1 before (a footballer's boat accident), 0 after. Most of those stories were the same as before, so this is not a test either.
+- **Topics:** right for 69.3% of 1,340 articles from outlets not used for learning, before and after. The first rules made it slightly worse (69.1%), because newsrooms file trade laws under business. The smoking law is now politics and the fireworks are culture. This measure is stricter than the one that gave 76% below.
+- **Found in review:** the first version of the "one person" rule matched "national", "student" and "driver" anywhere, so "National power grid collapses" counted as one person's story. All tests had passed. Those words now count only next to what happened to that person, and ten such headlines are tests.
+- **Missed:** the plan wanted the Panama story near the top 50. It is 67th, and was 70th on news fetched half an hour later.
+- A small trained model was not tried. First we need ten days to see whether the rules are enough.
+
+## 14. May a public site use these feeds?
+
+We opened the terms of all 79 outlets where they opened normally. [The full list](TERMS.md) has the page and a note for each.
+
+| Terms | Outlets | Feeds |
+| --- | --- | --- |
+| Allowed, with conditions | 7 | 18 |
+| Personal use only | 16 | 30 |
+| Forbidden | 21 | 30 |
+| Unclear: refused to open, not found, or silent | 35 | 46 |
+
+| Feeds used | Outlets | Stories on 1 January | Wikipedia's 15 events in the top 20 |
+| --- | --- | --- | --- |
+| All, on your own computer | 79 | 1,280 | 5 |
+| Without "personal only" and "forbidden" | 42 | 619 | 3 |
+| Only "allowed" | 7 | 85 | 2 |
+
+With only the allowed outlets this is no longer a world news service: 7 outlets, and only the BBC covers general news.
+
 ## What did not work
+
+- **"Under-reported", first version.** Most of its claims were false. See section 9.
 
 - **Hand-written topic scores alone.** On hidden newsrooms they did worse than counting outlets (0.628 against 0.653). Adding learned newsroom interest at 20% brought them to 0.696.
 - **More weight on newsrooms in the world ranking.** 20% predicted editors better but agreed less with the ratings (0.860 on held-out events, from 0.895). It stays at about 10%.
@@ -169,6 +240,7 @@ In simulations, random outcomes got a new version accepted in 1 of 100 tries. Wh
 
 ## What to measure next
 
+0. Wikipedia's list against our top 20, for ten settled days. Tune on the first five, test on the last five.
 1. Ratings by people. At least three raters for 200 events, from several days.
 2. Real readers. Show some the page with learning and some without, and compare how many come back after two weeks.
 3. The same tables after 30 days of news. `newsmetric history` shows every attempt.

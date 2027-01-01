@@ -48,6 +48,17 @@ CREATE TABLE IF NOT EXISTS story_days (
   parts TEXT NOT NULL, outlets INTEGER NOT NULL, reports INTEGER NOT NULL, regions INTEGER NOT NULL, version INTEGER NOT NULL,
   vector BLOB, judged INTEGER NOT NULL DEFAULT 0, later INTEGER,
   PRIMARY KEY (day, story_id));
+CREATE TABLE IF NOT EXISTS outside (
+  key TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL, site TEXT NOT NULL, lang TEXT NOT NULL, published REAL NOT NULL,
+  kinds TEXT NOT NULL, places TEXT NOT NULL, sites INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS outside_published ON outside (published);
+CREATE TABLE IF NOT EXISTS outside_files (name TEXT PRIMARY KEY, bytes INTEGER NOT NULL, read_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS outside_sites (site TEXT PRIMARY KEY, seen REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS claims (
+  story_id TEXT PRIMARY KEY, day TEXT NOT NULL, body TEXT NOT NULL, made REAL NOT NULL, correct INTEGER);
+CREATE TABLE IF NOT EXISTS front_pages (day TEXT PRIMARY KEY, at REAL NOT NULL, stories TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS exams (day TEXT PRIMARY KEY, at REAL NOT NULL, final INTEGER NOT NULL, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS exam_rivals (day TEXT NOT NULL, name TEXT NOT NULL, titles TEXT NOT NULL, PRIMARY KEY (day, name));
 CREATE TABLE IF NOT EXISTS active (id INTEGER PRIMARY KEY CHECK (id = 1), version INTEGER NOT NULL, since REAL NOT NULL, why TEXT NOT NULL);
 """
 _ADDED = [("articles", "lang", "TEXT NOT NULL DEFAULT 'en'")]
@@ -233,6 +244,100 @@ class Store:
             # A story is forgotten 30 days after its last change.
             db.execute("DELETE FROM developments WHERE story_id IN (SELECT story_id FROM developments GROUP BY story_id "
                        "HAVING max(noted) < ?)", (now - KEEP_DAYS * 86400,))
+
+    # --- proof for claims that a story is under-reported ---
+
+    def headlines(self, since: float) -> list[tuple]:
+        """(outlet, title, url, published) of everything our own outlets published after `since`, archive included."""
+        with self._db() as db:
+            return db.execute("SELECT outlet, title, url, published FROM articles WHERE published >= ? UNION "
+                              "SELECT outlet, title, url, published FROM archive WHERE published >= ?", (since, since)).fetchall()
+
+    def save_outside(self, name: str, rows: list[dict], sites: set, size: int, now: float) -> None:
+        """One file of headlines from elsewhere. Headlines are kept as long as a claim looks back, plus a week."""
+        with self._db() as db:
+            db.executemany("INSERT INTO outside VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (key) DO UPDATE SET "
+                           "sites = sites + excluded.sites, published = min(published, excluded.published)",
+                           [(r["key"], r["title"], r["url"], r["site"], r["lang"], r["published"], json.dumps(r["kinds"]),
+                             json.dumps(r["places"]), len(r["sites"])) for r in rows])
+            db.executemany("INSERT INTO outside_sites VALUES (?, ?) ON CONFLICT (site) DO UPDATE SET seen = excluded.seen", [(s, now) for s in sites])
+            db.execute("INSERT OR REPLACE INTO outside_files VALUES (?, ?, ?)", (name, size, now))
+            old = now - 21 * 86400
+            db.execute("DELETE FROM outside WHERE published < ?", (old,))
+            db.execute("DELETE FROM outside_files WHERE name < ?", (time.strftime("%Y%m%d%H%M%S", time.gmtime(old)),))
+            db.execute("DELETE FROM outside_sites WHERE seen < ?", (old,))
+
+    def outside_files(self) -> set[str]:
+        with self._db() as db:
+            return {n for n, in db.execute("SELECT name FROM outside_files")}
+
+    def outside_sites(self) -> int:
+        with self._db() as db:
+            return db.execute("SELECT count(*) FROM outside_sites").fetchone()[0]
+
+    def outside_headlines(self, since: float) -> list[dict]:
+        with self._db() as db:
+            rows = db.execute("SELECT title, url, site, lang, published, kinds, places, sites FROM outside WHERE published >= ? "
+                              "ORDER BY published", (since,)).fetchall()
+        return [{"title": t, "url": u, "site": s, "lang": g, "published": p, "kinds": set(json.loads(k)), "places": set(json.loads(c)), "sites": n}
+                for t, u, s, g, p, k, c, n in rows]
+
+    def save_claims(self, claims: list[dict], now: float) -> None:
+        """Every claim as it was first made. A later refresh may not improve it after the fact."""
+        day = time.strftime("%Y-%m-%d", time.gmtime(now))
+        with self._db() as db:
+            db.executemany("INSERT OR IGNORE INTO claims VALUES (?, ?, ?, ?, NULL)",
+                           [(c["id"], day, json.dumps(c, ensure_ascii=False), now) for c in claims])
+            db.execute("DELETE FROM claims WHERE made < ?", (now - KEEP_HISTORY_DAYS * 86400,))
+
+    def claims(self) -> list[dict]:
+        """Newest first. `correct` is None until someone has checked the claim by hand."""
+        with self._db() as db:
+            return [{**json.loads(b), "day": d, "correct": None if c is None else bool(c)}
+                    for d, b, c in db.execute("SELECT day, body, correct FROM claims ORDER BY made DESC, story_id")]
+
+    def judge_claim(self, story_id: str, correct: bool) -> bool:
+        with self._db() as db:
+            return db.execute("UPDATE claims SET correct = ? WHERE story_id = ?", (int(correct), story_id)).rowcount > 0
+
+    # --- the daily exam ---
+
+    def save_front_page(self, day: str, stories: list[dict], now: float) -> None:
+        """What the app showed last on a day. Only ever written for today."""
+        with self._db() as db:
+            db.execute("INSERT OR REPLACE INTO front_pages VALUES (?, ?, ?)", (day, now, json.dumps(stories, ensure_ascii=False)))
+            db.execute("DELETE FROM front_pages WHERE at < ?", (now - KEEP_HISTORY_DAYS * 86400,))
+
+    def front_page(self, day: str) -> list[dict] | None:
+        with self._db() as db:
+            row = db.execute("SELECT stories FROM front_pages WHERE day = ?", (day,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def front_page_days(self) -> list[str]:
+        with self._db() as db:
+            return [d for d, in db.execute("SELECT day FROM front_pages ORDER BY day")]
+
+    def titles_of_day(self, day: str) -> list[str]:
+        """Every headline the app ranked that day."""
+        with self._db() as db:
+            return [t for t, in db.execute("SELECT title FROM story_days WHERE day = ? ORDER BY score DESC", (day,))]
+
+    def save_exam(self, day: str, body: dict, final: bool, now: float) -> None:
+        with self._db() as db:
+            db.execute("INSERT OR REPLACE INTO exams VALUES (?, ?, ?, ?)", (day, now, int(final), json.dumps(body, ensure_ascii=False)))
+
+    def exams(self) -> list[dict]:
+        """Newest day first."""
+        with self._db() as db:
+            return [{"day": d, "at": at, "final": bool(f), **json.loads(b)} for d, at, f, b in db.execute("SELECT day, at, final, body FROM exams ORDER BY day DESC")]
+
+    def save_rival(self, day: str, name: str, titles: list[str]) -> None:
+        with self._db() as db:
+            db.execute("INSERT OR REPLACE INTO exam_rivals VALUES (?, ?, ?)", (day, name, json.dumps(titles, ensure_ascii=False)))
+
+    def rivals(self, day: str) -> dict:
+        with self._db() as db:
+            return {n: json.loads(t) for n, t in db.execute("SELECT name, titles FROM exam_rivals WHERE day = ?", (day,))}
 
     # --- what the ranking learns from ---
 

@@ -52,6 +52,22 @@ function drawTrack(track) {
       el("ul", { className: "gates" }, ...d.top_stories.map((s) => el("li", { "data-passed": s.lasted }, el("b", {}, s.lasted ? "Lasted:" : "Faded:"), ` ${s.title}`)))))));
 }
 
+/** Volunteers pick the events, so this is an exam the app did not write. */
+function drawExam(exam) {
+  const rule = "Volunteers list each day’s events on Wikipedia by hand. We count how many were in our top 20.";
+  $("exam-now").textContent = exam.settled
+    ? `${rule} Over ${exam.settled} ${exam.settled === 1 ? "day" : "days"}: ${exam.hits} of ${exam.events}. Anywhere in our ranking: ${exam.in_app}.`
+    : `${rule} A day counts two days after it ends, when the list has settled. No day has counted yet.`;
+  $("exam").replaceChildren(...exam.days.slice(0, 14).map((d) => el("li", { className: "attempt" },
+    el("h3", {}, `${date(Date.parse(d.day) / 1000)}: ${d.hits} of ${d.total} in our top 20${d.final ? "" : " so far"}`),
+    el("p", { className: "note" }, `Anywhere in our ranking: ${d.in_app}.`
+      + Object.entries(d.rivals).map(([name, r]) => ` ${name}: ${r.hits} in ${r.of} headlines.`).join("")),
+    el("details", {}, el("summary", {}, "See the events"),
+      el("ul", { className: "gates" }, ...d.events.map((e) => el("li", { "data-passed": e.rank !== null },
+        el("b", {}, e.rank !== null ? `Number ${e.rank}:` : e.in_app ? "Too low:" : "Not found:"), ` ${e.text}`))),
+      el("p", { className: "note" }, "Text from ", el("a", { href: d.page, target: "_blank", rel: "noopener noreferrer" }, "Wikipedia’s current events"), ", under CC BY-SA 4.0. Matching is automatic and misses some.")))));
+}
+
 export async function drawEvolution(topics) {
   const box = $("attempts");
   box.replaceChildren(el("li", {}, "Loading"));
@@ -60,6 +76,7 @@ export async function drawEvolution(topics) {
     if (!response.ok) throw new Error(response.status);
     const history = await response.json();
     drawTrack(history.track);
+    drawExam(history.exam);
     const weights = { 1: history.starting_weights, ...Object.fromEntries(history.attempts.map((a) => [a.version, a.weights])) };
     $("evolution-now").textContent = `Version ${history.active.version} is in use. It learns from ${history.examples.events.toLocaleString()} recent events and tries to improve once a day.`;
     box.replaceChildren(...history.attempts.map((a) => attempt(a, weights[a.parent], a.version === history.active.version, topics)),

@@ -4,6 +4,7 @@ import calendar
 import hashlib
 import json
 import logging
+import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -32,7 +33,12 @@ _NOT_NEWS = re.compile(
     r"promo codes?|coupons?|coupon codes?|bonus bets|betting preview|odds, (?:picks?|predictions?|line)|"
     r"(?:price of (?:gasoline|petrol|the dollar|diesel)|(?:dollar|euro|gasoline|petrol) (?:price|exchange rate)?) ?today|(?:gasoline|petrol|dollar) price in .*(?:today|this \w+ \d+\w*)|weather forecast (?:in|for)|"
     r"top headlines in|today in \w+ history)\b"
-    r"|^preview\b",
+    r"|^preview\b"
+    # pages that are made anew every day: a listing, "today" and the date, such as "Earthquake in Colombia today, Friday, January 1"
+    r"|^(?=.*\b(?:earthquakes?|tremors?|temblor|sismos?|seism\w*|dollar|d[oó]lar|euro|bitcoin|ethereum|quot\w+|prices?|precio|cotizaci[oó]n|games|partidos|weather|clima|dividend)\b)"
+    r"(?=.*\b(?:today|hoy)\b)(?=.*(?:\b(?:january|february|march|april|may|june|july|august|september|october|november|december) \d|"
+    r"\d(?:st|nd|rd|th)? (?:january|february|march|april|may|june|july|august|september|october|november|december)|"
+    r"\d de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)))",
     re.I,
 )
 _NOT_NEWS_PATH = re.compile(
@@ -56,6 +62,18 @@ class Article:
 
 def load_sources(path=None) -> list[dict]:
     return json.loads(Path(path or Path(__file__).with_name("sources.json")).read_text("utf-8"))
+
+
+def public_mode() -> str:
+    """"" for one person's own computer, "1" for a public site, "strict" for a public site that only uses what is clearly allowed."""
+    value = os.environ.get("NEWSMETRIC_PUBLIC", "").strip().lower()
+    return "strict" if value == "strict" else "1" if value in ("1", "true", "yes", "on") else ""
+
+
+def permitted(sources: list[dict]) -> list[dict]:
+    """The feeds whose terms, as listed in docs/TERMS.md, let this kind of site use them. All of them on your own computer."""
+    barred = {"": set(), "1": {"personal only", "forbidden"}, "strict": {"personal only", "forbidden", "unclear"}}[public_mode()]
+    return [s for s in sources if s.get("terms", "unclear") not in barred]
 
 
 def canonical_url(url: str) -> str | None:

@@ -21,6 +21,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from .exam import results as exam_results
 from .hindsight import DAY, start_of, track_record, window
 from .pipeline import refresh
 from .store import Store
@@ -79,7 +80,7 @@ def card(story: dict) -> dict:
         **{k: story[k] for k in ("id", "title", "summary", "topic", "interests", "score", "countries", "touches",
                                  "outlet_count", "report_count", "regions", "first", "updated")},
         "field": story["field"]["score"], "severity": part["severity"]["level"], "url": story["sources"][0]["url"],
-        "blind_spot": story["blind_spot"], "language": story["sources"][0].get("language"),
+        "language": story["sources"][0].get("language"),
         "changes": [{k: d[k] for k in ("at", "kind", "value", "text") if k in d} for d in story["developments"]],
         "bar": bar(story["parts"]), "field_bar": bar(story["field"]["parts"]), "why": reasons[:3],
     }
@@ -99,12 +100,14 @@ class Digests:
         with self.lock:
             if stamp != self.stamp:
                 digest = self.store.digest()
-                self.stories = {s["id"]: s for s in [*digest["stories"], *digest.get("under_reported", [])]}
+                self.stories = {s["id"]: s for s in digest["stories"]}
                 try:
-                    cards, hidden = ([card(s) for s in digest[name]] for name in ("stories", "under_reported"))
+                    cards = [card(s) for s in digest["stories"]]
                 except (KeyError, IndexError):  # written by an older version; the next refresh replaces it
                     return False
-                self.body = json.dumps({**digest, "stories": cards, "under_reported": hidden}, ensure_ascii=False, separators=(",", ":")).encode()
+                ready = digest.get("under_reported_ready", False)  # a digest saved by an older version has no proof for its claims
+                self.body = json.dumps({**digest, "stories": cards, "under_reported_ready": ready,
+                                        "under_reported": digest["under_reported"] if ready else []}, ensure_ascii=False, separators=(",", ":")).encode()
                 self.packed = gzip.compress(self.body, 6)
                 self.stamp = stamp
         return True
@@ -196,10 +199,10 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
         digests.load()
         if track["stamp"] != digests.stamp or not track["body"]:  # changes only with a refresh
             days = store.unjudged_days()
-            track.update(stamp=digests.stamp, body={**track_record(store.judged_scores()),
+            track.update(stamp=digests.stamp, exam=exam_results(store.exams()), body={**track_record(store.judged_scores()),
                                                     "since": start_of(days[0]) if days else None,
                                                     "next": window(days[0])[1] if days else time.time() + 8 * DAY})
-        return {**store.history(), "track": track["body"]}
+        return {**store.history(), "track": track["body"], "exam": track["exam"]}
 
     @app.get("/healthz")
     def health():

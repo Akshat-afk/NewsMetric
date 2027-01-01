@@ -68,14 +68,13 @@ def test_only_new_events_reported_by_two_outlets_are_developments():
 NOW = 100 * HOUR
 
 
-def spot(*articles, reports=1, others=()):
-    return blindspots.blind_spot(articles[0].title, list(articles), list(others), reports, NOW)
+def spot(*articles, reports=1):
+    return blindspots.blind_spot(articles[0].title, list(articles), reports, NOW)
 
 
-def test_grave_and_unnoticed_is_flagged_with_the_places_that_missed_it():
+def test_grave_and_unnoticed_is_flagged():
     found = spot(article("A", "Ebola outbreak passes 7,000 deaths in DR Congo", 80, region="Middle East & Africa"))
     assert found["reason"] == "7,000 deaths reported"
-    assert "Europe" in found["missing"] and "Middle East & Africa" not in found["missing"]
     assert spot(article("A", "Cholera outbreak spreads in northern Mozambique", 80))
 
 

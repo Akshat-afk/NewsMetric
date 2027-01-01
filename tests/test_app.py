@@ -170,14 +170,24 @@ def test_history_keeps_what_is_needed_to_judge_a_ranking_later(site, monkeypatch
         assert "summary" not in [c[1] for c in db.execute("PRAGMA table_info(archive)")]
 
 
-def test_grave_news_few_reported_has_its_own_list_and_stays_out_of_the_ranking(site):
+def test_under_reported_is_hidden_until_its_claims_were_checked(site, monkeypatch):
     client, store, feeds = site
     feeds["articles"] = [*news(), make(8, "Ebola outbreak passes 7,000 deaths in DR Congo", "UN News", age_hours=40)]
+    monkeypatch.setenv("NEWSMETRIC_GDELT", "1")
+    monkeypatch.setattr(pipeline, "keep_up", lambda store, now: None)
     pipeline.refresh(store, [{}])
     digest = client.get("/api/digest").json()
-    assert [s["title"] for s in digest["under_reported"]] == ["Ebola outbreak passes 7,000 deaths in DR Congo"]
-    assert all("Ebola" not in s["title"] for s in digest["stories"])  # older than a day
-    assert client.get(f"/api/stories/{digest['under_reported'][0]['id']}").status_code == 200
+    assert digest["under_reported"] == [] and not digest["under_reported_ready"]
+    assert all("blind_spot" not in s and "Ebola" not in s["title"] for s in digest["stories"])
+    assert store.claims() == []  # no history of 14 days, so nothing may be claimed
+
+    claim = {"id": "c", "title": "A claim", "url": "https://a.test", "reason": "x", "separate": 1, "carried": 1, "sites": 9, "days": 14, "reports": []}
+    monkeypatch.setattr(pipeline, "find_claims", lambda *_: ([claim], {"answers": {pipeline.FEW: 1}, "why_not": ""}))
+    pipeline.refresh(store, [{}])
+    assert client.get("/api/digest").json()["under_reported"] == [] and len(store.claims()) == 1
+    monkeypatch.setattr(pipeline, "hand_check", lambda claims: {"passed": True})
+    pipeline.refresh(store, [{}])
+    assert [c["title"] for c in client.get("/api/digest").json()["under_reported"]] == ["A claim"]
 
 
 def test_a_returning_reader_gets_the_new_toll(site):
@@ -197,3 +207,12 @@ def test_the_public_record_is_there_before_the_first_result(site):
     pipeline.refresh(store, [{}])
     track = client.get("/api/evolution").json()["track"]
     assert track["judged"] == 0 and track["next"] > time.time()
+
+
+def test_public_mode_hides_what_was_saved_from_outlets_that_do_not_allow_it(site, monkeypatch):
+    client, store, _ = site
+    pipeline.refresh(store, [{}])
+    monkeypatch.setenv("NEWSMETRIC_PUBLIC", "strict")
+    pipeline.refresh(store, [{}])
+    outlets = {source["outlet"] for s in client.get("/api/digest").json()["stories"] for source in client.get(f"/api/stories/{s['id']}").json()["sources"]}
+    assert outlets <= {"BBC", "TechCrunch", "Variety", "Rolling Stone", "The Verge", "ScienceDaily", "NASA"}

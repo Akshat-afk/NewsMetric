@@ -10,16 +10,21 @@ from dataclasses import replace
 import numpy as np
 
 from .blindspots import FEW_REPORTS, blind_spot, drop_side_stories, grave
+from .claims import FEW, find_claims, hand_check
 from .copies import count_reports
 from .embed import embed
 from .events import WINDOW_HOURS, group_events, group_stories, story_closeness
-from .feeds import fetch_all, is_news, load_sources
+from .exam import TOP as EXAM_TOP
+from .exam import hold_exams
+from .feeds import fetch_all, is_news, load_sources, permitted, public_mode
 from .fields import FIELD_TOPICS, score_field
 from .hindsight import judge_days
 from .interests import CATALOGUE, interests_in
 from .learn import build_examples, evolve
 from .memory import KEEP_PER_STORY, observe, update
 from .model import Model
+from .outside import enabled as gdelt_enabled
+from .outside import keep_up
 from .places import COUNTRY_NAMES, countries_in
 from .scoring import NAMES, TOPIC_FACTOR, agreed_toll, contributions, death_toll, headline_strength, score_event
 from .store import Store
@@ -85,10 +90,10 @@ def build_digest(articles: list, vectors: np.ndarray, old_story_ids: list, statu
         "outlets": outlets_ok,
         "outlets_failed": sorted({s["outlet"] for s in statuses if not s["ok"]} - set(outlets_ok)),
         "topics": {key: label for key, (label, _) in TOPICS.items()},
-        "places": COUNTRY_NAMES, "interests": CATALOGUE, "world_count": 0, "under_reported": [], "version": model.version,
+        "places": COUNTRY_NAMES, "interests": CATALOGUE, "world_count": 0, "under_reported": [], "under_reported_ready": False, "version": model.version,
     }
     if not articles:
-        return digest, {}, {"events": [], "topics": [], "parts": [], "stories": [], "learnt_from": {}, "observed": {}}
+        return digest, {}, {"events": [], "topics": [], "parts": [], "stories": [], "learnt_from": {}, "observed": {}, "candidates": []}
 
     texts = [article_text(a) for a in articles]
     events = group_events(texts, vectors, np.array([a.published for a in articles]))
@@ -161,23 +166,23 @@ def build_digest(articles: list, vectors: np.ndarray, old_story_ids: list, statu
             "parts": [{"key": k, "name": NAMES[k], "level": score.parts[k], "points": points[k],
                        "reason": score.reasons[k]} for k in NAMES if k in score.parts],
             "countries": score.countries, "touches": score.touches, "outlet_count": outlet_count,
-            "report_count": reports, "blind_spot": blind_spot(lead.title, groups[main], others, reports, now),
+            "report_count": reports, "blind_spot": blind_spot(lead.title, groups[main], reports, now),
             "sources": sources[:MAX_SOURCES], "related": related,
             "regions": len({a.region for a in groups[main]}),
             "first": min(a.published for a in groups[main]), "updated": max(a.published for a in groups[main]),
         })
     drop_side_stories(stories, story_closeness(centres, event_texts)[np.ix_(mains, mains)])
-    flagged = [s for s in stories if s["blind_spot"]]
+    candidates = [(s, groups[main]) for s, main in zip(stories, mains) if s["blind_spot"]]
     old = {s["id"] for s, main in zip(stories, mains) if not fresh[main]}
     stories = sorted((s for s in stories if s["id"] not in old), key=lambda s: -s["score"])
     digest["stories"] = trim(stories)
     digest["world_count"] = min(len(stories), MAX_STORIES)
-    severity = {s["id"]: next(p["level"] for p in s["parts"] if p["key"] == "severity") for s in flagged}
-    digest["under_reported"] = sorted(flagged, key=lambda s: (-severity[s["id"]], s["report_count"], s["id"]))[:MAX_UNDER_REPORTED]
-    kept = {s["id"] for s in [*digest["stories"], *digest["under_reported"]]}
+    severity = lambda s: next(p["level"] for p in s["parts"] if p["key"] == "severity")  # noqa: E731
+    candidates.sort(key=lambda c: (-severity(c[0]), c[0]["report_count"], c[0]["id"]))
+    kept = {s["id"] for s in digest["stories"]}
     return digest, story_ids, {"events": events, "topics": topics, "parts": [p for p in story_parts if p[0] in kept],
                                "learnt_from": {i: (inside if topic in FIELD_TOPICS else plain, v) for i, topic, plain, inside, v in story_parts},
-                               "stories": stories, "observed": observed}
+                               "stories": stories, "observed": observed, "candidates": candidates}
 
 
 def remember(store: Store, digest: dict, observed: dict, now: float) -> None:
@@ -188,8 +193,22 @@ def remember(store: Store, digest: dict, observed: dict, now: float) -> None:
         rows += [(story, line) for line in new]
         past.setdefault(story, []).extend(new)
     store.add_developments(rows, now)
-    for story in [*digest["stories"], *digest["under_reported"]]:
+    for story in digest["stories"]:
         story["developments"] = past[story["id"]][-KEEP_PER_STORY:]
+
+
+def under_reported(store: Store, digest: dict, candidates: list, now: float) -> None:
+    """Save the claims that hold, and put them in the digest only once enough earlier ones were confirmed by hand."""
+    if not gdelt_enabled():
+        return  # without the rest of the world the answer is always "cannot tell"
+    try:
+        claims, how = find_claims(store, candidates, now)
+        store.save_claims(claims, now)
+        log.info("Under-reported: %d of %d candidates hold. %s", how["answers"][FEW], sum(how["answers"].values()), how["why_not"])
+        if hand_check(store.claims())["passed"]:
+            digest["under_reported_ready"], digest["under_reported"] = True, claims[:MAX_UNDER_REPORTED]
+    except Exception:  # noqa: BLE001 - the ranking does not depend on it
+        log.exception("The check for under-reported news failed")
 
 
 def learn(store: Store, articles: list, vectors: np.ndarray, notes: dict, now: float) -> bool:
@@ -238,7 +257,7 @@ def refresh(store: Store, sources: list[dict] | None = None) -> dict:
     """Fetch, translate, group, score and save. Keeps the last digest if every feed fails."""
     started = time.time()
     memory, on = store.feed_memory(), enabled()
-    sources = [s for s in sources or load_sources() if s.get("lang", "en") in {"en", *on}]
+    sources = [s for s in permitted(sources or load_sources()) if s.get("lang", "en") in {"en", *on}]
     found, statuses = fetch_all(sources, memory)
     if not any(s["ok"] for s in statuses):
         raise RuntimeError("No feed could be reached. The previous digest was kept.")
@@ -253,12 +272,20 @@ def refresh(store: Store, sources: list[dict] | None = None) -> dict:
             if source.get("lang") in failed:
                 memory.pop(source["url"], None)  # or the feed would say "nothing new" next time
     store.save_feed_memory(memory)
-    return _rank(store, statuses, started)
+    if gdelt_enabled():
+        keep_up(store, time.time())
+    digest = _rank(store, statuses, started)
+    hold_exams(store, time.time())
+    return digest
 
 
 def _rank(store: Store, statuses: list[dict], started: float) -> dict:
     now = time.time()
     articles, vectors, old_ids = store.recent(now - WINDOW_HOURS * 3600)
+    if public_mode():  # articles saved before the switch was set
+        shown = {s["outlet"] for s in permitted(load_sources())}
+        kept = [i for i, a in enumerate(articles) if a.outlet in shown]
+        articles, vectors, old_ids = ([rows[i] for i in kept] for rows in (articles, vectors, old_ids))
     missing = [i for i, v in enumerate(vectors) if v is None]
     if missing:
         new = embed([article_text(articles[i]) for i in missing])
@@ -270,9 +297,12 @@ def _rank(store: Store, statuses: list[dict], started: float) -> dict:
     if now - store.last_attempt_at() >= LEARN_EVERY and learn(store, articles, matrix, notes, now):
         digest, story_ids, notes = build_digest(articles, matrix, old_ids, statuses, now, store.model())
     remember(store, digest, notes["observed"], now)
+    under_reported(store, digest, notes["candidates"], now)
     store.save_digest(digest, story_ids, drop_before=now - 2 * WINDOW_HOURS * 3600)
     store.save_story_parts(notes["parts"], now)
     store.save_story_day(notes["stories"], notes["learnt_from"], digest["version"], now)
+    store.save_front_page(time.strftime("%Y-%m-%d", time.gmtime(now)),
+                          [{"id": s["id"], "title": s["title"], "score": s["score"]} for s in digest["stories"][:EXAM_TOP]], now)
     if judged := judge_days(store, now):
         log.info("Looked back at %d day(s) to see which stories lasted", judged)
     log.info("Ranked %d stories from %d articles in %.1fs", len(digest["stories"]), len(articles), time.time() - started)

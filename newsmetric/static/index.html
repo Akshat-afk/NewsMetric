@@ -28,7 +28,7 @@
       <div class="views" role="group" aria-label="Which ranking to show">
         <button type="button" data-view="world" aria-pressed="true">For the world</button>
         <button type="button" data-view="mine" aria-pressed="false">For you</button>
-        <button type="button" data-view="missed" aria-pressed="false">Under-reported</button>
+        <button type="button" data-view="missed" data-needs-proof hidden aria-pressed="false">Under-reported</button>
       </div>
       <div class="mine" id="mine" hidden>
         <p id="answers"></p>
@@ -120,6 +120,11 @@
       <p id="track-now"></p>
       <ol class="attempts" id="track"></ol>
     </section>
+    <section aria-labelledby="h-exam">
+      <h2 id="h-exam">Do we have what Wikipedia’s editors list?</h2>
+      <p id="exam-now"></p>
+      <ol class="attempts" id="exam"></ol>
+    </section>
     <h2>Every change so far</h2>
     <p id="evolution-now"></p>
     <ol class="attempts" id="attempts"></ol>
@@ -141,7 +146,7 @@
           <dt>Knock-on effects</dt><dd>Does it touch the economy, energy, health, migration or security?</dd>
           <dt>Newsroom interest</dt><dd>Is it the kind of story that newsrooms in other regions pick up? The app learns this by itself.</dd>
         </dl>
-        <p>“Under-reported” lists events with at least 10 deaths, or a coup, famine, epidemic or mass abduction, that are at least six hours old and have three separate reports or fewer.</p>
+        <p data-needs-proof hidden>“Under-reported” lists events with at least 10 deaths, or a coup, famine, epidemic or mass abduction, of which we found fewer than six separate reports. We look through 14 days of our own headlines and of the GDELT list of news sites worldwide. If we cannot check all of that, we say nothing.</p>
         <p>Headlines in Spanish, French and Arabic are translated on our own computer. A translation that changes a number, names a new country or looks unsure is thrown away.</p>
         <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. In “For you”, every topic is judged on its own scale instead. The ranking makes mistakes. Use the buttons under a story to say when it does.</p>
         <p><a href="#evolution">See every change the ranking has made to itself</a></p>

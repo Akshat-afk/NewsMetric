@@ -1,7 +1,7 @@
 import time
 from email.utils import formatdate
 
-from newsmetric.feeds import is_news, canonical_url, load_sources, parse_feed
+from newsmetric.feeds import is_news, canonical_url, load_sources, parse_feed, permitted
 from newsmetric.text import clean_text
 
 SOURCE = {"outlet": "Test", "region": "Europe"}
@@ -60,3 +60,22 @@ def test_daily_price_listings_are_not_news_but_price_changes_are():
         assert not is_news(listing), listing
     for news in ("Petrol price in India hiked by 3 rupees", "The government raises the price of gasoline by 10.8%", "Dollar falls as oil prices jump"):
         assert is_news(news), news
+
+
+def test_pages_made_anew_every_day_are_not_news():
+    for title in ("Earthquake in Colombia TODAY, Friday, January 1: epicenter of the last earthquake", "Temblor en Chile hoy, viernes 1 de enero: epicentro y magnitud",
+                  "Bitcoin today: quotation and price of the BTC on Friday 1 January 2027"):
+        assert not is_news(title)
+    for title in ("Earthquake in Colombia kills 12", "The legal retirement age goes up to 67 years from today, 1 January", "Earthquake hits Japan today, 40 feared dead"):
+        assert is_news(title)
+
+
+def test_a_public_site_drops_feeds_whose_terms_do_not_allow_it(monkeypatch):
+    sources = load_sources()
+    assert {s["terms"] for s in sources} == {"allowed", "personal only", "forbidden", "unclear"}
+    left = {}
+    for mode in ("", "1", "strict"):
+        monkeypatch.setenv("NEWSMETRIC_PUBLIC", mode)
+        left[mode] = permitted(sources)
+    assert left[""] == sources
+    assert {s["terms"] for s in left["1"]} == {"allowed", "unclear"} and {s["terms"] for s in left["strict"]} == {"allowed"}

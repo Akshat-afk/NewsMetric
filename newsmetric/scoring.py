@@ -9,6 +9,7 @@ not be compared between days.
 
 import math
 import re
+import time
 from dataclasses import dataclass
 
 from .copies import count_reports, coverage_reason
@@ -40,7 +41,28 @@ _TOLL = [
     re.compile(rf"\bclaim(?:s|ed|ing)\s+{_QUALIFIER}{_NUM}\s+lives\b", re.I),
 ]
 _PAST = re.compile(r"\b(?:since|anniversary|years? ago|a year on|one year on|(?:last|past|previous) (?:year|winter|summer|season|decade)|each year|every year|annual(?:ly)?|(?:in|over) (?:the (?:last|past) )?\d+ years|in (?:19|20)\d\d|history|archives?|"
-                   r"trials?|sentenced|convicted|verdict|memorials?|mourners|bereaved|remember(?:s|ed|ing)?|commemorat\w+|retrial)\b", re.I)
+                   r"memorials?|mourners|bereaved|remember(?:s|ed|ing)?|commemorat\w+)\b", re.I)
+# A court ruling is today's news about deaths that are not. These words say nothing about the age of the story itself.
+_COURT = re.compile(r"\b(?:re-?trials?|trials?|sentenced|convicted|verdict)\b", re.I)
+# A sentence of background: an event with an old date, or how long something had been true.
+_BACKGROUND = re.compile(r"\b(?:9/11|(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2},? (?P<year>(?:19|20)\d\d)|"
+                         r"september 11(?:th)?(?: attacks)?|(?:from|between|since|back in) (?P<since>(?:19|20)\d\d)|for the (?:past|last) \d+ years|years? ago|decades? ago)\b", re.I)
+# One private person. Sad, but it does not touch the world, unless the person leads a country. "National", "student" and "driver"
+# also describe grids, protests and strikes, so those words count only right before what happened to that person.
+_FATE = (r"(?:['’]s (?:death|murder|body|killing|family)|(?: \w+){0,2} (?:drowns?|drowned|dies|died|killed|dead|shot|stabbed|murdered|missing|arrested|detained|jailed|"
+         r"deported|rescued|injured|beaten|found|wins|won))\b")
+_ONE_PERSON = re.compile(r"\b(?:man|woman|boy|girl|teenager|toddler|hiker|swimmer|actress|singer|rapper|influencer|comedian|footballer|cricketer|celebrity|husband|wife|"
+                         r"actor(?! strike)|couple(?! of)|ex-minister|former (?:mp|minister|lawmaker|senator|mayor))\b"
+                         rf"|\b(?:\w+(?:an|ese|ish|[iy]|ch) national|(?<!national )(?:student|driver|teacher|tourist|mother|father|son|daughter|baby))(?! (?:protest|strike|walkout|union|group|bod)\w*){_FATE}", re.I)
+_LEADER = r"(?:president(?! of the (?:club|board|university|company))|prime minister|\bPM\b|premier|chancellor|king|queen|pope|emperor|supreme leader|head of state)"
+_HIGH_OFFICE = re.compile(rf"(?<!vice[- ])\b{_LEADER}\b", re.I)
+_AGREEMENT = r"(?:treaty|trade (?:deal|agreement|pact)|accord|convention|alliance|peace (?:deal|agreement)|constitution)"
+_DECISION = re.compile(
+    rf"\b(?:ends?|ended|scraps?|suspends?|terminat\w+|cancels?|withdraws?|pull(?:s|ed)? out|quits?|leaves|exits?|removes?|expels?|exclu(?:des?|ded|sion)|signs?|ratif\w+|revokes?)\b.{{0,60}}\b{_AGREEMENT}\b"
+    rf"|\b{_AGREEMENT}\b.{{0,25}}\b(?:ends|expires|scrapped|suspended|terminated|signed|ratified|enters? (?:into )?force|takes effect)\b"
+    rf"|\b(?:government|coalition|parliament|cabinet|bank)\b.{{0,15}}\b(?:collapses?|dissolved?|falls|toppled|fails|nationali[sz]ed|shut down)\b"
+    rf"|\b(?:dissolves?|topples?|nationali[sz]es?)\b.{{0,25}}\b(?:government|parliament|cabinet|bank)\b"
+    rf"|(?<!vice[- ])\b{_LEADER}\b.{{0,40}}\b(?:ousted|impeached|sentenced|convicted|jailed|resigns|resigned|arrested|deposed|overthrown|removed from office)\b", re.I)
 _DEATH_WORD = re.compile(r"\b(?:killed|kills|killing|behead\w*|dead|deadly|deaths?|fatal(?:ly)?|dies|died|murder(?:ed)?|massacre)\b", re.I)
 
 _CONFLICT = re.compile(r"\b(?:(?<!cold )(?<!trade )(?<!tariff )(?<!price )(?<!culture )(?<!star )wars?|air ?strikes?|(?:strikes?|attacks?) on|invasion|invade[sd]?|missiles?|nuclear|coup|genocide|"
@@ -100,6 +122,28 @@ def contributions(parts: dict, topic: str, weights: dict | None = None) -> dict:
     return {k: round(weights[k] * parts[k] * factor, 1) for k in parts}
 
 
+def damped(pickup: float, severity: float) -> float:
+    """Newsroom interest, held back when nothing serious happened: many newsrooms ran it, but it changes little."""
+    return pickup * (0.4 + 0.6 * min(1.0, severity / 1.2))
+
+
+def looks_back(article) -> bool:
+    """Whether the headline is about the past. "In 2026" is, in 2027. "In 2027" is not."""
+    year = time.gmtime(article.published).tm_year
+    return bool(_PAST.search(re.sub(r"\bin (20\d\d)\b", lambda m: m[0] if int(m[1]) < year else "", article.title, flags=re.I)))
+
+
+def about_now(article) -> str:
+    """The headline, and the sentences of the summary that are not background."""
+    year = time.gmtime(article.published).tm_year
+    kept = []
+    for sentence in re.split(r"(?<=[.!?;])\s+", article.summary or ""):
+        old = next((m for m in _BACKGROUND.finditer(sentence) if int(m["year"] or m["since"] or 0) < year - 1), None)
+        if not old:
+            kept.append(sentence)
+    return f"{article.title}. {' '.join(kept)}"
+
+
 def _number(text: str) -> int:
     word = text.lower()
     if word.endswith(" dozen"):
@@ -117,7 +161,7 @@ def death_toll(text: str) -> tuple[int, str]:
     """
     exact, vague = (0, ""), (0, "")
     for sentence in re.split(r"(?<=[.!?;])\s+", text):
-        if _PAST.search(sentence):
+        if _PAST.search(sentence) or _COURT.search(sentence):
             continue
         for pattern in _TOLL:
             for match in pattern.finditer(sentence):
@@ -176,17 +220,17 @@ def score_event(articles: list, topic: str, has_outlets: bool = True, related: l
     story: they count for coverage only. Set has_outlets=False for data with no publisher column: coverage is then
     left out instead of guessed."""
     titles = [a.title for a in articles]
-    texts = [f"{a.title}. {a.summary}" for a in articles]
-    everything = " ".join(texts)
-    past = _common(_PAST, titles, 0.5)
+    texts = [about_now(a) for a in articles]
+    past = sum(looks_back(a) for a in articles) >= max(1, 0.5 * len(articles))
+    old_deaths = past or _common(_COURT, titles, 0.5)
     parts, reasons = {}, {}
 
     # Severity
-    toll = agreed_toll(articles)[:2] if not past else (0, "")
+    toll = agreed_toll(articles)[:2] if not old_deaths else (0, "")
     soft = topic in ("sport", "culture")
     if toll[0] and not soft:
         value, why = min(3.0, 1.3 + 0.85 * math.log10(toll[0])), toll[1]
-    elif not soft and not past and _common(_DEATH_WORD, texts):
+    elif not soft and not old_deaths and _common(_DEATH_WORD, texts):
         value, why = 1.3, "Loss of life reported"
     else:
         value, why = 0.0, "Looks back at an earlier event" if past else "No deaths or major disruption reported"
@@ -203,6 +247,12 @@ def score_event(articles: list, topic: str, has_outlets: bool = True, related: l
             value, why = floor, label
         elif floor == 2.0:
             value = min(3.0, value + 0.4)
+        if value < 1.6 and not past and _common(_DECISION, titles, 0.3):
+            value, why = 1.6, "A decision that changes how countries or their people are governed"
+    alone = (toll[0] <= 1 and _common(_ONE_PERSON, titles, 0.5) and not _common(_HIGH_OFFICE, titles) and not _common(_DECISION, titles, 0.3)
+             and not _common(_CONFLICT, titles) and not _common(_EMERGENCY, titles))
+    if alone and value > 0.8:
+        value, why = 0.8, "Concerns one person"
     parts["severity"], reasons["severity"] = value, why
 
     # Scope
@@ -218,8 +268,10 @@ def score_event(articles: list, topic: str, has_outlets: bool = True, related: l
         value += 0.5
     if has_outlets and len(regions) >= 3:
         value += 0.4
-    parts["scope"] = min(3.0, value)
-    if len(places) >= 2:
+    parts["scope"] = min(1.0 if alone else 3.0, value)
+    if alone:
+        reasons["scope"] = "Concerns one person"
+    elif len(places) >= 2:
         others = len(places) - 2
         reasons["scope"] = f"Involves {' and '.join(places)}" if not others else (
             f"Involves {places[0]}, {places[1]} and {others} other {'country' if others == 1 else 'countries'}")
@@ -261,7 +313,7 @@ def score_event(articles: list, topic: str, has_outlets: bool = True, related: l
     reasons["cascading"] = ("Touches " + ", ".join(hit[:3]) if parts["cascading"] else "No knock-on effects found")
 
     if pickup is not None:
-        parts["pickup"], reasons["pickup"] = pickup, pickup_reason(pickup)
+        parts["pickup"], reasons["pickup"] = damped(pickup, parts["severity"]), pickup_reason(pickup)
     weights = {k: w for k, w in (weights or WEIGHTS).items() if k in parts and (has_outlets or k != "coverage")}
     total = 100 * sum(weights[k] * parts[k] for k in weights) / (3 * sum(weights.values()))
     total *= TOPIC_FACTOR.get(topic, 1.0)

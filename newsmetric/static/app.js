@@ -61,12 +61,13 @@ const covered = (story) => {
 };
 const why = (story) => `${[...story.why, covered(story)].join(". ")}.`;
 
-/** Few outlets have it: how few, and where nobody does. */
-function blindSpot(story) {
-  const { reason, missing } = story.blind_spot;
-  const outlets = new Set(state.digest.outlets).size;
-  const where = missing.length ? ` We found it at no outlet in ${new Intl.ListFormat("en", { type: "disjunction" }).format(missing.map((r) => (r.startsWith("Middle") ? `the ${r.replace("&", "and")}` : r)))}.` : "";
-  return `${reason}. Reported by ${story.outlet_count} of the ${outlets} outlets we read.${where}`;
+/** A claim that few reported something grave, with the reports we did find as proof. */
+function claimItem(claim) {
+  const some = `${claim.separate} separate ${claim.separate === 1 ? "report" : "reports"}`;
+  return el("li", { className: "story" },
+    el("h2", { style: "--size: 1.25rem; --weight: 700" }, link(claim.title, claim.url)),
+    el("p", { className: "why" }, `${claim.reason}. We checked ${claim.sites.toLocaleString("en")} sites over ${claim.days} days and found ${some}${claim.carried > claim.separate ? `, carried by ${claim.carried} sites` : ""}:`),
+    el("ul", { className: "proof" }, ...claim.reports.map((r) => el("li", {}, el("b", {}, r.outlet), " ", link(r.title, r.url), " ", el("time", {}, ago(r.published))))));
 }
 
 function rankedStories() {
@@ -250,7 +251,7 @@ function storyItem(story) {
     story.language ? el("p", { className: "because" }, `Translated from ${story.language} by this app. The original may say it better.`) : null,
     changed.length ? el("div", { className: "changed" }, el("b", {}, "Since your last visit"),
       el("ul", {}, ...changed.map((line) => el("li", {}, line)))) : null,
-    el("p", { className: "why" }, state.view === "missed" ? blindSpot(story) : mine ? `${covered(story)}${story.regions > 1 && story.report_count === story.outlet_count ? ` in ${story.regions} regions` : ""}. Updated ${ago(story.updated)}.` : why(story)),
+    el("p", { className: "why" }, mine ? `${covered(story)}${story.regions > 1 && story.report_count === story.outlet_count ? ` in ${story.regions} regions` : ""}. Updated ${ago(story.updated)}.` : why(story)),
     story.note || story.because?.length
       ? el("p", { className: "because" }, `${story.note ?? `Here because of ${list.format(story.because)}`}.`) : null,
     details);
@@ -268,6 +269,7 @@ function message(title, text, label, action) {
 
 function renderControls() {
   document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+  document.querySelectorAll("[data-needs-proof]").forEach((part) => { part.hidden = !state.digest.under_reported_ready; });
   $("mine").hidden = state.view !== "mine";
   if (state.view === "mine") $("answers").textContent = describe(state.profile, state.digest);
 }
@@ -284,16 +286,17 @@ function renderStatus() {
 }
 
 function render() {
+  if (state.view === "missed" && !state.digest.under_reported_ready) state.view = "world"; // shown only while its claims pass their test
   renderStatus();
   renderControls();
   const stories = rankedStories();
   $("lede").textContent = state.view === "missed"
-    ? "Serious news from the last three days that few outlets reported. With so few sources, read it with extra care."
+    ? "Grave news that we found in very few places, with every report we found. With so few sources, read it with extra care."
     : state.view === "world"
     ? "The ten stories that mattered most in the last 24 hours. The bigger the headline, the more it matters."
     : "The biggest stories in what you follow, and some the whole world is watching. Headline size shows how big each one is in its own topic.";
   if (!stories.length) {
-    if (state.view === "missed") message("Nothing found right now", "Every serious story we know of has been widely reported.");
+    if (state.view === "missed") message("Nothing found right now", "Every grave story we know of was widely reported, or we could not check it well enough to say.");
     else if (state.view === "mine") message("Nothing fits your answers right now", "Allow more topics to see more stories.", "Change your answers", () => { location.hash = SETUP; });
     else message("No stories in the last 24 hours", "The outlets have not published anything new. Try again later.", "Try again", load);
     return;
@@ -302,7 +305,7 @@ function render() {
   state.ranked = stories;
   const visible = stories.slice(0, state.shown);
   watcher.disconnect();
-  $("stories").replaceChildren(...visible.map(storyItem));
+  $("stories").replaceChildren(...visible.map(state.view === "missed" ? claimItem : storyItem));
   const left = stories.length - visible.length;
   $("end").hidden = false;
   $("done").textContent = state.shown === firstPage() ? (state.view === "missed" ? "That’s everything we found." : state.view === "mine" ? "That’s your news for now. You’re done." : "That’s the news that mattered. You’re done.") : `${visible.length} stories shown.`;

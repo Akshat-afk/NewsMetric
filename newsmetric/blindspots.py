@@ -1,14 +1,14 @@
-"""Grave news that few outlets report.
+"""Grave news that few of our outlets reported in the last three days: candidates, not claims.
 
 Coverage raises a story in the world ranking, so something terrible that only two outlets noticed can sink. This finds
-those. The tests are plain facts on purpose: words such as "war" or "attack" also flag feuds over Christmas lights.
+those, and claims.py then checks whether the rest of the world reported them. The tests are plain facts on purpose: words such as "war" or "attack" also flag feuds over Christmas lights.
 """
 
 import re
 
 import numpy as np
 
-from .scoring import _PAST, agreed_toll
+from .scoring import _COURT, _PAST, agreed_toll
 
 MANY_DEATHS = 10
 FEW_REPORTS = 3
@@ -24,13 +24,12 @@ _GRAVE = re.compile(
     r"(?:\w+ )?(?:displaced|flee|fled|forced to flee|evacuated|starv\w+|face (?:hunger|famine|starvation)))\b", re.I)
 _NOT_A_REPORT = re.compile(r"\?|^(?:why|how|what|opinion|analysis|remembering|inside|summary)\b|\bin review\b|"
     r"\b1[89]\d\d\b|\b(?:monument|museum|film|novel|documentary|anniversary|news in brief)\b", re.I)
-REGIONS = ("Europe", "North America", "Latin America", "Middle East & Africa", "India", "Asia-Pacific")
 
 
 def grave(title: str, main: list) -> str:
     """Why this is grave, in words, or "" when it is not."""
     titles = [a.title for a in main]
-    if _NOT_A_REPORT.search(title) or sum(bool(_PAST.search(t)) for t in titles) * 2 >= len(titles):
+    if _NOT_A_REPORT.search(title) or sum(bool(_PAST.search(t) or _COURT.search(t)) for t in titles) * 2 >= len(titles):
         return ""
     reports = [a for a in main if not _NOT_A_REPORT.search(a.title)]  # "Why ..." pieces count the dead of a whole season
     toll, words, _ = agreed_toll(reports)
@@ -40,16 +39,14 @@ def grave(title: str, main: list) -> str:
     return f"Headline reports: {found[0].lower()}" if found else ""
 
 
-def blind_spot(title: str, main: list, others: list, reports: int, now: float) -> dict | None:
-    """Facts for the page if this story is grave, old enough to have been noticed, and reported by few."""
-    everyone = [*main, *others]
+def blind_spot(title: str, main: list, reports: int, now: float) -> dict | None:
+    """The reason if this story is grave, old enough to have been noticed, and reported by few."""
     if reports > FEW_REPORTS or now - min(a.published for a in main) < TIME_TO_NOTICE:
         return None
     reason = grave(title, main)
     if not reason:
         return None
-    seen = {a.region for a in everyone}
-    return {"reason": reason, "missing": [r for r in REGIONS if r not in seen]}
+    return {"reason": reason}
 
 
 def drop_side_stories(stories: list[dict], closeness: np.ndarray) -> None:

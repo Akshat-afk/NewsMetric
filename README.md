@@ -4,9 +4,8 @@
 
 - **For the world**: one ranking, the same for everyone.
 - **For you**: say which topics, interests, teams, people and countries you care about. Each choice reserves places on your page, and some places always go to the biggest stories in the world. Every story says why it is there.
-- **Under-reported**: grave news that three newsrooms or fewer reported, and the parts of the world where we found nobody who did.
 - **It remembers**: come back later and a story tells you what changed, such as "Deaths reported rose from 42 to 65".
-- **It checks itself**: a week later it looks up which of its top stories still mattered, and publishes the result, good or bad.
+- **It checks itself**: a week later it looks up which of its top stories still mattered, and each day it can compare its top 20 with the events Wikipedia's editors list. Both results are on the site, good or bad.
 - **It learns**: your browser learns from what you open. You can see, delete or switch off what it learned. The shared ranking tries to improve once a day and has to prove it first. Every attempt is public on the site.
 - **Every score is explained**: open a story to see its score, the reason for each part, and every outlet that covered it.
 
@@ -35,6 +34,9 @@ Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90
 | `newsmetric votes` | Shows what readers voted up and down |
 | `newsmetric history` | Shows every version of the ranking and its test results |
 | `newsmetric track` | Shows how many top stories still mattered a week later. Needs 8 days of running |
+| `newsmetric exam` | Compares our top 20 with Wikipedia's list of the day. `--rival 2027-01-05 "Some front page" headlines.txt` adds a front page you copied by hand |
+| `newsmetric claims` | Lists the "under-reported" claims. Mark the ones you checked with `--right ID` or `--wrong ID` |
+| `newsmetric backfill` | Shows how much GDELT data the last 14 days are (about 1.7 GB). `--yes` downloads it |
 | `newsmetric restore 1` | Goes back to an earlier version. 1 is the ranking before it learned anything |
 
 | Setting | Default | Meaning |
@@ -42,6 +44,9 @@ Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90
 | `NEWSMETRIC_DB` | `var/newsmetric.db` | Where the SQLite database is kept |
 | `NEWSMETRIC_REFRESH_MINUTES` | `30` | Minutes between refreshes. `0` turns them off |
 | `NEWSMETRIC_LANGUAGES` | `es,fr,ar` | Languages to translate. Leave it empty for English only and no extra download |
+| `NEWSMETRIC_CONTACT` | empty | An email address or web page that Wikipedia may see. It asks automated readers for one. Without it the daily comparison does not run |
+| `NEWSMETRIC_GDELT` | `0` | `1` reads GDELT's list of headlines worldwide, about 120 MB a day, to check "under-reported" claims |
+| `NEWSMETRIC_PUBLIC` | empty | `1` drops feeds whose terms do not allow a public site. `strict` also drops those we are unsure about |
 
 Run one `serve` process per database: each process refreshes by itself.
 
@@ -50,7 +55,8 @@ Run one `serve` process per database: each process refreshes by itself.
 - Put a web server with HTTPS in front of it. Votes and opens are limited per address, so NewsMetric must see the real one: if the web server runs on another machine, set `FORWARDED_ALLOW_IPS` to its address.
 - The limits stop simple floods, not a determined group with many addresses. Keep an eye on `newsmetric history`.
 - The site stores votes with a random id, and counts of "this story was opened, that one above it was not" without any id. Sharing opens is on by default and can be switched off by the reader. Privacy laws may ask for consent first. Get advice for the countries you serve.
-- Check that each outlet's terms allow your use of its feed.
+- Set `NEWSMETRIC_PUBLIC`. Most outlets do not allow a public site to use their feed: see [the list](docs/TERMS.md). Get legal advice first.
+- [Running it on a server](docs/SERVER.md) has the steps, and [the tester guide](docs/TESTERS.md) the questions for your first readers.
 
 ## How the ranking works
 
@@ -61,20 +67,20 @@ Run one `serve` process per database: each process refreshes by itself.
 
 | Part | Weight | Based on |
 | --- | --- | --- |
-| Severity | 28% | Deaths, conflict, emergencies, disruption |
+| Severity | 28% | Deaths, conflict, emergencies, disruption, and decisions such as ending a treaty. Low for a story about one private person |
 | Coverage | 25% | Number of separate reports. Outlets that print the same text count as one (`copies.py`) |
 | Reach | 22% | Countries involved, global bodies |
 | Lasting effect | 9% | Laws, wars, treaties, time in the news |
 | Rarity | 8% | Firsts and records, or routine |
 | Knock-on effects | 8% | Economy, energy, health, migration and so on |
-| Newsroom interest | 11% | Learned: the kind of story newsrooms in other regions pick up |
+| Newsroom interest | 11% | Learned: the kind of story newsrooms in other regions pick up. Counts less when nothing serious happened |
 
 These are starting weights, scaled to add up to 100%. In the world ranking, sport counts for 45%, culture for 50% and crime for 85% of its score.
 
 5. **Score within the topic** (`fields.py`): sport, culture, technology, science and business also get a score on their own scale, such as what is at stake and whether something actually happened.
 6. **Remember** (`memory.py`): death tolls and new events are saved with the time the app learned them. The toll is the highest figure that two outlets agree on.
-7. **Find blind spots** (`blindspots.py`): at least 10 deaths, or a coup, famine, epidemic or mass abduction in the headline, at least six hours old, with three separate reports or fewer.
-8. **Look back** (`hindsight.py`): a story lasted if two or more outlets still published on it 3 to 7 days later. Days when the app was mostly off are not judged.
+7. **Check for under-reported news** (`blindspots.py`, `outside.py`, `claims.py`): hidden from readers for now. The first version made false claims. The new one looks through 14 days of our own headlines and GDELT's, and answers "widely reported", "few reports found" or "cannot tell". Readers will see it only after 30 claims from 5 days were checked by hand and 9 in 10 were right.
+8. **Look back** (`hindsight.py`, `exam.py`): a story lasted if two or more outlets still published on it 3 to 7 days later. Days when the app was mostly off are not judged. The exam counts how many of Wikipedia's events were in our top 20.
 9. **Improve** (`learn.py`): once a day the app hides one region's newsrooms and learns to predict what they ran. A new version goes live only if it does better on newer events and still agrees with the rated ones. After about two weeks of judged days, hindsight becomes the main teacher. What readers open can only adjust the order within a topic, never the world ranking.
 
 **For you** (`static/personal.js`, `static/taste.js`) runs in the browser, so answers are never sent to the server. Places are shared out between your choices in proportion, the way some parliaments share out seats. The seventh story of every ten tries something you have not asked for.
@@ -86,11 +92,13 @@ These are starting weights, scaled to add up to 100%. In the world ranking, spor
 | | Pair accuracy | Counting outlets only |
 | --- | --- | --- |
 | Events used for tuning | 0.90 | 0.76 |
-| Held-out events | 0.89 | 0.77 |
+| Held-out events | 0.90 | 0.77 |
 
 Within topics, on 130 other events, it is 0.86 on events used for tuning and 0.73 on held-out events (counting outlets: 0.73 and 0.64).
 
 Read these numbers with care. The ratings were made by an AI from headlines, not by people, they cover one day, and the same author wrote the scoring rules. The held-out events were not used to tune the scores directly, but they also appeared in the live ranking that was looked at while fixing bugs. Replace them with your own: copy `newsmetric/data/reference_events.json`, change the labels and run `newsmetric evaluate --labels yours.json`.
+
+On the events Wikipedia listed for 31 December and 1 January, our top 20 had 5 of 15 and Google's World page 2 of 15, by automatic matching. That is one day, and the rules were adjusted on it. A fair test needs ten days.
 
 Known limits: about 1 translated headline in 9 is still misleading, Hindi and Portuguese are not read, rules can misread unusual wording, separate attacks in one war are sometimes mixed, and about one story in four may be filed under the wrong topic.
 

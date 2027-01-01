@@ -24,7 +24,7 @@ from .evaluate import pair_accuracy
 from .fields import FIELD_TOPICS, field_parts, field_total
 from .hindsight import examples as judged_examples
 from .model import Model, starting_weights
-from .scoring import score_event
+from .scoring import damped, score_event
 from .topics import classify
 
 log = logging.getLogger(__name__)
@@ -81,6 +81,8 @@ def _total(parts: dict, topic: str, model: Model) -> float:
 
 def _with_pickup(parts: dict, vector, model: Model) -> dict:
     level = model.pickup(vector)
+    if level is not None and "severity" in parts:  # the world rubric. Topics have their own parts
+        level = damped(level, parts["severity"])
     return parts if level is None else {**parts, "pickup": level}
 
 

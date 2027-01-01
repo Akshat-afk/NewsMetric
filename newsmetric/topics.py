@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 import numpy as np
 
 from .embed import embed
+from .scoring import _LEADER, _common, death_toll
 
 TOPICS = {
     "world": ("World and conflict", [
@@ -65,6 +66,15 @@ SECTIONS = ("sport", "culture", "technology", "science", "business", "politics")
 # How much a publisher's own section counts. Business pages carry a lot of general news.
 _SECTION_TRUST = {"sport": 0.6, "culture": 0.6, "technology": 0.35, "science": 0.35, "politics": 0.35, "business": 0.2}
 _MIN_PER_SECTION = 30
+# What a headline says outright. A law about smoking is politics, not health, and so is a president in court.
+_LAW = re.compile(r"\b(?:laws?|legislation|bill|act|ban)\b.{0,60}\b(?:(?:comes?|enters?|goes) into (?:force|effect)|enters force|takes effect|passed|signed|enacted)\b"
+                  r"|\b(?:pass(?:es|ed)?|signs?|signed|enact(?:s|ed)?|approves?|adopts?|repeals?)\b.{0,60}\b(?:laws?|legislation|bill|act)\b"
+                  rf"|(?<!vice[- ])\b{_LEADER}\b.{{0,40}}\b(?:sentenced|convicted|jailed|impeached|acquitted|on trial)\b", re.I)
+_HOLIDAY = r"(?:new year(?:[’']s)?(?: eve| day)?|christmas|diwali|eid|carnival|hogmanay)"
+_PARTY = re.compile(rf"\b{_HOLIDAY}\b.{{0,40}}\b(?:fireworks|celebrations?|festivit\w+|parades?|revell?ers)\b|\b(?:fireworks|celebrations?|festivit\w+|parades?|revell?ers)\b.{{0,40}}\b{_HOLIDAY}\b"
+                    r"|\b(?:welcomes?|ushers? in|rings? in|greets?)\b.{0,20}\b20\d\d\b", re.I)
+_TROUBLE = re.compile(r"\b(?:injur\w+|wound\w+|kill\w*|dead|die[sd]?|attack\w*|blast|explo\w+|fire|arrest\w*|stamped\w+|crush|storms?|tornado|floods?|chaos|ban(?:s|ned)?|cancel\w*)\b", re.I)
+_PLAIN = 1.0  # enough to decide
 
 
 def _hand_written(vectors: np.ndarray) -> np.ndarray:
@@ -116,6 +126,12 @@ def classify(vector: np.ndarray, articles: list, model=None) -> str:
     for key, count in votes.items():
         if key in scores:
             scores[key] += _SECTION_TRUST[key] * count / len(articles)
+    titles = [a.title for a in articles]
+    if not votes["sport"]:
+        if _common(_LAW, titles, 0.3) and max(scores, key=scores.get) != "business":  # newsrooms file trade laws under business
+            scores["politics"] += _PLAIN
+        elif _common(_PARTY, titles, 0.5) and not _common(_TROUBLE, titles) and not any(death_toll(t)[0] for t in titles):
+            scores["culture"] += _PLAIN
     if model is None:
         for key in ("sport", "culture"):
             if not votes[key]:  # these count for less, so do not guess them lightly
