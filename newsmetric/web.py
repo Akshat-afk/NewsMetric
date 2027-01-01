@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -31,11 +32,13 @@ MAX_BODY = 4096
 STATIC = Path(__file__).with_name("static")
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-                               "connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; "
+                               "connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; "
                                "frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
 }
+# The phone app carries its own copy of the page, so its requests come from these addresses instead of from the site.
+PHONE_APP = ["capacitor://localhost", "https://localhost", "http://localhost"]
 
 
 class Vote(BaseModel):
@@ -79,7 +82,7 @@ def card(story: dict) -> dict:
     return {
         **{k: story[k] for k in ("id", "title", "summary", "topic", "interests", "score", "countries", "touches",
                                  "outlet_count", "report_count", "regions", "first", "updated")},
-        "field": story["field"]["score"], "severity": part["severity"]["level"], "url": story["sources"][0]["url"],
+        "field": story["field"]["score"], "severity": part["severity"]["level"], "url": story["sources"][0]["url"], "outlet": story["sources"][0]["outlet"],
         "language": story["sources"][0].get("language"),
         "changes": [{k: d[k] for k in ("at", "kind", "value", "text") if k in d} for d in story["developments"]],
         "bar": bar(story["parts"]), "field_bar": bar(story["field"]["parts"]), "why": reasons[:3],
@@ -145,6 +148,7 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
     app = FastAPI(title="NewsMetric", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
     app.add_middleware(GZipMiddleware, minimum_size=1000)
+    app.add_middleware(CORSMiddleware, allow_origins=PHONE_APP, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
     @app.middleware("http")
     async def add_headers(request, call_next):
@@ -153,13 +157,18 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
             return JSONResponse({"detail": "Body missing or too large."}, status_code=413)
         response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
-        if request.url.path.startswith("/api/") or request.url.path == "/":
-            response.headers["Cache-Control"] = "no-cache"
+        # The scripts import each other, so an old one next to a new one would break the page: always ask if it changed.
+        fixed = request.url.path.startswith("/static/fonts/")
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable" if fixed else "no-cache"
         return response
 
     @app.get("/")
     def page():
         return FileResponse(STATIC / "index.html")
+
+    @app.get("/sw.js")
+    def offline_worker():  # at the top, because a worker only looks after addresses below its own
+        return FileResponse(STATIC / "sw.js", media_type="text/javascript")
 
     @app.get("/api/digest")
     def digest(request: Request):

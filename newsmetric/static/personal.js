@@ -156,6 +156,7 @@ export function personalise(digest, profile, taste = null, now = Date.now() / 10
       const strength = (one.claim / (2 * one.places + 1)) * Math.sqrt(Math.min(1, Math.max(0.05, quality / 70)));
       if (strength > strongest) { strongest = strength; winner = one; }
     }
+    if (!trial && !winner) break; // every story has its place
     const story = trial ?? winner.queue[winner.next];
     placed.add(story.id);
     // A story uses up a place in every group it belongs to: cricket news from India counts as sport, cricket and India.

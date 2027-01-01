@@ -31,7 +31,7 @@ newsmetric = "newsmetric.__main__:main"
 include = ["newsmetric*"]
 
 [tool.setuptools.package-data]
-newsmetric = ["sources.json", "data/*.json", "static/*", "static/fonts/*"]
+newsmetric = ["sources.json", "data/*.json", "static/*", "static/fonts/*", "static/icons/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

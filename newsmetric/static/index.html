@@ -2,119 +2,166 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NewsMetric: the ten stories that mattered today</title>
   <meta name="description" content="The day's news from around the world, ranked by how much it matters, with the reasons shown.">
-  <meta name="theme-color" content="#ECE9F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1C0E26" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#160b21">
+  <meta name="apple-mobile-web-app-title" content="NewsMetric">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script src="/static/theme.js"></script>
+  <link rel="manifest" href="/static/manifest.webmanifest">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon-180.png">
   <link rel="preload" href="/static/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <a class="skip" href="#stories">Skip to the stories</a>
+  <a class="skip" href="#skip" id="skip">Skip to the stories</a>
+
   <header class="top">
-    <p class="brand">NewsMetric</p>
-    <p class="status" id="status" role="status"></p>
+    <a class="brand" href="#today"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brand-g" x1="0" y1="3" x2="0" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc038"/><stop offset=".42" stop-color="#ff6d4d"/><stop offset=".74" stop-color="#e94fa4"/><stop offset="1" stop-color="#9b7bff"/></linearGradient><clipPath id="brand-c"><circle cx="16" cy="16" r="13"/></clipPath></defs><g clip-path="url(#brand-c)" fill="url(#brand-g)"><path d="M0 0h32v14.500H0zM0 16.300h32v5H0zM0 23h32v2.800H0zM0 27.400h32v2H0z"/></g></svg>NewsMetric</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#today" data-tab="today"><i data-icon="today"></i><span>Today</span></a>
+      <a href="#for-you" data-tab="for-you"><i data-icon="you"></i><span>For you</span></a>
+      <a href="#explore" data-tab="explore"><i data-icon="explore"></i><span>Explore</span></a>
+      <a href="#saved" data-tab="saved"><i data-icon="save"></i><span>Saved</span></a>
+    </nav>
+    <a class="round" href="#settings" data-tab="settings" aria-label="Settings"><i data-icon="settings"></i></a>
   </header>
 
-  <main id="reading">
-    <div class="intro">
-      <h1 id="day" tabindex="-1">Today</h1>
-      <p id="lede">The ten stories that mattered most in the last 24 hours. The bigger the headline, the more it matters.</p>
-    </div>
-
-    <div class="controls">
-      <div class="views" role="group" aria-label="Which ranking to show">
-        <button type="button" data-view="world" aria-pressed="true">For the world</button>
-        <button type="button" data-view="mine" aria-pressed="false">For you</button>
-        <button type="button" data-view="missed" data-needs-proof hidden aria-pressed="false">Under-reported</button>
+  <div class="app" id="app" data-screen="today">
+    <section class="stage" id="stage" aria-label="Where it happened">
+      <canvas id="globe" role="img" aria-label="Globe with a beam of light for each of the top stories. The same stories are in the list."></canvas>
+      <div class="stage-text">
+        <h1 id="day" tabindex="-1">Today</h1>
+        <p id="lede"></p>
+        <div class="stage-actions">
+          <a class="button primary" id="start" href="#briefing"><i data-icon="play"></i><span>Start the briefing</span></a>
+          <a class="button" id="change" href="#personalise" hidden>Change your answers</a>
+        </div>
       </div>
-      <div class="mine" id="mine" hidden>
-        <p id="answers"></p>
-        <button type="button" id="change">Change your answers</button>
+      <a class="caption" id="caption" href="#explore" hidden><b></b><span></span></a>
+    </section>
+
+    <main id="reading">
+      <div class="finder" id="finder" hidden>
+        <label class="search"><i data-icon="explore"></i><span class="hidden">Search today’s stories</span>
+          <input type="search" id="search" placeholder="Search the news" autocomplete="off" enterkeyhint="search"></label>
+        <div class="chips" id="topics" role="group" aria-label="Topic"></div>
+        <div class="places" id="places"><h2>Places with the biggest news</h2><div class="chips" id="place-chips"></div></div>
+        <p class="found" id="found" role="status"></p>
       </div>
-    </div>
+      <p class="news-strip" id="strip" hidden></p>
+      <ol class="stories" id="stories" tabindex="-1" aria-label="Stories, most important first"></ol>
+      <div class="end" id="end" hidden>
+        <p id="done"></p>
+        <div><button type="button" class="button" id="more"></button><a class="button" id="invite" href="#personalise" hidden>Make a page for yourself</a></div>
+      </div>
+      <div class="message" id="message" hidden></div>
+    </main>
+  </div>
 
-    <ol class="stories" id="stories" tabindex="-1" aria-label="Stories, most important first"></ol>
-    <div class="end" id="end" hidden>
-      <p class="done" id="done"></p>
-      <button type="button" id="more">Show 10 more</button>
-    </div>
-    <div class="message" id="message" hidden></div>
-  </main>
-
-  <main id="personalise" hidden>
-    <div class="intro">
-      <h1 id="setup-title" tabindex="-1">What should your news look like?</h1>
-      <p>Answer what you like and skip the rest. Your top stories change as you go.</p>
-    </div>
+  <main class="page" id="personalise" hidden>
     <form class="setup" id="setup">
       <div class="questions">
-        <section role="group" aria-labelledby="h-topics">
-          <h2 id="h-topics">How much do you want of each topic?</h2>
-          <p class="hint">More reserves a large part of your page for that topic.</p>
+        <ol class="steps" id="steps" aria-label="Steps"></ol>
+        <div data-step="0">
+          <h1 tabindex="-1">How much do you want of each topic?</h1>
+          <p class="hint">More reserves a large part of your page for that topic. Hide removes it.</p>
           <div id="q-topics"></div>
-        </section>
-        <section role="group" aria-labelledby="h-words">
-          <h2 id="h-words">Any teams, people or subjects you never want to miss?</h2>
-          <div class="add"><input id="q-word" maxlength="40" autocomplete="off" aria-labelledby="h-words" placeholder="For example Chelsea or ISRO"><button type="button" id="add-word">Add</button></div>
-          <ul class="followed" id="words" aria-label="Words you follow" hidden></ul>
-        </section>
-        <section role="group" aria-labelledby="h-places">
-          <h2 id="h-places">Which countries matter to you?</h2>
-          <p class="hint">Where you live moves up most. Add others for family, work or interest.</p>
-          <div class="places">
-            <label>Where you live <select id="q-home"></select></label>
-            <label>Also follow <select id="q-follow"></select></label>
+        </div>
+        <div data-step="1" hidden>
+          <h1 tabindex="-1">What do you never want to miss?</h1>
+          <p class="hint">Skip anything that does not matter to you.</p>
+          <section role="group" aria-labelledby="h-words">
+            <h2 id="h-words">Teams, people or subjects</h2>
+            <div class="add"><input id="q-word" maxlength="40" autocomplete="off" aria-labelledby="h-words" placeholder="For example Chelsea or ISRO" enterkeyhint="done"><button type="button" class="button" id="add-word">Add</button></div>
+            <ul class="chips" id="words" aria-label="Words you follow" hidden></ul>
+          </section>
+          <section role="group" aria-labelledby="h-places">
+            <h2 id="h-places">Countries</h2>
+            <div class="selects">
+              <label>Where you live <select id="q-home"></select></label>
+              <label>Also follow <select id="q-follow"></select></label>
+            </div>
+            <ul class="chips" id="followed" aria-label="Countries you follow" hidden></ul>
+          </section>
+          <section role="group" aria-labelledby="h-touches">
+            <h2 id="h-touches">What the news could change in your life</h2>
+            <div class="chips" id="q-touches"></div>
+          </section>
+        </div>
+        <div data-step="2" hidden>
+          <h1 tabindex="-1">How should your page feel?</h1>
+          <p class="hint">You can change all of this later.</p>
+          <div class="group" role="radiogroup" aria-labelledby="h-mix">
+            <h2 id="h-mix">What decides the order</h2>
+            <div class="options" id="q-mix"></div>
           </div>
-          <ul class="followed" id="followed" aria-label="Countries you follow" hidden></ul>
-        </section>
-        <section role="group" aria-labelledby="h-touches">
-          <h2 id="h-touches">What could the news change in your life?</h2>
-          <p class="hint">Stories that touch these move up, whatever their topic.</p>
-          <div class="picks" id="q-touches"></div>
-        </section>
-        <section role="radiogroup" aria-labelledby="h-mix">
-          <h2 id="h-mix">What should decide the order?</h2>
-          <div class="picks" id="q-mix"></div>
-        </section>
-        <section role="radiogroup" aria-labelledby="h-upsetting">
-          <h2 id="h-upsetting">How much news do you want about deaths and violence?</h2>
-          <div class="picks" id="q-upsetting"></div>
-        </section>
-        <section role="radiogroup" aria-labelledby="h-length">
-          <h2 id="h-length">How much is enough for one day?</h2>
-          <div class="picks" id="q-length"></div>
-        </section>
-        <section role="group" aria-labelledby="h-learned">
-          <h2 id="h-learned">What the app has learned about you</h2>
-          <p class="hint" id="learned-none">Nothing yet. It learns from the stories you open, and keeps it in this browser.</p>
-          <ul class="followed" id="learned" aria-label="Learned from your reading. Press one to forget it." hidden></ul>
-          <button type="button" class="quiet" id="forget-all" hidden>Forget all of it</button>
-          <div class="picks switches"><span id="q-learn"></span><span id="q-share"></span></div>
-          <p class="note">Helping sends only “this story was opened, the one above it was not”. No name, no id, no history.</p>
-        </section>
+          <div class="group" role="radiogroup" aria-labelledby="h-upsetting">
+            <h2 id="h-upsetting">News about deaths and violence</h2>
+            <div class="options" id="q-upsetting"></div>
+          </div>
+          <div class="group" role="radiogroup" aria-labelledby="h-length">
+            <h2 id="h-length">How much is enough for one day</h2>
+            <div class="options" id="q-length"></div>
+          </div>
+        </div>
       </div>
       <section class="preview" aria-labelledby="h-preview">
-        <h2 id="h-preview">Your top stories right now</h2>
+        <h2 id="h-preview">Your page right now</h2>
         <ol id="preview"></ol>
         <p id="preview-empty" hidden></p>
       </section>
       <div class="actions">
-        <button type="submit" class="primary">Show my news</button>
-        <button type="button" id="setup-cancel">Cancel</button>
-        <button type="button" id="setup-reset">Clear</button>
-        <p class="note">Your answers stay in this browser.</p>
+        <button type="button" class="button" id="setup-back">Back</button>
+        <button type="button" class="button quiet" id="setup-reset">Clear all</button>
+        <button type="submit" class="button" id="setup-save">Show my news</button>
+        <button type="button" class="button primary" id="setup-next">Next</button>
       </div>
     </form>
   </main>
 
-  <main id="evolution" hidden>
-    <div class="intro">
-      <h1 tabindex="-1">How this ranking improves itself</h1>
-      <p>Every day it hides one part of the world’s newsrooms, guesses what they covered, and checks. A new version goes live only if it guesses better and still agrees with a fixed set of rated events.</p>
+  <main class="page narrow" id="settings" hidden>
+    <h1 tabindex="-1">Settings</h1>
+    <section>
+      <h2>Your news</h2>
+      <p id="answers"></p>
+      <a class="button" href="#personalise" id="answers-link">Change your answers</a>
+    </section>
+    <div class="group" role="radiogroup" aria-labelledby="h-theme">
+      <h2 id="h-theme">Appearance</h2>
+      <div class="levels" id="theme"></div>
     </div>
+    <section>
+      <h2>What the app has learned about you</h2>
+      <p id="learned-none">Nothing yet. It learns from the stories you open, and keeps it on this device.</p>
+      <ul class="chips" id="learned" aria-label="Learned from your reading. Press one to forget it." hidden></ul>
+      <button type="button" class="button" id="forget-all" hidden>Forget all of it</button>
+      <div id="switches"></div>
+    </section>
+    <section id="server-box" hidden>
+      <h2>Your NewsMetric server</h2>
+      <p>The app gets its news from this address.</p>
+      <form class="add" id="server-form"><input id="server" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Server address" placeholder="192.168.1.5:8000"><button class="button">Connect</button></form>
+      <p class="hint" id="server-status" role="status"></p>
+    </section>
+    <section id="install-box" hidden>
+      <h2>Keep it on your home screen</h2>
+      <p id="install-text"></p>
+      <button type="button" class="button" id="install" hidden>Install NewsMetric</button>
+    </section>
+    <nav class="rows" aria-label="About NewsMetric">
+      <a href="#about">How the ranking works and your privacy<i data-icon="next"></i></a>
+      <a href="#evolution">How the ranking improves itself<i data-icon="next"></i></a>
+    </nav>
+    <p class="hint" id="status" role="status"></p>
+  </main>
+
+  <main class="page narrow" id="evolution" hidden>
+    <a class="leave" href="#settings"><i data-icon="back"></i>Settings</a>
+    <h1 tabindex="-1">How this ranking improves itself</h1>
+    <p class="hint">Every day it hides one part of the world’s newsrooms, guesses what they covered, and checks. A new version goes live only if it guesses better and still agrees with a fixed set of rated events.</p>
     <section aria-labelledby="h-track">
       <h2 id="h-track">Did the top stories still matter a week later?</h2>
       <p id="track-now"></p>
@@ -125,37 +172,53 @@
       <p id="exam-now"></p>
       <ol class="attempts" id="exam"></ol>
     </section>
-    <h2>Every change so far</h2>
-    <p id="evolution-now"></p>
-    <ol class="attempts" id="attempts"></ol>
-    <p class="note">What readers open can adjust the order within a topic. It can never change the world ranking.</p>
-    <p class="leave"><button type="button" id="evolution-back">Back to the news</button></p>
+    <section aria-labelledby="h-changes">
+      <h2 id="h-changes">Every change so far</h2>
+      <p id="evolution-now"></p>
+      <ol class="attempts" id="attempts"></ol>
+      <p class="hint">What readers open can adjust the order within a topic. It can never change the world ranking.</p>
+    </section>
   </main>
 
-  <footer>
-    <details>
-      <summary>How the ranking works</summary>
-      <div class="how">
-        <p>NewsMetric reads headlines and short summaries from news outlets around the world, groups reports of the same event, and scores each event from 0 to 100 on these questions:</p>
-        <dl>
-          <dt>Severity</dt><dd>Are people killed, or is there conflict, an emergency or major disruption?</dd>
-          <dt>Coverage</dt><dd>How many outlets report it in their own words? Outlets that print the same text count as one.</dd>
-          <dt>Reach</dt><dd>How many countries does it involve?</dd>
-          <dt>Lasting effect</dt><dd>Will it matter for a day, for months or for years?</dd>
-          <dt>Rarity</dt><dd>Is it a first or a record, or is it routine?</dd>
-          <dt>Knock-on effects</dt><dd>Does it touch the economy, energy, health, migration or security?</dd>
-          <dt>Newsroom interest</dt><dd>Is it the kind of story that newsrooms in other regions pick up? The app learns this by itself.</dd>
-        </dl>
-        <p data-needs-proof hidden>“Under-reported” lists events with at least 10 deaths, or a coup, famine, epidemic or mass abduction, of which we found fewer than six separate reports. We look through 14 days of our own headlines and of the GDELT list of news sites worldwide. If we cannot check all of that, we say nothing.</p>
-        <p>Headlines in Spanish, French and Arabic are translated on our own computer. A translation that changes a number, names a new country or looks unsure is thrown away.</p>
-        <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. In “For you”, every topic is judged on its own scale instead. The ranking makes mistakes. Use the buttons under a story to say when it does.</p>
-        <p><a href="#evolution">See every change the ranking has made to itself</a></p>
-        <h3>Your privacy</h3>
-        <p>Your answers and reading habits stay in your browser. A vote is stored with a random number made by your browser. If you open stories, the app may send which story was opened and which one above it was not, with nothing that says who you are. You can turn that off in your answers.</p>
-        <p id="outlets"></p>
-      </div>
-    </details>
-  </footer>
+  <main class="page narrow" id="about" hidden>
+    <a class="leave" href="#settings"><i data-icon="back"></i>Settings</a>
+    <h1 tabindex="-1">How the ranking works</h1>
+    <p>NewsMetric reads headlines and short summaries from news outlets around the world, groups reports of the same event, and scores each event from 0 to 100 on these questions:</p>
+    <dl>
+      <dt>Severity</dt><dd>Are people killed, or is there conflict, an emergency or major disruption?</dd>
+      <dt>Coverage</dt><dd>How many outlets report it in their own words? Outlets that print the same text count as one.</dd>
+      <dt>Reach</dt><dd>How many countries does it involve?</dd>
+      <dt>Lasting effect</dt><dd>Will it matter for a day, for months or for years?</dd>
+      <dt>Rarity</dt><dd>Is it a first or a record, or is it routine?</dd>
+      <dt>Knock-on effects</dt><dd>Does it touch the economy, energy, health, migration or security?</dd>
+      <dt>Newsroom interest</dt><dd>Is it the kind of story that newsrooms in other regions pick up? The app learns this by itself.</dd>
+    </dl>
+    <p data-needs-proof hidden>“Under-reported” lists events with at least 10 deaths, or a coup, famine, epidemic or mass abduction, of which we found fewer than six separate reports. We look through 14 days of our own headlines and of the GDELT list of news sites worldwide. If we cannot check all of that, we say nothing.</p>
+    <p>Headlines in Spanish, French and Arabic are translated on our own computer. A translation that changes a number, names a new country or looks unsure is thrown away.</p>
+    <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. In “For you”, every topic is judged on its own scale instead. The ranking makes mistakes. Use the buttons in a story to say when it does.</p>
+    <h2>The globe</h2>
+    <p>Each of the top ten stories is a beam of light standing in the first country it names. The taller and hotter the beam, the higher the score. Coloured countries are in today’s news. The lit side of the planet is where the sun is up right now. Country shapes are from Natural Earth.</p>
+    <h2>Your privacy</h2>
+    <p>Your answers, saved stories and reading habits stay on your device. A vote is stored with a random number made by your device. If you open stories, the app may send which story was opened and which one above it was not, with nothing that says who you are. You can turn that off in Settings.</p>
+    <h2>Outlets</h2>
+    <p id="outlets"></p>
+  </main>
+
+  <dialog class="story-sheet" id="story" aria-labelledby="story-title">
+    <div class="sheet-hero" id="sheet-hero"><canvas id="sheet-globe" aria-hidden="true"></canvas><span class="grip" aria-hidden="true"></span></div>
+    <button type="button" class="round close" data-close aria-label="Close"><i data-icon="close"></i></button>
+    <div id="story-body"></div>
+  </dialog>
+
+  <dialog class="briefing" id="briefing" aria-label="Briefing">
+    <canvas id="briefing-globe" aria-hidden="true"></canvas>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <button type="button" class="round close" data-close aria-label="Close the briefing"><i data-icon="close"></i></button>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="steps-nav"><button type="button" class="round" id="previous" aria-label="Previous story"><i data-icon="back"></i></button><button type="button" class="button primary" id="next">Next</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" popover="manual" role="status"></div>
   <noscript><p class="message">NewsMetric needs JavaScript to show the ranking.</p></noscript>
   <script src="/static/app.js" type="module"></script>
 </body>

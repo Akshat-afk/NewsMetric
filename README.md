@@ -7,6 +7,8 @@
 - **It remembers**: come back later and a story tells you what changed, such as "Deaths reported rose from 42 to 65".
 - **It checks itself**: a week later it looks up which of its top stories still mattered, and each day it can compare its top 20 with the events Wikipedia's editors list. Both results are on the site, good or bad.
 - **It learns**: your browser learns from what you open. You can see, delete or switch off what it learned. The shared ranking tries to improve once a day and has to prove it first. Every attempt is public on the site.
+- **You see where it happens**: each top story is a beam of light on a planet that turns as you read. The taller the beam, the more the story matters.
+- **It ends**: the briefing takes you through ten stories, one at a time, and then says you are done.
 - **Every score is explained**: open a story to see its score, the reason for each part, and every outlet that covered it.
 
 Why it works this way: [the plan](docs/PLAN.md) and [the evidence](docs/EVIDENCE.md), including what did not work.
@@ -49,6 +51,11 @@ Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90
 | `NEWSMETRIC_PUBLIC` | empty | `1` drops feeds whose terms do not allow a public site. `strict` also drops those we are unsure about |
 
 Run one `serve` process per database: each process refreshes by itself.
+
+### On your phone
+
+- **From the browser**: open the site and choose "Add to Home Screen" (iPhone) or "Install" (Android). It then opens like an app and shows the last news without a connection. Browsers allow this only over HTTPS or on `localhost`.
+- **As a real app** for iPhone and Android: see [the phone app](docs/APP.md).
 
 ### Before you open it to the public
 
@@ -120,4 +127,6 @@ The "For you" page is tested with Node.js, and those tests are skipped if Node i
 
 The notebooks in `testing/` are the original experiments. The package replaces them: the first ranker put 9 cricket articles in its top 10, because its "events" were whole topics.
 
-The Archivo typeface in `newsmetric/static/fonts` is under the SIL Open Font License.
+The pages are plain HTML, CSS and JavaScript modules in `newsmetric/static`, with no build step. Start reading at `app.js`; `globe.js` draws the planet.
+
+The Archivo typeface in `newsmetric/static/fonts` is under the SIL Open Font License. The country shapes in `world.json` are simplified from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain.

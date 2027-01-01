@@ -1,0 +1,21 @@
+{
+  "name": "NewsMetric",
+  "short_name": "NewsMetric",
+  "description": "The ten stories that mattered today, and why.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#160b21",
+  "theme_color": "#160b21",
+  "categories": ["news"],
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Start the briefing", "url": "/#briefing" },
+    { "name": "For you", "url": "/#for-you" }
+  ]
+}

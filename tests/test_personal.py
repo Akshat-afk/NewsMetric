@@ -1,12 +1,15 @@
 """The digest holds enough for "For you", and the browser-side ranking passes its own tests."""
 
+import json
 import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
 
+from newsmetric import web
 from newsmetric.pipeline import EXTRA_PER_COUNTRY, EXTRA_PER_TOPIC, MAX_STORIES, trim
+from newsmetric.places import COUNTRY_NAMES
 
 
 def story(name, topic, country, score, field=None, interests=()):
@@ -27,8 +30,13 @@ def test_trim_keeps_the_world_ranking_and_the_best_of_quiet_topics():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
-@pytest.mark.parametrize("name", ["personal", "changes", "taste"])
+@pytest.mark.parametrize("name", ["personal", "changes", "taste", "explore"])
 def test_browser_side(name):
     run = subprocess.run(["node", "--test", str(Path(__file__).with_name(f"{name}.test.mjs"))],
                          capture_output=True, text=True, timeout=60)
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_every_country_the_ranking_knows_is_on_the_globe():
+    world = json.loads((web.STATIC / "world.json").read_text())
+    assert set(COUNTRY_NAMES) <= {name for name, _, _ in world}

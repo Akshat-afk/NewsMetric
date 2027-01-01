@@ -1,16 +1,18 @@
-/** The question screen. It edits a copy of the answers and hands them back when the reader saves. */
-import { LENGTHS, MAX_WORDS, MIXES, TOPIC_LEVELS, TOUCHES, defaults, normalise, personalise } from "./personal.js";
-import { empty, forget, learned } from "./taste.js";
+/** The questions, in three steps. They edit a copy of the answers and hand it back when the reader saves. */
 import { $, el } from "./dom.js";
+import { heat } from "./heat.js";
+import { tick } from "./native.js";
+import { LENGTHS, MAX_WORDS, MIXES, TOPIC_LEVELS, TOUCHES, defaults, normalise, personalise } from "./personal.js";
 
-const PREVIEW = 4;
+const PREVIEW = 5;
+const STEPS = ["Topics", "Names", "Balance"];
 let digest;
 let draft;
 let taste;
-let onForget;
+let step = 0;
 
-const choice = (type, name, label, checked, onchange, className = "pick") => el("label", { className },
-  el("input", { type, name, checked, onchange }), el("span", {}, label));
+const choice = (type, name, label, checked, onchange, className = "chip") => el("label", { className },
+  el("input", { type, name, checked, onchange: (event) => { tick(); onchange(event); } }), el("span", {}, label));
 
 function places() {
   const known = digest.places ?? digest.stories.flatMap((s) => s.countries);
@@ -23,7 +25,7 @@ function drawTopics() {
   $("q-topics").replaceChildren(...Object.entries(digest.topics).map(([key, label]) => {
     const level = draft.topics[key] ?? 1;
     const name = el("span", { className: "topic-name", id: `topic-${key}` }, label);
-    const picks = el("div", { className: "picks interests", role: "group", "aria-label": `Within ${label}`, hidden: level !== 2 },
+    const picks = el("div", { className: "chips interests", role: "group", "aria-label": `Within ${label}`, hidden: level !== 2 },
       ...Object.entries(digest.interests?.[key] ?? {}).map(([interest, text]) => {
         const path = `${key}/${interest}`;
         return choice("checkbox", "interests", text, draft.interests.includes(path), (event) => {
@@ -45,7 +47,7 @@ function drawTopics() {
 
 const chips = (box, names, remove) => {
   box.replaceChildren(...names.map((name) => el("li", {}, el("button", {
-    type: "button", "aria-label": `Remove ${name}`, onclick: () => remove(name),
+    type: "button", className: "chip gone", "aria-label": `Remove ${name}`, onclick: () => remove(name),
   }, name, el("span", { "aria-hidden": "true" }, "×")))));
   box.hidden = !names.length;
 };
@@ -68,24 +70,6 @@ function addWord() {
   preview();
 }
 
-function nameOf(key) {
-  const [kind, name] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
-  if (kind === "topic") return digest.topics[name];
-  if (kind === "interest") return digest.interests?.[name.split("/")[0]]?.[name.split("/")[1]];
-  return name;
-}
-
-function drawLearned() {
-  const items = learned(taste, Date.now() / 1000).filter(({ key }) => nameOf(key)).slice(0, 12);
-  $("learned").replaceChildren(...items.map(({ key, value }) => el("li", {}, el("button", {
-    type: "button", "aria-label": `Forget ${nameOf(key)}`,
-    onclick: () => { forget(taste, key); onForget(taste); drawLearned(); preview(); },
-  }, `${value > 0 ? "More" : "Less"} ${nameOf(key)}`, el("span", { "aria-hidden": "true" }, "×")))));
-  $("learned").hidden = !items.length;
-  $("learned-none").hidden = items.length > 0;
-  $("forget-all").hidden = !items.length;
-}
-
 function drawPlaces() {
   $("q-home").replaceChildren(...options("Choose a country", places()));
   $("q-home").value = draft.home;
@@ -106,14 +90,10 @@ function drawChoices() {
       preview();
     })));
   const single = (box, field, entries) => $(box).replaceChildren(...entries.map(([value, label]) =>
-    choice("radio", field, label, draft[field] === value, () => { draft[field] = value; preview(); })));
+    choice("radio", field, label, draft[field] === value, () => { draft[field] = value; preview(); }, "option")));
   single("q-mix", "mix", Object.entries(MIXES).map(([key, [label]]) => [key, label]));
   single("q-upsetting", "upsetting", [["all", "Show me all of it"], ["major", "Only when it is major, or in my country"]]);
   single("q-length", "length", LENGTHS.map((count) => [count, `${count} stories`]));
-  const toggle = (box, field, label) => $(box).replaceChildren(
-    choice("checkbox", field, label, draft[field], (event) => { draft[field] = event.target.checked; preview(); }));
-  toggle("q-learn", "learn", "Learn from what I open");
-  toggle("q-share", "share", "Help improve the ranking");
 }
 
 /** The reader's top stories under the current answers. Stories slide to their new place. */
@@ -126,6 +106,7 @@ function preview() {
   list.replaceChildren(...top.map((story) => {
     const item = before.get(story.id) ?? el("li", { "data-id": story.id }, el("b", {}, story.title), el("small", {}));
     item.style.setProperty("--size", Math.min(1, Math.max(0, (story.field - 30) / 55)).toFixed(3));
+    item.style.setProperty("--heat", heat(story.field * 0.9));
     item.lastChild.textContent = story.note ?? story.because.slice(0, 3).join(", ");
     return item;
   }));
@@ -146,10 +127,24 @@ function draw() {
   drawTopics();
   drawWords();
   drawPlaces();
-  drawLearned();
   drawChoices();
   $("preview").replaceChildren();
   preview();
+}
+
+function showStep(next, focus = true) {
+  step = next;
+  document.querySelectorAll("[data-step]").forEach((part) => { part.hidden = Number(part.dataset.step) !== step; });
+  $("steps").replaceChildren(...STEPS.map((name, i) => el("li", {}, el("button", {
+    type: "button", "aria-current": i === step ? "step" : null, onclick: () => showStep(i),
+  }, name))));
+  const last = step === STEPS.length - 1;
+  $("setup-next").hidden = last;
+  $("setup-save").classList.toggle("primary", last);
+  $("setup-back").textContent = step ? "Back" : "Cancel";
+  if (!focus) return;
+  scrollTo(0, 0);
+  document.querySelector(`[data-step="${step}"] h1`).focus({ preventScroll: true });
 }
 
 export function openSetup(currentDigest, profile, currentTaste) {
@@ -157,21 +152,15 @@ export function openSetup(currentDigest, profile, currentTaste) {
   draft = normalise(structuredClone(profile));
   taste = currentTaste;
   draw();
+  showStep(0, false);
 }
 
-export function wireSetup({ onSave, onCancel, onForget: forgotten }) {
-  onForget = forgotten;
+export function wireSetup({ onSave, onCancel }) {
   $("add-word").addEventListener("click", addWord);
   $("q-word").addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
     event.preventDefault(); // Enter adds the word; it must not send the form
     addWord();
-  });
-  $("forget-all").addEventListener("click", () => {
-    taste = empty();
-    onForget(taste);
-    drawLearned();
-    preview();
   });
   $("q-home").addEventListener("change", (event) => {
     draft.home = event.target.value;
@@ -190,9 +179,10 @@ export function wireSetup({ onSave, onCancel, onForget: forgotten }) {
     addWord(); // a word typed but not added yet still counts
     onSave(draft);
   });
-  $("setup-cancel").addEventListener("click", onCancel);
+  $("setup-next").addEventListener("click", () => { tick(); addWord(); showStep(step + 1); });
+  $("setup-back").addEventListener("click", () => { if (step) showStep(step - 1); else onCancel(); });
   $("setup-reset").addEventListener("click", () => {
-    draft = defaults();
+    draft = { ...defaults(), learn: draft.learn, share: draft.share };
     draw();
   });
 }

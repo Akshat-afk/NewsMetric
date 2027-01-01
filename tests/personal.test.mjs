@@ -116,3 +116,8 @@ test("a typed name is found even when its topic is hidden", () => {
   assert.deepEqual(ranked.filter((s) => s.topic === "sport").map((s) => s.id), ["Chelsea sign a striker", "Chelsea's rivals, chelseafc"]);
   assert.ok(ranked.slice(0, 10).some((s) => s.id === "Chelsea sign a striker"));
 });
+
+test("a digest that lists a story twice still gives a page", () => {
+  const ids = personalise({ ...digest, stories: [...digest.stories, digest.stories[0]] }, normalise({}), null, NOW).map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length);
+});

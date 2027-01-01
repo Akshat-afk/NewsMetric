@@ -1,4 +1,5 @@
 import time
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -216,3 +217,31 @@ def test_public_mode_hides_what_was_saved_from_outlets_that_do_not_allow_it(site
     pipeline.refresh(store, [{}])
     outlets = {source["outlet"] for s in client.get("/api/digest").json()["stories"] for source in client.get(f"/api/stories/{s['id']}").json()["sources"]}
     assert outlets <= {"BBC", "TechCrunch", "Variety", "Rolling Stone", "The Verge", "ScienceDaily", "NASA"}
+
+
+def test_a_report_that_leaves_its_story_gets_an_id_of_its_own(site):
+    _, store, feeds = site
+    first = make(1, "Earthquake in Turkey kills 200 people", "BBC", age_hours=2)
+    second = make(2, "At least 200 people killed in Turkey earthquake", "DW")
+    feeds["articles"] = [first, second]
+    assert [s["id"] for s in pipeline.refresh(store, [{}])["stories"]] == [first.id]
+    first.title = "Striker signs new deal with Leeds United football club"  # the outlet reused the page for something else
+    ids = [s["id"] for s in pipeline.refresh(store, [{}])["stories"]]
+    assert len(ids) == 2 and len(set(ids)) == 2
+
+
+def test_the_phone_app_may_ask_but_other_sites_may_not(site):
+    client, _, _ = site
+    allowed = lambda origin: client.get("/healthz", headers={"Origin": origin}).headers.get("access-control-allow-origin")  # noqa: E731
+    assert allowed("capacitor://localhost") == "capacitor://localhost"
+    assert allowed("https://evil.example") is None
+
+
+def test_the_app_can_be_installed_and_opened_offline(site):
+    client, _, _ = site
+    manifest = client.get("/static/manifest.webmanifest").json()
+    assert all(client.get(icon["src"]).status_code == 200 for icon in manifest["icons"])
+    worker = client.get("/sw.js")
+    assert worker.headers["content-type"].startswith("text/javascript")
+    names = {p.name for p in (Path(pipeline.__file__).with_name("static")).glob("*.js")} - {"sw.js"}
+    assert all(f'"{name[:-3]}"' in worker.text or f"/static/{name}" in worker.text for name in names)  # a missing file would break the app offline

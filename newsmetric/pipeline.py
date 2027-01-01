@@ -6,6 +6,9 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from functools import partial
+from hashlib import sha256
+from itertools import count
 
 import numpy as np
 
@@ -41,6 +44,10 @@ LEARN_EVERY = 24 * 3600
 SETTLED = 6 * 3600   # an event this old has been picked up by most outlets that will
 MAX_SOURCES = 15
 _WEAK_LEAD = re.compile(r"\?|\blive\b|\blatest\b|updates|what to know|what we know|explained|highlights|^why |^how |^here|^['\"‘“]", re.I)
+
+
+def _derived_id(article_id: str, n: int) -> str:
+    return sha256(f"{article_id}/{n}".encode()).hexdigest()[:16]
 
 
 def article_text(article) -> str:
@@ -129,9 +136,9 @@ def build_digest(articles: list, vectors: np.ndarray, old_story_ids: list, statu
         previous = Counter(old_story_ids[m] for i in story for m in events[i] if old_story_ids[m])
         story_id = next((s for s, _ in previous.most_common() if s not in used), None)
         if story_id is None:
-            story_id = min(groups[main], key=lambda a: (a.published, a.id)).id
-            if story_id in used:
-                story_id = max(groups[main], key=lambda a: a.published).id
+            own = [a.id for a in sorted(groups[main], key=lambda a: (a.published, a.id))]
+            # A report that left its story may find that the story still goes by the report's own id.
+            story_id = next((i for i in own if i not in used), None) or next(i for i in map(partial(_derived_id, own[0]), count(1)) if i not in used)
         used.add(story_id)
         story_ids.update({a.id: story_id for i in story for a in groups[i]})
 

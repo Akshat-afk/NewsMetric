@@ -174,7 +174,7 @@ Until now the same AI wrote the rules, the ratings and the tests. That is how th
 
 ## Not now
 
-Apps, audio, AI summaries, more languages and accounts. Kagi and Particle already do most of this well. Only readers asking for it puts one of these on the list.
+Audio, AI summaries, more languages and accounts. (Apps were on this list too. The owner asked for them on 1 January 2027: see [the phone app](APP.md).) Kagi and Particle already do most of this well. Only readers asking for it puts one of these on the list.
 
 ## Order
 

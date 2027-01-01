@@ -1,0 +1,23 @@
+{
+  "name": "newsmetric-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The NewsMetric app for iPhone and Android: the same pages as the site, with a phone's own features",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/copy-web.mjs && cap sync",
+    "ios": "npm run sync -- ios && cap open ios",
+    "android": "npm run sync -- android && cap run android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/browser": "^8.0.6",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/haptics": "^8.0.3",
+    "@capacitor/ios": "^8.7.2",
+    "@capacitor/share": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2"
+  }
+}
