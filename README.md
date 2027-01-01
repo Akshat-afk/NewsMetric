@@ -1,101 +1,90 @@
-## 📄 README: NewsMetric - Data-Driven Assessment of News Importance
+# NewsMetric
 
-**NewsMetric** is a hybrid news ranking pipeline designed to overcome information overload by systematically assessing the global importance of news articles. It integrates explicit linguistic feature engineering with implicit semantic clustering to yield a robust, interpretable $\texttt{FinalScore}$ for prioritization.
+**The ten stories that mattered today, and why.** NewsMetric reads the news feeds of 28 outlets around the world, groups reports of the same event, and ranks the events by how much they matter. The bigger the headline, the more important the story.
 
------
+- **For the world**: one ranking, the same for everyone.
+- **For you**: pick your topics and a country to move up. This is saved in your browser and never changes the world ranking.
+- **Every score is explained**: open a story to see its six scores, the reason for each, and every outlet that covered it.
 
-## 🚀 Core Functionality
+## Run it
 
-The $\texttt{hybrid\_rerank.py}$ script implements a multi-stage importance assessment, functioning in both **Unsupervised** and **Supervised** modes.
-
-1.  **Feature Engineering:** Extracts explicit structural and linguistic cues (entity counts, crisis keywords, numeric magnitude).
-2.  **Semantic Clustering:** Groups semantically related articles into "events" to measure collective media attention ($\texttt{cluster\_size}$) and counter redundant reporting.
-3.  **Hybrid Scoring:** Combines these feature groups using weighted aggregation (Unsupervised) or a supervised meta-model (LightGBM/Ridge Regression) to produce a $\texttt{FinalScore} \in [0, 1]$.
-
------
-
-## 🛠️ Requirements and Setup
-
-To run $\texttt{hybrid\_rerank.py}$, you will need the following Python packages and data:
-
-### Prerequisites
-
-  * Python 3.8+
-  * $\texttt{git}$ (optional, for cloning)
-
-### Installation
-
-1.  **Clone the Repository (Optional):**
-    ```bash
-    git clone [your-repo-link]
-    cd NewsMetric
-    ```
-2.  **Install Python Dependencies:**
-    ```bash
-    pip install pandas numpy scikit-learn sentence-transformers spacy lightgbm
-    ```
-3.  **Download the spaCy Language Model:**
-    ```bash
-    python -m spacy download en_core_web_sm
-    ```
-
------
-
-## 📂 Input Data Format
-
-The pipeline requires an input CSV file containing raw news data. The file must include the following column headers:
-
-| Header | Description | Example |
-| :--- | :--- | :--- |
-| $\texttt{Heading}$ | The title of the article. | "Major Policy Shift Announced" |
-| $\texttt{Article}$ | The full body text of the article. | "The government today unveiled..." |
-| $\texttt{NewsType}$ | The general category of the news. | "Politics" or "Economy" |
-| $\texttt{Date}$ | Publication date. | "2023-10-26" |
-| $\texttt{Label}$ | **(Optional)** A numerical importance score for supervised training. | $\texttt{0.0}$ (low) to $\texttt{1.0}$ (high) |
-
------
-
-## ⚙️ Running the Pipeline
-
-The main execution is handled by the $\texttt{rerank\_pipeline}$ function within the script.
-
-### Command Line Execution
-
-If you wish to run the script directly from the command line (assuming you have a file named $\texttt{Articles.csv}$ in the root directory):
+Needs Python 3.10 or newer.
 
 ```bash
-python hybrid_rerank.py
+pip install -e .
 ```
 
-*(Note: The $\texttt{if \_\_name\_\_ == "\_\_main\_\_"}$ block currently uses an absolute path: $\texttt{"/Users/akki/Desktop/AKKI/college/NewsMetric/Articles.csv"}$. **Replace this path** with the relative path to your input file, e.g., $\texttt{"articles.csv"}$, for standard operation.)*
+```bash
+newsmetric serve
+```
 
-### Output Files
+Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90 MB language model is downloaded once. After that the news refreshes every 30 minutes.
 
-The script generates three output files:
+| Command | What it does |
+| --- | --- |
+| `newsmetric serve --host 0.0.0.0 --port 8000` | Runs the website and keeps it up to date |
+| `newsmetric refresh` | Updates the ranking once, for example from cron |
+| `newsmetric rank Articles.csv -o ranked.csv` | Ranks your own CSV |
+| `newsmetric evaluate` | Checks the ranking against labelled events |
+| `newsmetric votes` | Shows what readers voted up and down |
 
-1.  **$\texttt{ranked\_articles\_hybrid.csv}$:** The full dataset sorted by the final $\texttt{FinalScore}$ (descending), including all calculated features (e.g., $\texttt{gpe\_count}$, $\texttt{cluster\_size}$, $\texttt{proto\_sim}$).
-2.  **$\texttt{top10.csv}$:** A summary of the 10 highest-ranked articles.
-3.  **$\texttt{bottom10.csv}$:** A summary of the 10 lowest-ranked articles.
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `NEWSMETRIC_DB` | `var/newsmetric.db` | Where the SQLite database is kept |
+| `NEWSMETRIC_REFRESH_MINUTES` | `30` | Minutes between refreshes. `0` turns them off |
 
------
+Run one `serve` process per database: each process refreshes by itself. Votes have no login or rate limit, so add one in front of the site before you open it to the public.
 
-## 🔧 Customization and Configuration
+## How the ranking works
 
-The following parameters can be adjusted within the $\texttt{hybrid\_rerank.py}$ file:
+1. **Fetch** (`feeds.py`): headline, short summary and link only. Full articles are never stored. Outlets are listed in `sources.json`.
+2. **Group** (`events.py`): articles are one event when they share meaning (MiniLM embeddings), words and place within 72 hours. Related events are then folded into one story.
+3. **Score** (`scoring.py`): each event gets 0 to 3 on six questions, on a fixed scale, so scores can be compared between days.
 
-| Parameter | Default Value | Description |
-| :--- | :--- | :--- |
-| $\texttt{EMBED\_MODEL}$ | $\texttt{"all-MiniLM-L6-v2"}$ | Transformer model used for embeddings. Can be changed to other $\texttt{sentence\_transformers}$ models. |
-| $\texttt{CLUSTER\_DISTANCE\_THRESHOLD}$ | $\texttt{0.55}$ | Controls the tightness of semantic clusters. **Lower values = more, smaller clusters** (fewer articles per event). |
-| $\texttt{UNSUPERVISED\_WEIGHTS}$ | $\texttt{\{... : 0.45, 0.35, 0.20\}}$ | Adjust these weights to change the balance between Rule, Cluster, and Prototype contributions in the unsupervised mode. |
-| $\texttt{KEYHEADWORDS}$ | $\texttt{[\text{list of 14 words}]}$ | Edit this list to tune the linguistic feature extraction to specific domains (e.g., finance, technology). |
+| Part | Weight | Based on |
+| --- | --- | --- |
+| Severity | 28% | Deaths, conflict, emergencies, disruption |
+| Coverage | 25% | Number of different outlets |
+| Reach | 22% | Countries involved, global bodies |
+| Lasting effect | 9% | Laws, wars, treaties, time in the news |
+| Rarity | 8% | Firsts and records, or routine |
+| Knock-on effects | 8% | Economy, energy, health, migration and so on |
 
------
+In the world ranking, sport counts for 45%, culture for 50% and crime for 85% of its score.
 
-## 🤝 Contribution and Contact
+## How good is it?
 
-For questions, issues, or potential extensions (e.g., implementing the Contextual Relevance Layer), please contact the authors:
+`newsmetric evaluate` uses 140 events from 1 January 2027, rated 0 to 3 for importance. "Pair accuracy" is how often the more important of two events is ranked higher (0.5 is chance).
 
-  * Akshat Bhadani: $\texttt{e22cseu1417@bennett.edu.in}$
-  * Satvik Karan: $\texttt{e22cseu1332@bennett.edu.in}$
-  * Sargam Tyagi: $\texttt{e22cseu1583@bennett.edu.in}$
+| | Pair accuracy | Counting outlets only |
+| --- | --- | --- |
+| Events used for tuning | 0.90 | 0.76 |
+| Held-out events | 0.90 | 0.77 |
+
+Read these numbers with care. The ratings were made by an AI (Claude) from headlines, not by people, they cover one day, and the same author wrote the scoring rules. The held-out events were not used to tune the scores directly, but they also appeared in the live ranking that was looked at while fixing bugs. Replace them with your own: copy `newsmetric/data/reference_events.json`, change the labels and run `newsmetric evaluate --labels yours.json`.
+
+Known limits: English only, rules can misread unusual wording, and big but under-reported events can rank too low.
+
+## Ranking your own CSV
+
+`Heading` is required. `Article`, `NewsType`, `Date` and `Outlet` are used when present. The result adds `Score`, `Topic`, `Event`, `ArticlesInEvent` and `Why`.
+
+## Development
+
+```bash
+pip install -e '.[dev]'
+```
+
+```bash
+pytest
+```
+
+The notebooks in `testing/` are the original experiments. The package replaces them: the first ranker put 9 cricket articles in its top 10, because its "events" were whole topics.
+
+The Archivo typeface in `newsmetric/static/fonts` is under the SIL Open Font License.
+
+## Contact
+
+- Akshat Bhadani: e22cseu1417@bennett.edu.in
+- Satvik Karan: e22cseu1332@bennett.edu.in
+- Sargam Tyagi: e22cseu1583@bennett.edu.in

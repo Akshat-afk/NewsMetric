@@ -1,0 +1,4095 @@
+{
+ "labelled_by": "Claude, from headline and summary only, before the scorer existed. Not human judgement.",
+ "scale": "0 trivial or local, 1 minor, 2 significant, 3 major world event",
+ "events": [
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Canadian stocks are beating Wall Street — until you factor in the weaker loonie",
+     "summary": "Oil shocks, rate hikes and an AI selloff reshaped markets in 2026 — leaving Canadians to weigh home-field advantage against global diversification in the new year.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/business/2027-tsx-versus-us-stocks-9.7477454",
+     "published": 1798707600.0
+    },
+    {
+     "title": "US stocks close out year with worst final trading day since 2015",
+     "summary": "US stocks closed out the year with their worst final trading day in more than a decade as investors assessed a fresh spate of inflation triggers, from soaring copper prices on new US tariffs to surgin",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/3380006/us-stocks-close-out-year-worst-final-trading-day-2015",
+     "published": 1798761437.0
+    },
+    {
+     "title": "US stocks stumble to end 2026, down for fourth straight day",
+     "summary": "Much of Wall Street's concern in the latter stages of the year surrounded the durability of the AI boom.",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.channelnewsasia.com/business/us-stocks-stumble-end-2026-ai-6745316",
+     "published": 1798752420.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Pakistan: Dozens killed as Baloch rebels target army post",
+     "summary": "Pakistan's military said 45 militants and 23 soldiers were killed in two separate ‌clashes ⁠in Balochistan and another province on the border with Afghanistan.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640",
+     "published": 1798750860.0
+    },
+    {
+     "title": "Pakistan says over 4,800 militants killed in past year, including 22 in most recent fighting",
+     "summary": "Pakistan's military says security forces have killed 22 terrorists in a series of raids in the country’s northwest",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/pakistan-4800-militants-killed-past-year-including-22-139280607",
+     "published": 1798726515.0
+    },
+    {
+     "title": "23 soldiers killed, 45 terrorists neutralised in security operations in Pakistan: Army",
+     "summary": "A total of 23 terrorists were neutralised by the forces in the retaliatory action during the fierce clash, it said",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece",
+     "published": 1798739024.0
+    },
+    {
+     "title": "18 soldiers martyred in Noshki attack, 5 in KP operations; 45 terrorists killed: ISPR",
+     "summary": "The military’s media affairs wing said on Thursday that 18 soldiers were martyred after terrorists attacked a security post near Balochistan’s Noshki district, while a total of 23 terrorists were neut",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2054964/18-soldiers-martyred-in-noshki-attack-5-in-kp-operations-45-terrorists-killed-ispr",
+     "published": 1798736917.0
+    },
+    {
+     "title": "Pakistan says 18 soldiers killed in clashes with militants in flashpoint province",
+     "summary": "Eighteen Pakistani soldiers and 23 militants were killed in fighting in the country’s southwestern Balochistan province near the border with Afghanistan, the military said in a statement Thursday. Fol",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/asia/south-asia/article/3380008/pakistan-says-18-soldiers-killed-clashes-militants-flashpoint-province",
+     "published": 1798768917.0
+    },
+    {
+     "title": "Nigeria: Troops Killed 2,357 Terrorists, Rescued 4,486 Kidnap Victims in 2026 - DHQ",
+     "summary": "[Leadership] The Defence Headquarters (DHQ) has said troops of the Armed Forces killed 2,357 terrorists and other criminals, arrested 4,827 suspects and rescued 4,486 kidnap victims across the country",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010004.html",
+     "published": 1798787385.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "What are the 5 Hong Kong IPOs highly anticipated this year?",
+     "summary": "Hong Kong’s IPO market has a backlog of more than 600 companies waiting to list, setting up a decisive test of investor appetite after a slowdown late last year. Analysts have said they expect listing",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/business/banking-finance/article/3379981/what-are-5-hong-kong-ipos-highly-anticipated-year",
+     "published": 1798780270.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "The Pope Got a Surprise Present: A Puppy",
+     "summary": "An anonymous donor gave Pope Leo XIV the 6-month-old chow chow. The Vatican said the puppy will be raised by the entire papal household.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/europe/pope-dog-vatican-max-chow-chow.html",
+     "published": 1798584365.0
+    },
+    {
+     "title": "Pope Leo welcomes new puppy Max into his household",
+     "summary": "The Vatican published images of a new puppy gifted to Pope Leo XIV roaming the city state's picturesque gardens.",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbsnews.com/news/pope-leo-new-chow-chow-puppy-max/",
+     "published": 1798552520.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Maldives President faces backlash over remarks against ‘neighbour’ seemingly aimed at India",
+     "summary": "Mohamed Muizzu claimed that “one neighbour” wants everything to happen the way they wanted, either by “subjugating the country” or exerting political influence",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/maldives-president-faces-backlash-over-remarks-against-neighbour-seemingly-aimed-at-india/article71877855.ece",
+     "published": 1798745189.0
+    },
+    {
+     "title": "Muizzu accuses ‘neighbour’ of bid to control Maldives, faces Opposition ire",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/muizzu-india-maldives-diplomatic-row-11028902/",
+     "published": 1798762502.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
+     "summary": "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o",
+     "published": 1798771931.0
+    },
+    {
+     "title": "Deadly California storm fueled by El Niño breaks records and forces rare Los Angeles ‘high risk’ warning",
+     "summary": "Nearly half a month’s worth of rain fell on Sacramento and wind speeds reached hurricane strength in northern California",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/california-storm-el-nino-los-angeles-b3110726.html",
+     "published": 1798747375.0
+    },
+    {
+     "title": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
+     "summary": "A powerful storm is upending New Year's plans across California. And, a new report from New Mexico reveals how Jeffrey Epstein's abuse went unchecked for years.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
+     "published": 1798719801.0
+    },
+    {
+     "title": "Massive winter storm brings flood, blizzard conditions to California",
+     "summary": "A massive winter storm slammed California with flash flooding for a second day Wednesday, threatening to disrupt New Year's plans across the state with several more days expected of soaking rains, pow",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/california-winter-storm-9.7477473",
+     "published": 1798665772.0
+    },
+    {
+     "title": "Floods, mudslides and a tornado: New Year's storms cause chaos across California",
+     "summary": "Some 30 feet of a historic pier in San Luis Obispo County collapsed into the sea, and footage showed floodwater rushing down a staircase at the landmark Madonna Inn",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece",
+     "published": 1798771281.0
+    },
+    {
+     "title": "El Niño Storms Target Los Angeles, Upending New Year’s Plans",
+     "summary": "California ordered evacuations and closed highways and tourist attractions with El Niño-powered storms expected to ramp up across Los Angeles and San Diego, threatening hurricane-force winds, floods a",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.livemint.com/news/us-news/el-ni-o-storms-target-los-angeles-upending-new-year-s-plans-11798746881822.html",
+     "published": 1798746881.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Virginia Governor declares state of emergency in response to escalating cyber threats and attacks",
+     "summary": "The declaration makes Virginia the fifth state to ‌declare a state of emergency this month in response to cyberattacks and ongoing threats, joining Maryland, Missouri, Kansas ‌and Wyoming",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/virginia-governor-declares-state-of-emergency-in-response-to-escalating-cyber-threats-and-attacks/article71877863.ece",
+     "published": 1798772501.0
+    },
+    {
+     "title": "Virginia becomes the fourth US State to declare emergency after cyberattacks",
+     "summary": "Virginia Governor Abigail Spanberger declared an emergency after cyber threats raised concerns about public safety. The order cited attacks affecting services, including utilities, healthcare, law enf",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/technology/tech-news/virginia-becomes-the-fourth-us-state-to-declare-emergency-after-cyberattacks-heres-what-made-the-governor-abigail-spanberger-raise-red-flag-and-announce-stopping-of-all-activities/articleshow/137218371.cms",
+     "published": 1798787477.0
+    },
+    {
+     "title": "Virginia joins four other US states in intensified cyberattack fight",
+     "summary": "Move will free up emergency funds to fight attacks, deploy the National Guard, among others.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/virginia-joins-four-other-us-states-in-intensified-cyberattack-fight",
+     "published": 1798777980.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Visakhapatnam region to get ₹6.75 crore in job incentives at Rozgar Mela on January 2",
+     "summary": "Nearly 9,000 first-time employees and more than 183 employers will benefit at events in Visakhapatnam and Atchutapuram",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/cities/Visakhapatnam/visakhapatnam-region-to-get-675-crore-in-job-incentives-at-rozgar-mela-on-january-2/article71877005.ece",
+     "published": 1798791857.0
+    },
+    {
+     "title": "₹99,446 crore scheme, 3.5 crore jobs: PM Modi to distribute 71,000 appointment letters on Jan 2; check venues, timings",
+     "summary": "Prime Minister Narendra Modi will distribute appointment letters to more than 71,000 recruits at the 21st Rozgar Mela on January 2. The nationwide event will also feature about ₹3,900 crore in PM-VBRY",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.livemint.com/news/india/99446-crore-scheme-3-5-crore-jobs-pm-modi-to-distribute-71-000-appointment-letters-on-jan-2-check-venues-timings-11798786867584.html",
+     "published": 1798788088.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Arsenal's Dowman signs first professional contract",
+     "summary": "Max Dowman signs his first professional contract at Arsenal with the deal running until 2029.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo",
+     "published": 1798718481.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Indian steel sector’s import dependence remains a challenge despite the push for domestic production",
+     "summary": "India’s iron ore production rose to around 313 million tonnes in 2025-26 from 200 million tonnes in 2017-18",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/indian-steel-sector-s-import-dependence-remains-a-challenge-despite-the-push-for-domestic-production-101798706596550.html",
+     "published": 1798706596.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Hundreds of millions worldwide ring in 2027 as clocks hit midnight around globe",
+     "summary": "Stunning fireworks displays usher in New Year across Europe, Africa, Asia and Australia",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/new-year-world-celebration-2027-kiribati-island-b3110525.html",
+     "published": 1798785996.0
+    },
+    {
+     "title": "The world ushers in 2027 with fireworks and festivities",
+     "summary": "From the first countdowns in the Pacific to the last parties in the Americas, crowds around the world brought in the New Year with fireworks, music and parties. Here's a tour of the world in pictures ",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/culture/20261231-the-world-ushers-in-2027-with-fireworks-and-festivities",
+     "published": 1798721924.0
+    },
+    {
+     "title": "New Year’s 2027: Celebrations Around the World",
+     "summary": "See how people across the globe ushered in the new year.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/new-years-2027-celebrations-photos.html",
+     "published": 1798791220.0
+    },
+    {
+     "title": "New Year's celebrations ring in 2027 around the world. See the photos.",
+     "summary": "Auckland's fireworks showcased its iconic Sky Tower and thousands came out to watch the ball drop in New York City's Times Square amid heightened security.",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbsnews.com/news/new-years-eve-2027-world-celebrations-photos/",
+     "published": 1798791737.0
+    },
+    {
+     "title": "World welcomes 2027 with fireworks and celebration",
+     "summary": "Revellers around the globe began celebrating with music and fireworks on Thursday to bid farewell to 2026 and ring in 2027. Jan. 1 dawned first on Kiritimati (Christmas Island) and the neighbouring Pa",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/new-years-celebrations-2027-9.7478548",
+     "published": 1798753840.0
+    },
+    {
+     "title": "World welcomes 2027 with fireworks and hopes for peace",
+     "summary": "January 1 dawned first ⁠on Kiritimati (Christmas Island) and neighboring Pacific islands just west of the International Date Line, followed by Samoa, Tonga and New Zealand",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/world-welcomes-2027-with-fireworks-and-hopes-for-peace/article71877865.ece",
+     "published": 1798749225.0
+    },
+    {
+     "title": "New Year 2027: Kiribati first to welcome January 1",
+     "summary": "Baker Island and Howland Island will be the last ones to celebrate entering the New Year at 17.30 hours (IST) on January 1, 2027",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/new-year-2027-celebrations-updates-photos-across-world-india/article71875249.ece",
+     "published": 1798691299.0
+    },
+    {
+     "title": "India rings in 2027 with fireworks and New Year celebrations across the country",
+     "summary": "New Zealand and Australia were among the first countries to enter 2027.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/india-rings-in-2027-with-fireworks-and-new-year-celebrations-across-the-country-101798740155214.html",
+     "published": 1798741809.0
+    },
+    {
+     "title": "75+ Happy New Year messages, greetings, wishes and quotes for 2027",
+     "summary": "New Year celebrations give people a chance to look back, reconnect, and imagine what lies ahead in 2027. This collection offers thoughtful and funny greetings for family, friends, partners, colleagues",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/etimes/trending/75-happy-new-year-messages-greetings-wishes-greetings-card-instagram-whatsapp-story-and-quotes-for-2027/articleshow/137197244.cms",
+     "published": 1798764327.0
+    },
+    {
+     "title": "World welcomes 2027 with fireworks and fanfare",
+     "summary": "From Australia to South Korea and beyond, crowds rang in 2027 with spectacular fireworks, the pealing of bells, plenty of merriment and hopes for a more peaceful year. New Zealand and Australia were a",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/world/article/3379995/fireworks-australia-and-new-zealand-world-welcomes-2027",
+     "published": 1798738164.0
+    },
+    {
+     "title": "From Kenya to South Korea to New York City, crowds ring in 2027 with fireworks and hopes for peace",
+     "summary": "In New York City, revellers danced and cheered as the famed New Year’s Eve ball dropped.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/world-sees-in-2027-with-hopes-and-reflection",
+     "published": 1798751182.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "No Kohli, Rohit or Sooryavanshi! Suryakumar names his cricketers of the year",
+     "summary": "India captain Suryakumar Yadav’s 2026 choices featured Ishan Kishan and Sanju Samson, but left out Abhishek Sharma and Tilak Varma, who ranked second and third among T20I run-scorers. Kishan led with ",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/sports/cricket/news/no-virat-kohli-rohit-sharma-or-vaibhav-sooryavanshi-suryakumar-yadav-names-his-cricketers-of-the-year/articleshow/137216398.cms",
+     "published": 1798781004.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Jet fuel prices cut by ₹19.68 per litre in second straight monthly reduction",
+     "summary": "The reductions come after four straight monthly increases in jet fuel (ATF) prices, necessitated by firming rates of international benchmarks.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/jet-fuel-prices-cut-in-second-straight-monthly-reduction-lpg-prices-international-benchmarks-101798773236609.html",
+     "published": 1798773866.0
+    },
+    {
+     "title": "Petrol, Diesel prices January 1, 2027: Check rates in Delhi, Mumbai, Kolkata, Noida, Gurgaon, Bengaluru, other cities",
+     "summary": "In Noida, petrol is retailing at ₹101.96 per litre, while diesel costs ₹95.44 per litre. Both rates remained unchanged from the previous day.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.livemint.com/news/india/petrol-diesel-prices-january-1-2027-check-rates-in-delhi-mumbai-kolkata-noida-gurgaon-bengaluru-other-cities-11798767797054.html",
+     "published": 1798768554.0
+    },
+    {
+     "title": "Petrol price raised by Rs2 per litre, diesel rate cut by Rs2",
+     "summary": "& · ● ●",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055008/petrol-price-raised-by-rs2-per-litre-diesel-rate-cut-by-rs2",
+     "published": 1798753176.0
+    }
+   ]
+  },
+  {
+   "label": 3,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Dozens Killed in Saudi Strikes on Red Sea Port City in Yemen, Houthis Say",
+     "summary": "Saudi Arabia has not commented on the Iran-backed militia’s claims. The Yemeni government began an operation months ago to retake the city, Mokha, from the Houthis, with Saudi support.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html",
+     "published": 1798562863.0
+    },
+    {
+     "title": "Tanker at Saudi refinery hit by projectile: maritime agency",
+     "summary": "Saudi Civil Defense issued an alert for Jazan province earlier, and the Houthis claimed four attacks against the kingdom including on three energy facilities and one on Abha International Airport",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/tanker-at-saudi-refinery-hit-by-projectile-maritime-agency/article71871453.ece",
+     "published": 1798695954.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Northeast Frontier Railway’s new timetable adds 348 train stoppages, cuts travel time for 37 trains",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/northeast-frontier-railway-new-timetable-348-additional-stoppages-37-trains-faster-11029149/",
+     "published": 1798779135.0
+    }
+   ]
+  },
+  {
+   "label": 3,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+     "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
+     "published": 1798647132.0
+    },
+    {
+     "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+     "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo",
+     "published": 1798751548.0
+    },
+    {
+     "title": "US-Cuba strikes latest: Trump says he is working to get stranded Americans out as Cuban minister signals dialogue",
+     "summary": "Cuban deputy foreign minister Carlos Fernández de Cossío says ‘there’s the possibility of a structured, serious and responsible dialogue’",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/cuba-trump-strikes-havana-live-updates-b3110941.html",
+     "published": 1798783569.0
+    },
+    {
+     "title": "US embassy urges Americans to consider fleeing Cuba as thousands stranded by Trump strikes",
+     "summary": "‘All Americans in Cuba should limit their visibility in public spaces and consider sheltering in place,’ the US embassy said in a security alert",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/us-embassy-cuba-trump-strikes-b3110533.html",
+     "published": 1798734888.0
+    },
+    {
+     "title": "After US airstrikes, an uneasy calm in Havana",
+     "summary": "The markets are open, cafes are busy, and Havana appears calm. But after US airstrikes, fear hangs over Cuba's capital. Will Trump strike again, or can diplomacy prevent further escalation?",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266",
+     "published": 1798731960.0
+    },
+    {
+     "title": "Cuba calls for 'respectful' dialogue with US, deploys anti-aircraft guns in Havana",
+     "summary": "Weary Cubans prepared to usher in the New Year on Thursday with army vehicles and anti-aircraft guns stationed in central Havana, days after US air strikes hit a military shipyard in the Cuban capital",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/americas/20261231-cuba-calls-for-respectful-dialogue-with-us-deploys-anti-aircraft-guns-in-havana",
+     "published": 1798746844.0
+    },
+    {
+     "title": "Cuba’s Leaders Say They Are Ready for a Fight After U.S. Strikes on Havana",
+     "summary": "The Trump administration wants Cuba’s leaders to give up power. Those officials say over their dead bodies.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/americas/cuba-fight-us-trump.html",
+     "published": 1798693280.0
+    },
+    {
+     "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+     "summary": "The Cubans used to send troops across the globe to challenge the U.S. Now, one veteran intelligence officer said, “their boats don’t float, their planes don’t fly.”",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+     "published": 1798637632.0
+    },
+    {
+     "title": "Long Before Castro, Dictators Ruled Cuba",
+     "summary": "The U.S. strike on Cuba was celebrated by some Cuban Americans who recalled a time before the rise of the Communist government. Historians say those days were not great for many Cubans.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/americas/castro-batista-dictator-cuba.html",
+     "published": 1798663394.0
+    },
+    {
+     "title": "Cuban leader says country will not \"surrender and kneel\" to U.S.",
+     "summary": "Cuba's leader vowed the small Caribbean nation will not \"surrender and kneel\" to the U.S., after President Trump said Cuban weapons presented a \"new and deadly threat.\"",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/",
+     "published": 1798689780.0
+    },
+    {
+     "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
+     "summary": "The next steps for evacuating U.S. Embassy staff are unclear, and Cuban Deputy Foreign Minister Cossío said that he was unaware of any plans by the U.S. government to send a military plane to evacuate",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/cuba-signals-potential-for-dialogue-after-us-strikes-as-havana-sees-increased-military-presence/article71878850.ece",
+     "published": 1798768800.0
+    },
+    {
+     "title": "Why Cuba matters",
+     "summary": "“The ever more sophisticated weapons piling up in the arsenals of the wealthiest and the mightiest can kill the illiterate, the ill, the poor and the hungry, but they cannot kill ignorance, illness, p",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055126/why-cuba-matters",
+     "published": 1798774997.0
+    },
+    {
+     "title": "Armed military vehicles, soldiers, posted in Cuba’s capital, Reuters witnesses say",
+     "summary": "Cuba’s armed forces have ratcheted up their military presence following US strikes on Dec 28.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/armed-military-vehicles-soldiers-posted-in-cubas-capital-reuters-witnesses-say",
+     "published": 1798730581.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
+     "summary": "Mikel Arteta says leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been \"extremely painful\" - but he is still a player he \"loves\".",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cx4gg2mj93lvo",
+     "published": 1798674338.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Multi storey integrated outpatient block to come up at Chengalpattu govt. medical college hospital",
+     "summary": "",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/cities/chennai/multi-storey-integrated-outpatient-block-to-come-up-at-chengalpattu-govt-medical-college-hospital/article71876581.ece",
+     "published": 1798792099.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "How the quest for immortality gave us fireworks",
+     "summary": "Fireworks have celebrated peace, projected power and inspired awe. But the pyrotechnic mixture within emerged from an unlikely pursuit: the search for eternal life.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/how-the-quest-for-immortality-gave-us-fireworks/a-80260753",
+     "published": 1798662240.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Resident investigated after eight killed in German building collapse",
+     "summary": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o",
+     "published": 1798630230.0
+    },
+    {
+     "title": "Resident suspected of causing deliberate blast in fatal building collapse",
+     "summary": "German police suspect a resident deliberately caused a blast that brought down an apartment building - killing at least eight people.",
+     "outlet": "Sky News",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://news.sky.com/story/resident-suspected-of-causing-deliberate-blast-in-german-building-collapse-killing-at-least-eight-people-13628576",
+     "published": 1798614240.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Less sugar at an early age reduces risk of cancer",
+     "summary": "It's worth reducing sugar intake during pregnancy and feeding your infant only small amounts of sugar. It will lower the risk of obesity, diabetes and cancer even decades later.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/less-sugar-at-an-early-age-reduces-risk-of-cancer/a-80263498",
+     "published": 1798701360.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+     "summary": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
+     "published": 1798648051.0
+    },
+    {
+     "title": "Kering CEO apologises for saying Gucci's biggest spenders were milked 'like cows'",
+     "summary": "Gucci and its French parent company, Kering, have been facing a backlash after a leaked video showed de Meo describing high-end luxury consumers who spend as much as 100,000 euros a year (more than $1",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/kering-ceo-apologises-for-saying-guccis-biggest-spenders-were-milked-like-cows/article71875380.ece",
+     "published": 1798696641.0
+    },
+    {
+     "title": "Gucci Owner Discards 1.57 Lakh Luxury Goods Worth Millions. Here's Why",
+     "summary": "The disclosure comes against the backdrop of a significant decline in Kering's financial performance.",
+     "outlet": "NDTV",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.ndtv.com/business-news/gucci-owner-discards-1-57-lakh-luxury-goods-worth-millions-heres-why-12537350",
+     "published": 1798781538.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Avalanche buries J&K village near LoC: Rescue teams battle snow and bad weather to reach missing residents",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/",
+     "published": 1798734195.0
+    },
+    {
+     "title": "IAF task force coordinating with local admin to tackle situation in avalanche-hit J&K village",
+     "summary": "IAF and Army teams are already deployed in the sector to carry out humanitarian assistance operations",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/iaf-task-force-coordinating-with-local-admin-to-tackle-situation-in-avalanche-hit-j-k-village-101798708936950.html",
+     "published": 1798708936.0
+    },
+    {
+     "title": "J&K avalanche rescue ops: IAF's AN-32 lands in Kargil with aid, food supplies",
+     "summary": "",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/india/jk-avalanche-rescue-ops-iafs-an-32-lands-in-kargil-with-aid-food-supplies/articleshow/137215375.cms",
+     "published": 1798778033.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Jobless claims edge up to 188,000 but stay near lowest level since 1969, Labor Department says",
+     "summary": "The number of Americans filing for unemployment benefits rose slightly but remained near multi-decade lows last week, a sign that layoffs remain relatively rare",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/us-jobless-claims-labor-department-b3110713.html",
+     "published": 1798730162.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Swimmer Goodburn says MBE for brain cancer advocacy is 'bittersweet'",
+     "summary": "The Commonwealth athlete was diagnosed with inoperable brain tumours at the age of 22 and recently made a powerful plea for more research funding.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/news/articles/c6lyyryl08zeo",
+     "published": 1798715057.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+     "summary": "Dave Pearson founded the unusual club 15 years ago after finding it difficult to cope with his experience.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/cmwy07x8xn96o",
+     "published": 1798658266.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Australian ex-minister questions whether plane hit Pentagon on 9/11",
+     "summary": "Australia’s former finance minister has questioned whether a plane actually hit the Pentagon during the September 11, 2001 attacks on the United States, in comments released Friday quickly disavowed b",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/asia/australasia/article/3380013/australian-ex-minister-questions-whether-plane-hit-pentagon-9/11",
+     "published": 1798773126.0
+    },
+    {
+     "title": "Former MP's 9/11 comments labelled 'absurd and offensive'",
+     "summary": "Nick Minchin, a former finance minister and the former Australian consul-general in New York, has questioned whether American Airlines flight 77 flew into the Pentagon on September 11.",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.abc.net.au/news/2027-01-01/victims-son-lashes-former-mp-minchin-conspiracy-theories/107550194",
+     "published": 1798786406.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Cholera outbreak kills at least 9, infects over 700 in northern Mozambique",
+     "summary": "A cholera outbreak has killed nine people and infected over 700 others in Mozambique’s northern province of Nampula, according to health authorities",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/cholera-outbreak-kills-9-infects-700-northern-mozambique-139266654",
+     "published": 1798658547.0
+    },
+    {
+     "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
+     "summary": "More than 14,000 confirmed Ebola cases and 7,184 deaths have been recorded across eight provinces of the Democratic Republic of the Congo (DRC) since the latest outbreak of the virus according to the ",
+     "outlet": "UN News",
+     "region": "Global",
+     "topic": "",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169090",
+     "published": 1798632000.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "BJP received Rs 2,400 crore in donations in 2025-26: Election Commission report",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/bjp-received-rs-2400-crore-in-donations-in-2025-26-election-commission-report-11027608/",
+     "published": 1798666067.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Germany 2027: A fateful year for Chancellor Merz?",
+     "summary": "It's been a tough year for Chancellor Friedrich Merz. The far-right AfD has long overtaken his CDU and more elections await in 2027, as does renewed infighting in his coalition government with the SPD",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/germany-2027-a-fateful-year-for-chancellor-merz/a-80320295",
+     "published": 1798696320.0
+    },
+    {
+     "title": "'Germany sticks together,' says Merz in New Year's address",
+     "summary": "German Chancellor Friedrich Merz said the country should be proud of how its people help each other when facing crises. He called on everyone to work together to fight \"radical forces\" and xenophobia.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/germany-sticks-together-says-merz-in-new-year-s-address/a-80321570",
+     "published": 1798671600.0
+    },
+    {
+     "title": "Chancellor Friedrich Merz of Germany Delivers New Year’s Speech",
+     "summary": "A politically weakened Chancellor Friedrich Merz used his New Year’s speech to call for patience and national pride.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/europe/merz-germany-new-year-speech.html",
+     "published": 1798732663.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "First coins of 2027 celebrate pollinators of Australia",
+     "summary": "More than 500 people entered the raffle to win one of the first 100 coins pressed at the mint.",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.abc.net.au/news/2027-01-01/sydney-mum-and-son-mint-australias-first-coin-for-2027/107549128",
+     "published": 1798776318.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "5 juveniles accused in Pune's 2026 Katraj murder among 10 booked for attacking eyewitness",
+     "summary": "This comes months after the Maharashtra State Human Rights Commission (MSHRC) took suo motu cognisance of alleged police excesses against juveniles in the case.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/5-juveniles-accused-in-punes-2026-katraj-murder-among-10-booked-for-attacking-eyewitness-101798787682206.html",
+     "published": 1798788619.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Somali pirates hijack a fishing vessel as piracy resurges",
+     "summary": "Eight Somali pirates have hijacked a fishing vessel off northeastern Somalia and taken it toward the Indian Ocean amid a resurgence of piracy in the region",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/somali-pirates-hijack-fishing-vessel-piracy-resurges-139267281",
+     "published": 1798660642.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "GST legislation gets Presidential assent, scraps arrest powers of tax officers",
+     "summary": "These three laws seek to scrap arrest powers of tax officers, raise the prosecution threshold to ₹5 crore and impose a minimum cap of ₹10,000 for issuance of show cause notices",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/gst-legislation-gets-presidential-assent-scraps-arrest-powers-of-tax-officers/article71879209.ece",
+     "published": 1798783915.0
+    },
+    {
+     "title": "GST collections surge 24% to Rs 2.16 lakh crore in December on strong import revenues",
+     "summary": "Gross GST collections rose 24 per cent to Rs 2.16 lakh crore in December 2026, with domestic transactions up 17.9 per cent and imports climbing 38.3 per cent. Net collections increased 19.9 per cent a",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/business/india-business/december-gst-collections-surge-24-to-rs-2-16-lakh-crore-on-strong-import-revenues/articleshow/137219449.cms",
+     "published": 1798791616.0
+    },
+    {
+     "title": "GST collections rise 15.8% in April-December, December mop-up jumps 24%",
+     "summary": "Gross GST collections reached ₹19.1 trillion in April-December, with December revenue rising 24% to ₹2.16 trillion on strong import-related receipts.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.livemint.com/news/gst-collections-december-gst-revenue-april-december-collections-import-revenue-domestic-gst-finance-ministry-11798787947291.html",
+     "published": 1798791037.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Starc gives injury update ahead of fourth Test, hints at white-ball retirement",
+     "summary": "Mitchell Starc is racing to recover from a hamstring injury ahead of Australia's fourth Test against New Zealand in Sydney. The left-arm pacer has completed most of his rehabilitation but awaits clear",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/sports/cricket/news/mitchell-starc-gives-injury-update-ahead-of-australia-new-zealand-fourth-test/articleshow/137216590.cms",
+     "published": 1798781882.0
+    },
+    {
+     "title": "Australia's Starc faces race against time ahead of fourth test against New Zealand",
+     "summary": "",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.channelnewsasia.com/sport/australias-starc-faces-race-against-time-ahead-fourth-test-against-new-zealand-6745601",
+     "published": 1798777833.0
+    },
+    {
+     "title": "Starc set to give away white-ball cricket with Tests his priority",
+     "summary": "Mitchell Starc has declared he wants to play Test cricket into at least next summer, after the quick revealed plans to retire from ODIs after this year's World Cup.",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.abc.net.au/news/2027-01-01/mitchell-starc-set-to-stop-playing-white-ball-cricket/107549976",
+     "published": 1798776605.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "‘We hardly have 19,000 employees…’: Why ISRO chief believes private participation is must",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/isro-will-not-be-privatised-but-private-sector-vital-to-build-thousands-of-satellites-chief-v-narayanan-11028594/",
+     "published": 1798725263.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Awaiting Donald Trump’s permission?: Owaisi jabs government over minority scholarships",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/minority-scholarships-schemes-discontinued-asaduddin-owaisi-11027645/",
+     "published": 1798673744.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "New Year celebrations LIVE: India rings in 2027 as PM Modi wishes everyone a happy and successful life",
+     "summary": "Jammu and Kashmir Government has cancelled all New Year celebration programmes scheduled across Kashmir in light of the avalanche in Gurez, according to officials",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/new-year-celebrations-across-world-2027/article71876204.ece",
+     "published": 1798791477.0
+    },
+    {
+     "title": "'Happiness, success, good health: PM Modi greets nation on New Year",
+     "summary": "Taking to social media on the first day of 2027, the Prime Minister said that he prays that everyone's life is filled with three things.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/happiness-success-good-health-pm-modi-greets-nation-on-new-year-2027-101798771882491.html",
+     "published": 1798772144.0
+    },
+    {
+     "title": "PM Modi rings in 2027 with new year wishes, shares Rigvedic verse on wisdom & resolve",
+     "summary": "",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/india/pm-modi-rings-in-2027-with-new-year-wishes-shares-rigvedic-verse-on-wisdom-resolve/articleshow/137214564.cms",
+     "published": 1798772316.0
+    },
+    {
+     "title": "President, PM hope for national unity, economic growth in new year",
+     "summary": "President Asif Ali Zardari and Prime Minister Shehbaz Sharif on Friday wished a happy new year to the nation, expressing hope for national unity, cohesion and mutual understanding in 2027. Praying for",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055202/president-pm-hope-for-national-unity-economic-growth-in-new-year",
+     "published": 1798785879.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Jairam Ramesh questions ‘doubling’ of Nicobar port’s projected cost",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/great-nicobar-galathea-bay-port-project-cost-jairam-ramesh-questions-centre-11028574/",
+     "published": 1798723086.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Pencil Kore’s death: Inquiry finds severe injury led to death, says tusker should have been ‘stabilised before transport’",
+     "summary": "The post-mortem attributed the death to trauma-related shock, followed by damage to multiple organs and, finally, failure of the heart and lungs",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/karnataka/pencil-kores-death-inquiry-finds-severe-injury-led-to-death-says-tusker-should-have-been-stabilised-before-transport/article71877277.ece",
+     "published": 1798778641.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Congress boycotts Speaker tea party, attends that hosted by Rajya Sabha Chairman",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/congress-boycotts-speaker-om-birla-tea-party-attends-that-hosted-by-rs-chair-radhakrishnan-11027646/",
+     "published": 1798675129.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "15-day notice mandatory before removal of immovable encroachments in Tamil Nadu",
+     "summary": "A circular also specifies the penalties for encroachment on public streets, waterbodies and municipal lands. Offenders may face imprisonment of up to three years and a fine of up to ₹50,000. Higher pe",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/tamil-nadu/15-day-notice-mandatory-before-removal-of-immovable-encroachments-in-tamil-nadu/article71878820.ece",
+     "published": 1798783579.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
+     "summary": "JERUSALEM, Jan 1 - Israeli strikes in Gaza killed nine people on Friday, Palestinian health officials said.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/middle-east/israeli-strikes-kill-nine-in-gaza-palestinian-health-officials-say",
+     "published": 1798790124.0
+    },
+    {
+     "title": "Israeli attacks in Gaza kill 13, including two children",
+     "summary": "The dead include seven members of the same family, who were cousins of a Gaza-based Al Jazeera correspondent.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+     "published": 1798792589.0
+    },
+    {
+     "title": "Gaza and West Bank: Palestinians still facing death and violence",
+     "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West B",
+     "outlet": "UN News",
+     "region": "Global",
+     "topic": "",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+     "published": 1798718400.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "2026 hottest year for India since 1901, breaks 2024 record: IMD",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/india-hottest-year-2026-imd-report-11028959/",
+     "published": 1798767038.0
+    },
+    {
+     "title": "2026 was warmest year on record in India since 1901: IMD",
+     "summary": "Above-normal minimum and maximum temperatures are likely across most of the country, despite isolated cooler areas.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/2026-was-warmest-year-on-record-in-india-since-1901-imd-101798769294940.html",
+     "published": 1798769575.0
+    },
+    {
+     "title": "Himachal shivers as mercury dips to -10.8°C; fresh Western Disturbance likely from January 2",
+     "summary": "The IMD has issued a warning of dense fog at isolated places on December 31 and January 1, along with a cold wave warning at isolated places on New Year's Eve.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/himachal-shivers-as-mercury-dips-to-10-8-c-fresh-western-disturbance-likely-from-january-2-101798708202863.html",
+     "published": 1798712712.0
+    },
+    {
+     "title": "Northwest India may see severe cold wave, fresh snowfall likely from Jan 2; IMD issues dense fog alert in these states",
+     "summary": "The India Meteorological Department (IMD) posted on X, saying, “Light to moderate rain/snowfall is likely over the Western Himalayan region on most days of the week.”",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.livemint.com/news/india/northwest-india-may-see-severe-cold-wave-fresh-snowfall-likely-from-jan-2-imd-issues-dense-fog-alert-in-these-states-11798765170417.html",
+     "published": 1798766196.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Days after India-EU trade deal, Luxembourg Royals to visit Delhi with business delegation",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/india-eu-trade-deal-luxembourg-grand-duke-guillaume-india-visit-11026285/",
+     "published": 1798588239.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Trump and GOP senator shredded for Florida golf outing amid Cuba crisis: ‘DEFCON 1 to tee time’",
+     "summary": "Trump spent approximately six hours at his West Palm Beach golf club on Wednesday, and the motorcade was spotted again on the morning of New Year’s Eve",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-eric-schmitt-golf-course-florida-cuba-b3110693.html",
+     "published": 1798730150.0
+    },
+    {
+     "title": "Florida senator calls for Castro and Diaz-Canel to ‘get the hell out of Cuba’ or spend life behind bars in US",
+     "summary": "Republican Rick Scott insists Monday’s missile strike on the Port of Havana necessary to keep Americans safe and warns Cuban leaders they will be captured by American troops",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/rick-scott-castro-diaz-canel-trump-cuba-b3110661.html",
+     "published": 1798725809.0
+    },
+    {
+     "title": "Trump Hosts Latin American Leaders in Florida a Day After Cuba Strike",
+     "summary": "The meeting served as a loyalty test after the U.S. attack divided world leaders. Most leaders lavished praise on Mr. Trump. A few spoke out.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/americas/cuba-us-strike-trump-latin-american-leaders.html",
+     "published": 1798602937.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Bengal mine blast: Dewatering exercise resumes after halt over methane gas build-up",
+     "summary": "Altogether 320 mine rescue team deployments have been undertaken since the December 13 explosion. At present, two rescue teams are working underground, while another two are on standby on the surface,",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/west-bengal/wb-mine-blast-rescue-efforts-hit-fresh-hurdle-as-dewatering-exercise-halted/article71879033.ece",
+     "published": 1798786455.0
+    },
+    {
+     "title": "Multi-agency operation at Bengal’s explosion-hit mine halted as methane level shoots up",
+     "summary": "On December 13, at least 64 workers were working inside the mine when the explosion ripped through the mine",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/multiagency-operation-at-bengal-s-explosion-hit-mine-halted-as-methane-level-shoots-up-101798774348199.html",
+     "published": 1798774347.0
+    },
+    {
+     "title": "3 more bodies recovered from blast-hit illegal coal mine in Meghalaya, toll rises to 13",
+     "summary": "Five people, one from Assam, have been arrested over the 24 December Tlangmoi explosion; police seized more than 10,000 electric detonators in Khliehriat.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/3-more-bodies-recovered-from-blast-hit-illegal-coal-mine-in-meghalaya-toll-rises-to-13-101798726006162.html",
+     "published": 1798728283.0
+    },
+    {
+     "title": "Bengal's Chinakuri coal mine blast rescue enters day 19, 36 bodies recovered, 19 miners remain missing",
+     "summary": "Six bodies are yet to be recovered and 19 miners remain unaccounted for as rescue teams struggle to pump out water from the flooded Chinakuri mine.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/bengals-chinakuri-coal-mine-blast-rescue-enters-day-19-36-bodies-recovered-19-miners-remain-missing-101798719111412.html",
+     "published": 1798719885.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Ukraine-Russia war latest: Putin made ‘almost no progress’ on frontline in 2026 as Kyiv touts biggest territorial gain",
+     "summary": "Russia made smallest advance in 2026 than in any year since its full-scale invasion began in 2022",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-putin-zelensky-frontline-gains-ceasefire-b3110927.html",
+     "published": 1798778873.0
+    },
+    {
+     "title": "Inside Ukraine’s Largest Counteroffensive of the Year",
+     "summary": "Operation Whale shows that momentum on the battlefield is no longer going Russia’s way.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/europe/ukraine-counteroffensive-operation-whale.html",
+     "published": 1798731847.0
+    },
+    {
+     "title": "North Korea’s Kim vows ‘all possible support’ for Putin – at what price?",
+     "summary": "Despite renewed pledges of solidarity, the scale of North Korea’s continued backing for Russia’s war in Ukraine in 2027 will hinge on what Moscow delivers in return, analysts say. In a New Year messag",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/week-asia/politics/article/3380018/north-koreas-kim-vows-all-possible-support-putin-what-price",
+     "published": 1798775900.0
+    },
+    {
+     "title": "Will Putin cut his losses in Ukraine?",
+     "summary": "Putin may face a risky decision in 2027: whether to order young Russian men into national service.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/will-putin-cut-his-losses-in-ukraine",
+     "published": 1798750800.0
+    },
+    {
+     "title": "Ukraine touts 2026 battlefield gains as Russia’s advance stalls",
+     "summary": "Ukraine returned over 1,200 square kilometres of occupied land to its control in 2026.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/ukraine-touts-2026-battlefield-gains-as-russian-advance-stalls",
+     "published": 1798730911.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "South Africa: South Africa Confirms One Case of the Zika Virus",
+     "summary": "[SAnews.gov.za] The National Health Department says a laboratory-confirmed case of the Zika virus infection has been detected through the Notifiable Medical Conditions (NMC) Surveillance System in an ",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202612310399.html",
+     "published": 1798719644.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Who am I? Plus today's other quizzes",
+     "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cxj00292zr82o",
+     "published": 1798788259.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Defence And Defiance",
+     "summary": "SHIFTING GEARS: A banner in Tehran depicted the mood in the early days of the conflict. Iran preferred peace and love, but, when provoked, it did not hesitate in showing its resilient, defiant side. A",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055179/defence-and-defiance",
+     "published": 1798776107.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "France’s 2027 presidential election has the country and Europe on edge",
+     "summary": "As the 2027 presidential election approaches, France seems to be considering a major shift in its political course. Between radical new agendas and a rejection of traditional parties, the election pro",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/france/20270101-france-s-2027-presidential-election-has-the-country-and-europe-on-edge",
+     "published": 1798784962.0
+    },
+    {
+     "title": "How a Far-Right President in France Would Deliver a New Kind of Shock to Europe",
+     "summary": "A win for Marine Le Pen, the far-right front-runner for the French presidency, would pose one of the biggest tests yet to the idea of an integrated Europe.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/30/world/europe/france-europe-le-pen-eu.html",
+     "published": 1798633895.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Antonelli's brilliance, Ferrari's party trick and F1's biggest flops of 2026",
+     "summary": "From Kimi Antonelli's Monza masterclass to Aston Martin's disastrous season, ESPN picks its winners and losers of F1 in 2026.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "url": "https://www.espn.com/f1/story/_/id/50730896/formula-1-espn-2026-awards",
+     "published": 1798721106.0
+    },
+    {
+     "title": "Christian Horner to Ferrari? What we know, obstacles and the Lewis Hamilton factor",
+     "summary": "How realistic is Christian Horner's return to F1 with Ferrari? ESPN explores the obstacles to a deal and what his arrival could mean for Lewis Hamilton.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "url": "https://www.espn.com/f1/story/_/id/50918407/christian-horner-ferrari-lewis-hamilton",
+     "published": 1798721106.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Lindsay Clancy will not have to undergo another psychiatric exam before murder retrial: judge",
+     "summary": "For now, Lindsay Clancy won't have to undergo another psychiatric examination by prosecutors before her second trial in the killings of her three children begins next year, a Massachusetts judge ruled",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/psychiatric-exam-lindsay-clancy-murder-trial-9.7477397",
+     "published": 1798659300.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Two cattle smugglers killed as SUV overturns while fleeing police checking in Haryana's Nuh",
+     "summary": "Police said two more suspects were inside the car, who managed to survive without any injuries, and were detained.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/two-cattle-smugglers-killed-as-suv-overturns-while-fleeing-police-checking-in-haryanas-nuh-101798711239510.html",
+     "published": 1798711809.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Arsenal to rival Chelsea for Scott - Friday's gossip",
+     "summary": "Arsenal to rival Chelsea for Alex Scott, RB Leipzig up asking price for Antonio Nusa and Bayern Munich officially inform Liverpool of Rio Ngumoha interest, plus more.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/c65yygw78387o",
+     "published": 1798749551.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Uganda to begin pumping crude oil exports in January, president says",
+     "summary": "Uganda expects to start pumping crude oil for export in January, the president announced late Wednesday, a major milestone for the East African country that first discovered commercially viable deposi",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/uganda-begin-pumping-crude-oil-exports-january-president-139268629",
+     "published": 1798664236.0
+    },
+    {
+     "title": "Uganda: Uganda Sets January 22 for First Oil Launch, Rules Out Further Change",
+     "summary": "[New Light] KAMPALA, December 31 - The government has ruled out any further delay to Uganda's first oil, confirming that commercial production will be launched on January 22, 2027.",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010022.html",
+     "published": 1798787973.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Railways reports 100 accidents in 2026, highest figure since 2019",
+     "summary": "LAHORE: Pakistan Railways (PR) reported 100 accidents in 2026, according to the annual performance report released by its spokesperson on Thursday. However, the report did not provide a breakdown of t",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055108/railways-reports-100-accidents-in-2026-highest-figure-since-2019",
+     "published": 1798771333.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Naidu orders comprehensive probe into Telugu student's death at JNU",
+     "summary": "Delhi Police arrested his 20-year-old roommate, who allegedly confessed to killing him with a dumbbell.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/naidu-orders-comprehensive-probe-into-telugu-students-death-at-jnu-101798723090519.html",
+     "published": 1798729995.0
+    },
+    {
+     "title": "Past confrontation, row over girlfriend led to fatal attack, claims JNU murder accused’s family",
+     "summary": "Anitha said Delhi Police facilitated a phone call between Narendhar and his family after his arrest, during which he gave his version of events.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/past-confrontation-row-over-girlfriend-led-to-fatal-attack-claims-jnu-murder-accused-family-101798724858941.html",
+     "published": 1798725068.0
+    },
+    {
+     "title": "JNU students seek CCTV cameras, tighter security at hostel after BTech student’s murder",
+     "summary": "JNU students have flagged security lapses and missing CCTV cameras at Barak hostel a day after a BTech student was killed in his room.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/jnu-students-seek-cctv-cameras-tighter-security-at-hostel-after-btech-student-s-murder-101798718032894.html",
+     "published": 1798719380.0
+    },
+    {
+     "title": "JNU student murder: Accused roommate sent to 14 days' judicial custody",
+     "summary": "Ravi Teja, a 21-year-old third-year engineering student at Delhi's Jawaharlal Nehru University, was found dead in the hostel on Wednesday.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/jnu-student-murder-accused-roommate-sent-to-14-days-judicial-custody-101798709311880.html",
+     "published": 1798709721.0
+    },
+    {
+     "title": "JNU murder: What drove a wedge between 'best friends' Ravi Teja & Narendhar?",
+     "summary": "A 20-year-old JNU engineering student was arrested for allegedly killing roommate and classmate Ravi Teja. Police said Amgothu Narendhar struck Ravi with a dumbbell during a confrontation inside hoste",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/city/delhi/once-best-friend-now-accused-of-roommates-murder-how-female-friend-came-between-jnu-students-ravi-teja-and-narendhar/articleshow/137213635.cms",
+     "published": 1798767669.0
+    },
+    {
+     "title": "JNU student murder: Accused was 'loner' whose social life revolved around roommate",
+     "summary": "Student Amgothu Narendhar was arrested on suspicion of killing roommate Ravi Teja, found dead Wednesday. Both students shared a room in Barak hostel and belonged to JNU’s Telugu student community. Res",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/city/delhi/jnu-student-ravi-teja-murder-accused-narendhar-was-loner-whose-social-life-revolved-around-roommate-say-hostel-residents/articleshow/137214326.cms",
+     "published": 1798771464.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "From AIR show host to top diplomat: New Foreign Secretary Pavan Kapoor’s long journey",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/pavan-kapoor-new-india-foreign-secretary-vikram-misri-successor-11028871/",
+     "published": 1798761620.0
+    },
+    {
+     "title": "Pavan Kapoor succeeds Vikram Misri as Foreign Secretary",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/pavan-kapoor-succeeds-vikram-misri-foreign-secretary-indian-foreign-service-11027269/",
+     "published": 1798638179.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Turkey, Seeking U.S. Stealth Jets, Says It Rid Itself of Russian Missiles",
+     "summary": "The Turkish government has long coveted the American-made F-35 fighter, but was forbidden to acquire it while the Russian weapons were on its soil.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/30/world/europe/turkey-russia-missiles-f-35.html",
+     "published": 1798660782.0
+    },
+    {
+     "title": "Turkey expects U.S. to start lifting sanctions, restrictions as Russian-made S-400s removed",
+     "summary": "Washington ⁠had said the Russian-made defence systems received by Ankara in 2019 ⁠posed a security risk to its F-35 jets and U.S. law still bars Turkey from rejoining Lockheed Martin’s joint jet progr",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/turkey-expects-us-to-start-lifting-sanctions-restrictions-as-russian-made-s-400s-removed/article71878823.ece",
+     "published": 1798762484.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "'We'll see if I come back' - Smith's uncertain future",
+     "summary": "Former Australia captain Steve Smith says \"we'll see if I come back\" to the Melbourne Cricket Ground (MCG) after rain denied New Zealand a chance to seal a series victory.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/cricket/articles/cmdxxq322637o",
+     "published": 1798643788.0
+    },
+    {
+     "title": "Steve Smith puts retirement rumours to rest, keen to help Australia retain BGT",
+     "summary": "Steve Smith has indicated he wants to continue playing Tests and join Australia on its tour to India. Retirement speculation grew before Sydney, but Smith said he had not discussed ending his career a",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-australia/steve-smith-puts-retirement-rumours-to-rest-keen-to-help-australia-retain-border-gavaskar-trophy-in-india/articleshow/137217333.cms",
+     "published": 1798783774.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+     "summary": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "technology",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "published": 1798653726.0
+    },
+    {
+     "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+     "summary": "Snapchat has agreed to implement a 90-minute daily time limit for teens, nighttime restrictions, and new controls over its algorithmic feed as part of the child safety settlement it reached with state",
+     "outlet": "The Verge",
+     "region": "North America",
+     "topic": "technology",
+     "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
+     "published": 1798644226.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Police renew plea for information over suspected 1990 gay hate murder",
+     "summary": "It was on this day, 37 years ago, that 16-year-old Michael Swaczak went missing. His body was found in bushland two weeks later, but his death has never been solved.",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.abc.net.au/news/2027-01-01/police-renew-appeal-over-death-of-newcastle-teen-michael-swaczak/107549360",
+     "published": 1798766618.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Forged by family: Why Notre Dame's Boubacar Traore doesn't take days off",
+     "summary": "Notre Dame's star defender is one to watch ahead of the Irish's CFP quarterfinal and the NFL draft.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "url": "https://www.espn.com/college-football/story/_/id/50913032/boubacar-traore-notre-dame-fighting-irish-cfp",
+     "published": 1798783281.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Praja Seve event in Tikota in Vijayapura on February 2",
+     "summary": "Deputy Commissioner Anand K. holds meeting to review preparations",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/karnataka/praja-seve-event-in-tikota-in-vijayapura-on-february-2/article71877349.ece",
+     "published": 1798788275.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Scientists discover how discarded strawberry leaves could help fight Parkinson’s",
+     "summary": "Strawberry leaves contain more antioxidant polyphenols than the fruit itself and may help protect brain cells against damage linked to Parkinson’s disease. Researchers found that strawberry leaf extra",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+     "published": 1798638021.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "UN peacekeepers' nearly 50-year mandate in Lebanon is ending, and other Mideast news",
+     "summary": "The nearly 50-year mandate of the U.N. peacekeeping force in southern Lebanon is ending with the last day of the year",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/peacekeepers-50-year-mandate-lebanon-ending-mideast-news-139278281",
+     "published": 1798786715.0
+    },
+    {
+     "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
+     "summary": "The United Nations will continue to support Lebanon after the upcoming departure of its decades-long peacekeeping mission there, a senior official with the world body said in an end of year message.",
+     "outlet": "UN News",
+     "region": "Global",
+     "topic": "",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169088",
+     "published": 1798632000.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
+     "summary": "The vehicle had been travelling to Georgia for new year's celebrations before it plunged 50m down a slope.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o",
+     "published": 1798715315.0
+    },
+    {
+     "title": "Turkey bus crash kills more than 20 on New Year's tour to Georgia",
+     "summary": "A tour bus plunged some 50 meters into a ravine on the Erzurum-Tortum highway in northeastern Turkey.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/turkey-bus-crash-kills-more-than-20-on-new-year-s-tour-to-georgia/a-80324203",
+     "published": 1798705860.0
+    },
+    {
+     "title": "Tour Bus Crash in Turkey Kills at Least 23",
+     "summary": "In icy conditions, a passenger bus broke through barriers and rolled some 50 yards down a snowy bank. The vehicle had been traveling to Georgia for New Year’s.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/europe/turkey-bus-crash.html",
+     "published": 1798722022.0
+    },
+    {
+     "title": "Bus crash on highway in Turkey kills 23 people, injures 26, state media reports",
+     "summary": "A bus crash in Turkey has killed 23 people and injured 26",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/bus-crash-highway-eastern-turkey-kills-23-people-139277022",
+     "published": 1798721901.0
+    },
+    {
+     "title": "Bus crash in eastern Turkey kills 23, state media reports",
+     "summary": "Turkish state media reported 23 people were killed and 26 injured after a tour bus fell off the shoulder of the Tortum highway near the city of Erzurum in northeastern Turkey early Thursday morning.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/fatal-bus-crash-turkey-9.7477855",
+     "published": 1798715156.0
+    },
+    {
+     "title": "23 killed, 25 injured in bus crash in eastern Turkiye",
+     "summary": "The bus, part of a seven-vehicle tour convoy travelling from Diyarbakir to the Georgian cities of Batumi and Tbilisi, lost control due to ice on the road and plunged 164 feet down an embankment",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/bus-crash-in-eastern-turkiye-several-killed-scored-injured/article71875591.ece",
+     "published": 1798699105.0
+    },
+    {
+     "title": "23 dead as New Year tour bus plunges off road in north-east Turkey",
+     "summary": "There were 45 passengers and three staff members on the coach.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/23-dead-as-new-year-tour-bus-plunges-off-road-in-north-east-turkey",
+     "published": 1798703940.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "The adventure of an unlikely GB team before the padel boom",
+     "summary": "How two Spaniards and a nearly 80-year-old Briton took Great Britain to the padel World Championships when hardly anyone knew what the sport was.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/tennis/articles/cm4ggd1pexdno",
+     "published": 1798789117.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "‘Year of milestones’: Naidu hails 2026 aviation growth, says 10 airport projects set for 2027",
+     "summary": "India’s aviation sector hit record demand in 2026, opening airports and advancing regional connectivity, aircraft manufacturing and sustainable aviation fuel.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/year-of-milestones-naidu-hails-2026-aviation-growth-says-10-airport-projects-set-for-2027-101798784252512.html",
+     "published": 1798784251.0
+    },
+    {
+     "title": "From missile tech to marine engines: What India's defence sector achieved in 2026",
+     "summary": "India advanced several domestic defence programmes in 2026, seeking to reduce foreign dependence and address military capability gaps. The Army's Zorawar light tank, valued at Rs 17,256 crore, is prog",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/defence/news/from-missile-tech-to-marine-engines-what-indias-defence-sector-achieved-in-2026/articleshow/137218026.cms",
+     "published": 1798787137.0
+    },
+    {
+     "title": "Fighter jets to submarines: India's major defence programmes lined up for 2027",
+     "summary": "India's defence sector is expected to advance four programmes in 2027, covering fighter aircraft, engine development and submarines. The Tejas Mk2 prototype may roll out in March, with its maiden flig",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/defence/news/fighter-jets-to-submarines-indias-major-defence-programmes-lined-up-for-2027/articleshow/137216494.cms",
+     "published": 1798781991.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+     "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o",
+     "published": 1798714357.0
+    },
+    {
+     "title": "Al Jazeera Journalist Killed in Strikes on Sudan Hotel",
+     "summary": "Eltayib Hassan, a cameraman, was among three civilians killed in drone strikes, as clashes between Sudan and Ethiopia risk a wider conflict between the two countries.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
+     "published": 1798744688.0
+    },
+    {
+     "title": "Sudan: Al Jazeera Cameraman Eltayib Hassan Killed in Drone Strike in Sudan",
+     "summary": "[CPJ] Washington, D.C. -- The Committee to Protect Journalists condemns the killing of Al Jazeera cameraman Eltayib Hassan in a drone strike on a hotel in the eastern Sudanese city of Gedaref, in what",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010023.html",
+     "published": 1798787974.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "₹8.13 crore siphoned off from Graphic Era Educational Society accounts in Dehradun",
+     "summary": "Crucially, no OTP (One-Time Password) was generated, nor was any authorisation sought from the account holder for these transactions",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/uttarakhand/813-crore-siphoned-off-from-graphic-era-educational-society-accounts-in-dehradun/article71879160.ece",
+     "published": 1798781695.0
+    },
+    {
+     "title": "Seven who drained 90-year-old Gujarat man’s account of ₹5.9 crore arrested",
+     "summary": "The suspects posed as officers of the Anti-Terrorism Squad, the Mumbai police and the Enforcement Directorate, and persuaded the old man to transfer the money",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/seven-who-drained-90-year-old-gujarat-man-s-account-of-rs-5-9-crore-arrested-101798780049623.html",
+     "published": 1798780049.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+     "summary": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "technology",
+     "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o",
+     "published": 1798681959.0
+    },
+    {
+     "title": "Australia’s largest supermarket chain loses more than $1bn in sales to pre-Christmas cyberattack",
+     "summary": "Woolworths says it’s making progress in restoring systems and expects all core retail operations to be functioning by end of January",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/australasia/woolworths-cyberattack-sales-disruption-loss-australia-b3110519.html",
+     "published": 1798710490.0
+    },
+    {
+     "title": "Australian supermarket chain expects to resume online services",
+     "summary": "Australia’s largest supermarket chain Woolworths Group says it expects to resume online shopping and delivery services in January following cyberattacks",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/australian-supermarket-chain-expects-resume-online-services-january-139275254",
+     "published": 1798689955.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "🔴 Follow live: Macron delivers his final New Year's speech as French president",
+     "summary": "",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/france/20261231-macron-expected-to-address-major-challenges-ahead-in-final-new-year-s-speech",
+     "published": 1798743516.0
+    },
+    {
+     "title": "Macron says in farewell NYE address that 'history will judge' his 10 years in power",
+     "summary": "French President Emmanuel Macron says that “history will judge” his 10 years in office and that it was “the greatest honor” of his life to serve France",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/macron-farewell-new-years-eve-address-history-judge-139287021",
+     "published": 1798751360.0
+    },
+    {
+     "title": "Macron says in his farewell New Year’s Eve address that ’history will judge’ his 10 years in power",
+     "summary": "Mr. Macron reflected on his 10 years in power, acknowledging some failures",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/macron-says-in-his-farewell-new-years-eve-address-that-history-will-judge-his-10-years-in-power/article71878014.ece",
+     "published": 1798780708.0
+    },
+    {
+     "title": "France’s Macron defends his record in last New Year speech: ‘history shall judge’",
+     "summary": "French President Emmanuel Macron said on Thursday history would judge his ⁠presidency, using his final New Year’s ⁠speech to analyse 10 years marked ⁠by some wins and even more setbacks. “Time shall p",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/world/europe/article/3380001/frances-macron-defends-his-record-last-new-year-speech-history-shall-judge",
+     "published": 1798751729.0
+    },
+    {
+     "title": "'History shall judge': Macron defends his record in last New Year speech",
+     "summary": "PARIS, Dec 31 - French President Emmanuel Macron said on Thursday history would judge his presidency, using his final New Year’s speech to analyse 10 years marked by some wins and even more setbacks.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/history-shall-judge-macron-defends-his-record-in-last-new-year-speech",
+     "published": 1798750187.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Street Names and Numbers Are Coming to Rural Canadian Communities",
+     "summary": "In the Northwest Territories, small communities are adopting street names for the first time as they face pressure to modernize.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/canada/rural-canada-street-names-numbers.html",
+     "published": 1798711264.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Taiwan's Lai calls for peace with China as Xi urges reunification",
+     "summary": "Taiwan's President Lai Ching-te calls for peace with China and preservation of the status quo in his New Year's address",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/taiwans-lai-calls-peace-china-xi-urges-reunification-139294734",
+     "published": 1798792056.0
+    },
+    {
+     "title": "Taiwan-made and China-made are different, must not be confused: President Lai Ching-te after Trump’s remark",
+     "summary": "The Taiwan President was responding to remarks by U.S. President Trump earlier this week ⁠in a social media post that referred to Taiwan as part of China and said “almost all Chips are made in China (",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/taiwan-made-and-china-made-are-different-must-not-be-confused-president-lai-ching-te-after-trumps-remark/article71879005.ece",
+     "published": 1798781411.0
+    },
+    {
+     "title": "Xi calls on more people in Taiwan to join ’reunification’ cause in New Year message",
+     "summary": "The Chinese President’s comment came as concerns grew over the fate of Taiwan, which U.S. President Donald Trump recently suggested was part of China",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message/article71877677.ece",
+     "published": 1798737167.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Railways (Amendment) Act gets presidential assent",
+     "summary": "The law provides a legal framework for construction, operation, maintenance, financing, safety and dispute resolution of high-speed railway systems and punishment for damaging railway property",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/railways-amendment-act-gets-presidential-assent/article71877824.ece",
+     "published": 1798778749.0
+    },
+    {
+     "title": "Parliament passes Railways (Amendment) Bill, Minister Ashwini Vaishnaw rejects privatisation concern",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/railways-amendment-bill-2026-lok-sabha-passed-ashwini-vaishnaw-11026276/",
+     "published": 1798587911.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Did Dak get robbed? Let's pick the 16 biggest Pro Bowl snubs for the AFC and NFC rosters",
+     "summary": "Should Dak be a Pro Bowler? Do Styles, Shakir and Hubbard have cases? We picked all-star snubs.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "url": "https://www.espn.com/nfl/story/_/id/50915524/2027-nfl-pro-bowl-roster-snubs-misses-prescott-styles-hubbard",
+     "published": 1798778106.0
+    }
+   ]
+  },
+  {
+   "label": 3,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+     "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+     "published": 1798748131.0
+    },
+    {
+     "title": "New Year ceasefire between Russia and Ukraine takes effect - but violations reported",
+     "summary": "A planned New Year ceasefire between Russia and Ukraine has come into effect - after the two warring countries exchanged prisoners of war (POWs) for the second time in two days.",
+     "outlet": "Sky News",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://news.sky.com/story/new-year-ceasefire-between-russia-and-ukraine-takes-effect-after-two-sides-exchange-prisoners-of-war-13628815",
+     "published": 1798682520.0
+    },
+    {
+     "title": "Russia, Ukraine exchange 350 POWs each in latest swap",
+     "summary": "Russia and Ukraine have completed the latest stage of a prisoner-of-war exchange, bringing the total number of personnel swapped this week to 1,400. A 48-hour ceasefire to mark the New Year also came ",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/russia-ukraine-exchange-350-pows-each-in-latest-swap/a-80325254",
+     "published": 1798720020.0
+    },
+    {
+     "title": "Live: Russia and Ukraine mark New Year as truce appears to hold",
+     "summary": "A 48-hour truce between Russia and Ukraine largely appeared to hold overnight on Thursday as both countries marked the New Year, despite some reports of violations on both sides. Follow our liveblog f",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/europe/20270101-live-russia-and-ukraine-mark-new-year-as-truce-appears-to-hold",
+     "published": 1798783828.0
+    },
+    {
+     "title": "Russia and Ukraine swap hundreds more prisoners on first day of New Year ceasefire",
+     "summary": "Russia and Ukraine swapped 350 prisoners of war each on Thursday, completing the latest stage of the largest exchange since the start of the war, even as they accused each other of violating a 48-hour",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire",
+     "published": 1798753880.0
+    },
+    {
+     "title": "Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce",
+     "summary": "At least nine regions of Ukraine reported major power cuts as Russia tried to break the backs of cities by shutting off heat and electricity.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html",
+     "published": 1798664830.0
+    },
+    {
+     "title": "Ukraine, Russia swap prisoners as New Year's ceasefire takes hold",
+     "summary": "A second short truce between Russia and Ukraine has come into effect for New Year's, and the two sides have carried out another large-scale prisoner exchange.",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/",
+     "published": 1798729377.0
+    },
+    {
+     "title": "Ukraine, Russia begin New Year's ceasefire after deadly strikes",
+     "summary": "A New Year's ceasefire took effect hours after the two countries exchanged 1,400 prisoners of war and Russian missile and drone attacks disrupted water and power supplies across parts of Ukraine.",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/",
+     "published": 1798678560.0
+    },
+    {
+     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "summary": "Russia and Ukraine have started a 48-hour ceasefire to mark New Year's and exchanged 700 prisoners of war",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131",
+     "published": 1798791500.0
+    },
+    {
+     "title": "Russia and Ukraine enter 2-day New Year's ceasefire, swap hundreds more prisoners",
+     "summary": "Russia and Ukraine began a 48-hour ceasefire Thursday to mark the new year and swapped 700 more prisoners of war as part of the largest exchange since Moscow began its all-out invasion of its neighbou",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/russia-ukraine-war-new-year-ceasefire-prisoner-swap-9.7477906",
+     "published": 1798720542.0
+    },
+    {
+     "title": "Intense Russian bombardment in Ukraine precedes 2nd ceasefire, prompting questions about peace",
+     "summary": "The attacks appear to follow a pattern of Moscow and Kyiv intensifying missile and drone activity before and after short ceasefires brokered by U.S. peace efforts, prompting some observers to question",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/ukraine-russia-ceasefire-bombardment-9.7477093",
+     "published": 1798660858.0
+    },
+    {
+     "title": "Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged",
+     "summary": "With the second of three holiday ceasefires in effect and with ⁠the hours ticking down to the New Year, many Ukrainians were preparing to celebrate amid recurring power cuts linked to recent Russian a",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/russia-ukraine-trade-accusations-of-breaking-new-year-truce-as-700-pows-are-exchanged/article71878011.ece",
+     "published": 1798760228.0
+    },
+    {
+     "title": "Russian governor says Ukrainian attacks killed five in border region",
+     "summary": "Russia and Ukraine are ⁠observing a New Year truce ‌and are set to exchange 700 prisoners of war each between December 30 and ‌31",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/russian-governor-says-ukrainian-attacks-killed-five-in-border-region/article71876010.ece",
+     "published": 1798707044.0
+    },
+    {
+     "title": "Russia, Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "summary": "Russia and Ukraine accused each other of violating last week’s ceasefire, and the heavy fighting has continued despite compromises on prisoners and short-term holiday truces",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/russia-ukraine-new-year-ceasefire/article71875093.ece",
+     "published": 1798705795.0
+    },
+    {
+     "title": "Russia kills six in violation of ceasefire, Ukraine says",
+     "summary": "At least 4,681 drone attacks, 990 cases of shelling and 55 assault actions by Russia were registered over the truce period.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/russia-kills-six-in-violation-of-ceasefire-ukraine-says",
+     "published": 1798789813.0
+    },
+    {
+     "title": "Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged",
+     "summary": "Ukraine said a Russian drone attack hit a civilian vehicle in the eastern city of Kharkiv, killing the driver.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+     "published": 1798713475.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Probe ordered into newborn’s death in ‘rat attack’ at Khairpur hospital",
+     "summary": "SUKKUR: An inquiry into the death of a newborn at the Lady Willingdon Hospital, Khairpur, was initiated on Thursday after the parents and relatives of the baby alleged that the infant was bitten to de",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055094/probe-ordered-into-newborns-death-in-rat-attack-at-khairpur-hospital",
+     "published": 1798765052.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Cold weather prevails in Punjab and Haryana; Faridkot reels at 1.2°C",
+     "summary": "According to the MeT Office in Chandigarh, among other places in Punjab, Amritsar recorded a low of 3.9°C",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/punjab/cold-weather-prevails-in-punjab-and-haryana-faridkot-reels-at-12c/article71879343.ece",
+     "published": 1798787457.0
+    },
+    {
+     "title": "Delhi greets new year with chilly morning, low of 6.4 degrees Celsius; air quality 'poor'",
+     "summary": "Safdarjung, the city's base weather station, recorded a minimum temperature of 6.4°C, 0.5 notch below normal, as of 8.30 a.m.",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/cities/Delhi/delhi-greets-new-year-with-chilly-morning-low-of-64-degrees-celsius-air-quality-poor/article71879156.ece",
+     "published": 1798781877.0
+    },
+    {
+     "title": "Delhi welcomes a chilly New Year's Day as Palam records 4.8°C; AQI remains ‘poor’",
+     "summary": "The maximum temperature on Thursday remained below normal across the city. Safdarjung recorded a maximum of 18.6°C, 1.8 degrees below normal",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/delhi-welcomes-a-chilly-new-years-day-as-palam-records-4-8-c-aqi-remains-poor-weather-update-101798778157299.html",
+     "published": 1798778585.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Decades-old Apollo Moon rocks are rewriting the story of Earth’s oceans",
+     "summary": "Apollo Moon rocks have revealed that water-rich meteorites arriving over the past 4 billion years could not have supplied most of Earth’s water. The discovery challenges a long-standing theory about t",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261217201322.htm",
+     "published": 1798559533.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "USTR Greer lists trade deal with India among concrete wins in 2026",
+     "summary": "Prime Minister Narendra Modi and Mr. Trump announced the substantial conclusion of the interim bilateral trade agreement negotiations on the sidelines of the G20 summit in Miami on December 14",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/ustr-greer-lists-trade-deal-with-india-among-concrete-wins-in-2026/article71878862.ece",
+     "published": 1798770867.0
+    },
+    {
+     "title": "‘Real King of 2026’: Piyush Goyal hails India’s trade deals in 2026 and $859 bn exports",
+     "summary": "In December 2026, India advanced trade agreements with Canada, the United States and the European Union. Piyush Goyal described the progress as a “December trade hat-trick,” citing rising exports and ",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/business/india-business/real-king-of-2026-piyush-goyal-hails-indias-trade-deals-in-2026-and-859-billion-exports/articleshow/137218953.cms",
+     "published": 1798790821.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "The men's footballers who could be on the move in January",
+     "summary": "BBC Sport looks at some of the star men's footballers who could be on the move in the winter transfer window.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cmrllk63201no",
+     "published": 1798744050.0
+    },
+    {
+     "title": "Championship transfer window - your club-by-club guide",
+     "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cwr77rxdmkd0o",
+     "published": 1798721340.0
+    },
+    {
+     "title": "Man United's January transfers: What do they need, and which players will leave?",
+     "summary": "Kobbie Mainoo to go? Sign Robert Lewandowski? With relegation still a real risk, Mark Ogden and Gab Marcotti debate the bold January moves that could rescue Manchester United's season.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "url": "https://www.espn.com/soccer/story/_/id/50911361/manchester-united-january-transfers-signings-exits",
+     "published": 1798757053.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Kirti Azad seeks probe into Mahua Moitra’s ‘financial irregularities’, submits documents to Speaker",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/kirti-azad-mahua-moitra-alleged-financial-irregularities-11027355/",
+     "published": 1798642014.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "General Assembly adopts trimmed $3.39 billion budget for 2027",
+     "summary": "Amid continued reform efforts and financial constraints, the UN General Assembly adopted late Wednesday night a trimmed $3.39 billion budget for 2027 after its budget committee reached consensus follo",
+     "outlet": "UN News",
+     "region": "Global",
+     "topic": "",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169093",
+     "published": 1798718400.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+     "summary": "Saudi authorities on Thursday issued ‌an alert of potential danger, after a ‌Houthi ⁠warning urged people to immediately evacuate ⁠Al Majdoul Tower in Riyadh",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/business/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh/article71875136.ece",
+     "published": 1798686810.0
+    },
+    {
+     "title": "Oil surges 7pc on renewed war fears",
+     "summary": "HOUSTON: Oil prices rose nearly 7 per cent on Thursday after US President Donald Trump’s top security officials met to discuss next steps in the Iran war, adding to upward pressure on prices following",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055083/oil-surges-7pc-on-renewed-war-fears",
+     "published": 1798765061.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Businesses must now make it easier to cancel an unwanted subscription - here's how",
+     "summary": "Firms must warn customers when an renewal payment is due, giving them time to decide whether to end the contract.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "url": "https://www.bbc.co.uk/news/articles/cq62p151y2exo",
+     "published": 1798762513.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Trump blocks US money transfers to Somalia over terror claims as officials warn of ‘devastating’ impact",
+     "summary": "President Donald Trump barred money transfers to Somalia via the United States",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-blocks-money-transfers-somalia-b3110626.html",
+     "published": 1798717766.0
+    },
+    {
+     "title": "Trump Considers Blocking Somalis From Sending Money Home",
+     "summary": "President Trump announced plans to ban U.S. cash transfers to Somalia, arguing without evidence that the money benefited terrorists.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/30/world/africa/somalia-trump-remittances-cash.html",
+     "published": 1798673098.0
+    },
+    {
+     "title": "Trump Signs Order to Prohibit Money Transfers to Somalia",
+     "summary": "President Donald Trump on Wednesday signed an executive order prohibiting money transfers to Somalia, the latest step by the administration singling out migrants from that country.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.livemint.com/news/us-news/trump-signs-order-to-prohibit-money-transfers-to-somalia-11798791554056.html",
+     "published": 1798791553.0
+    },
+    {
+     "title": "Somalia: Somali Families Face Hardship As Trump Bans Money Transfers From U.S.",
+     "summary": "[RFI] United States President Donald Trump has signed an executive order banning money transfers from the US to Somalia, cutting off a vital source of income for families in the country. With millions",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010001.html",
+     "published": 1798786863.0
+    },
+    {
+     "title": "Somalia: Trump Signs Order Banning Money Transfers to Somalia From the U.S.",
+     "summary": "[Shabelle] Washington -- President Donald Trump signed an executive order Wednesday prohibiting money transfers to Somalia from or through the United States, escalating his repeated attacks on Somalis",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202612310396.html",
+     "published": 1798719168.0
+    },
+    {
+     "title": "Somalia: Trump Signs Executive Order Banning U.S. Money Transfers to Somalia",
+     "summary": "[Horn Diplomat] Washington, Dec. 31 -- U.S. President Donald Trump has signed an executive order prohibiting money transfers to Somalia from or through the United States, citing national security conc",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010019.html",
+     "published": 1798787970.0
+    },
+    {
+     "title": "Somalia: Somalis Fear Humanitarian Fallout From Trump's Remittance Ban",
+     "summary": "[Shabelle] Somalis warned Thursday that US President Donald Trump's ban on money transfers to Somalia could deepen the country's humanitarian crisis by cutting off a financial lifeline for millions of",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010017.html",
+     "published": 1798787969.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Indian Presidential election to Assembly polls: Major upcoming events in 2027",
+     "summary": "Major national and global events in 2027: While India will witness Presidential election and Assembly polls in seven States, United Nations will see a new Secretary-General at its helm next year",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/major-upcoming-events-in-2027-indian-presidential-election-state-assembly-census/article71803819.ece",
+     "published": 1798785145.0
+    },
+    {
+     "title": "Preview 2027: A year of crucial questions; hopefully answers too",
+     "summary": "The long arc of 2027 will be dominated by questions around three ongoing processes that will reshape India: delimitation, regional parties and the census.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/preview-2027-a-year-of-crucial-questions-hopefully-answers-too-101798772746087.html",
+     "published": 1798773494.0
+    },
+    {
+     "title": "Preview 2027: Delimitation, key electoral battles set to shape political landscape",
+     "summary": "As we head into 2027, with a regime now entering its 14th year in office, there are real and palpable governance deficits.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/preview-2027-delimitation-key-electoral-battles-set-to-shape-political-landscape-101798769437440.html",
+     "published": 1798769907.0
+    },
+    {
+     "title": "Preview 2027: India’s foreign policy navigates turbulence on multiple fronts",
+     "summary": "On the broader global stage, the relationship with the US will continue to be a challenge, despite an apparent breakthrough by the two sides.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/preview-2027-india-s-foreign-policy-navigates-turbulence-on-multiple-fronts-101798766641054.html",
+     "published": 1798767123.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Taiwan question and tech rivalry to test US-China ties in 2027, Wang Jisi warns",
+     "summary": "A full reversal in US-China ties is unlikely in 2027, but friction and periodic volatility will be hard to avoid, veteran Peking University academic Wang Jisi predicts. “Stability will hinge not only ",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/china/diplomacy/article/3379975/taiwan-question-and-tech-rivalry-test-us-china-ties-2027-wang-jisi-warns",
+     "published": 1798768835.0
+    },
+    {
+     "title": "What do the US military’s 2026 advances mean for its arms race with China?",
+     "summary": "From its first long-range hypersonic missile battery to a live-fire uncrewed combat aircraft test, the US advanced several marquee conventional military programmes in 2026 that could affect the milita",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/china/military/article/3379954/what-do-us-militarys-2026-advances-mean-its-arms-race-china",
+     "published": 1798727407.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "National Medical Commission proposes raising faculty age to 75 from 70",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/national-medical-commission-proposes-raising-faculty-age-to-75-from-70-11027460/",
+     "published": 1798649630.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Drone attack on Sudan near Ethiopia border kills cameraman",
+     "summary": "The RSF and Sudan's army have been at war since April 2023",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/drone-attack-on-sudan-near-ethiopia-border-kills-cameraman/article71875127.ece",
+     "published": 1798684088.0
+    },
+    {
+     "title": "Sudan denies Ethiopian charge of killing civilians by shelling border town",
+     "summary": "NAIROBI, Dec 31 - Sudan on Thursday rejected Ethiopian accusations that it had killed scores of civilians by shelling the border town of Metema on Sunday, the latest increase in tension in a region st",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/ethiopia-says-sudan-shelling-killed-scores-of-civilians-in-border-town",
+     "published": 1798708142.0
+    },
+    {
+     "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
+     "summary": "Sudan said it has evidence of the RSF launching drone attacks from Ethiopia, raising fears of a larger conflict.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount",
+     "published": 1798787427.0
+    },
+    {
+     "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
+     "summary": "Escalating violence in Gedaref state, in the eastern part of Sudan, is taking a devastating toll on civilians and driving further displacement, the UN humanitarian coordination office, OCHA, said on T",
+     "outlet": "UN News",
+     "region": "Global",
+     "topic": "",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169098",
+     "published": 1798718400.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "France takes down ID and passport website as a precaution after hacks",
+     "summary": "The French website for processing ID cards, passports and driving licences was temporarily pulled offline \"as a precautionary measure\" on Thursday after users' personal data was stolen in the second s",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/france/20261231-france-takes-down-id-and-passport-website-after-latest-data-breach",
+     "published": 1798740743.0
+    },
+    {
+     "title": "France ID card website offline after data breach, says ministry",
+     "summary": "The France Titres website was pulled offline and services temporarily halted “as a precautionary measure”.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/france-id-card-website-offline-after-data-breach-says-ministry",
+     "published": 1798745298.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "European leaders address war, economic challenges in New Year messages",
+     "summary": "From Ukraine to Italy, leaders call for greater security and reflect on the financial pressures facing households.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages",
+     "published": 1798765539.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Real Madrid agree to sign Gabriel, 16, on three-year deal",
+     "summary": "Real Madrid agree to sign Manchester United's highly rated forward JJ Gabriel on a three-year contract.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cjy566g6ggvro",
+     "published": 1798734482.0
+    },
+    {
+     "title": "JJ Gabriel, 16-year-old sensation, joins Real Madrid after Man United exit",
+     "summary": "Gabriel, tipped a future superstar, is expected to join Real Madrid's reserve team, which plays in the third division.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://www.aljazeera.com/sports/2027/1/1/jj-gabriel-manchester-united-real-madrid-transfer-sign-football",
+     "published": 1798783328.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+     "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
+     "published": 1798776627.0
+    },
+    {
+     "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
+     "summary": "President Donald Trump has raised tariffs on cars imported from Canada",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/canada-trump-washington-white-house-plants-b3110871.html",
+     "published": 1798756935.0
+    },
+    {
+     "title": "US raises tariffs on Canadian vehicles, auto parts",
+     "summary": "Canada's Prime Minister Mark Carney slammed US President Donald Trump's move, saying the tariff hike violates a trade agreement.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/us-raises-tariffs-on-canadian-vehicles-auto-parts/a-80329986",
+     "published": 1798792620.0
+    },
+    {
+     "title": "The U.S. raises tariffs on vehicles and auto parts from Canada to 35%",
+     "summary": "What the latest tariffs on Canadian imports will mean for the American car industry.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent",
+     "published": 1798757449.0
+    },
+    {
+     "title": "Canadian Auto Industry, Battered by Trump Tariffs, Prepares for New Ones",
+     "summary": "Even before President Trump acted, some Canadians said the mere threat of tariffs was hurting business. Some said new ones might end up stalling the auto industry on both sides of the border.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html",
+     "published": 1798762894.0
+    },
+    {
+     "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
+     "summary": "Duties on passenger cars and car parts from Canada will increase to 35% from 25%, the White House said in a fact sheet",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece",
+     "published": 1798780996.0
+    },
+    {
+     "title": "U.S. widens Section 232 tariffs to include refined copper, experts say Indian exports won’t be hit",
+     "summary": "India’s copper exports to the U.S. are relatively small, and refined copper makes up less than 0.5% of that amount",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/business/Economy/us-widens-section-232-tariffs-to-include-refined-copper-experts-say-indian-exports-wont-be-hit/article71876190.ece",
+     "published": 1798713344.0
+    },
+    {
+     "title": "Trump raises Canada auto tariffs to 35%, escalating trade tensions",
+     "summary": "US President Donald Trump on Thursday raised tariffs on Canadian passenger vehicles and automotive ⁠parts to 35 per cent from 25 per cent, the White House said, reigniting a simmering trade war with C",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions",
+     "published": 1798757416.0
+    },
+    {
+     "title": "US raises tariff on Canadian autos to 35% from 25%, intensifying trade war",
+     "summary": "The increase may erode the competitiveness of one of the world’s most integrated supply chains.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/united-states/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25",
+     "published": 1798762200.0
+    },
+    {
+     "title": "Trump hits refined copper imports with 15% import tariff",
+     "summary": "Dec 31 - President Donald Trump imposed a 15% tariff on refined copper imports starting January 1, sending global prices of the metal surging as the White House tries to reduce dependence on overseas ",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/trump-imposes-15-import-duty-on-refined-copper-from-january-1",
+     "published": 1798707528.0
+    },
+    {
+     "title": "Trump announces 15 percent tariff on copper imports to US",
+     "summary": "White House says tariff will take effect from Friday and double to 30 percent in January 2028.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us",
+     "published": 1798767686.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Zelenskyy tells Ukrainians to take pride in wartime accomplishments",
+     "summary": "Zelenskyy produced a list of technological accomplishments, including drone technology that Ukraine offers other countries, newly ‌deployed ballistic missiles and details ​of strikes on Russian target",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments/article71878923.ece",
+     "published": 1798775068.0
+    },
+    {
+     "title": "Zelenskiy tells Ukrainians to take pride in wartime accomplishments",
+     "summary": "Dec 31 - President Volodymyr Zelenskiy told Ukrainians in a New Year's message on Thursday they should take pride in the country's wartime accomplishments, including drone and ballistic missile techno",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments",
+     "published": 1798756593.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "The worrying lifestyle: Keralam’s NCD challenges continue despite public health efforts",
+     "summary": "A significant number of Keralites are affected by lifestyle diseases. C. Maya looks at government initiatives to tackle the non-communicable diseases burden, gaps in follow-up and continuity of care, ",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/kerala/the-worrying-lifestyle/article71870252.ece",
+     "published": 1798788191.0
+    }
+   ]
+  },
+  {
+   "label": 3,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+     "summary": "President Trump accuses Iran of \"misbehaving\" after Tehran said it was \"locked and loaded\" to confront any new aggression.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o",
+     "published": 1798784023.0
+    },
+    {
+     "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+     "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
+     "published": 1798720397.0
+    },
+    {
+     "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+     "summary": "Iran's foreign minister says the country is ready for war with the United States",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/iran-united-states-donald-trump-tehran-israel-b3110587.html",
+     "published": 1798713536.0
+    },
+    {
+     "title": "Trump weighs major strikes on Iran to ‘get them back to the negotiating table’, says report",
+     "summary": "President Donald Trump has reportedly met with national security officials to discuss revised strategy now that regional ally Israel is being led by Gadi Eisenkot administration",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-iran-strikes-israel-negotiations-b3110535.html",
+     "published": 1798711237.0
+    },
+    {
+     "title": "Iran 'loaded, locked' against any renewed US strikes: foreign minister",
+     "summary": "Iranian Foreign Minister Abbas Araghchi has warned the US against further strikes following reports that President Donald Trump is weighing whether to resume major combat operations against Iran.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554",
+     "published": 1798712580.0
+    },
+    {
+     "title": "Iran ‘Ready for War,’ Foreign Minister Says, as Trump Considers Renewed Strikes",
+     "summary": "The comments by the Iranian minister, Abbas Araghchi, came after reports that President Trump was thinking about new military action.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-war-reaction-trump-us-strikes.html",
+     "published": 1798729712.0
+    },
+    {
+     "title": "'Do not threaten us': Iran warns it's ready for return to war as Trump said to mull resuming strikes",
+     "summary": "Iran said on Thursday it was prepared for a return to all-out warfare as U.S. President Donald Trump's top security officials weighed their next steps in ‌a conflict that has engulfed the region, whil",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/iran-war-trump-strikes-9.7477890",
+     "published": 1798717606.0
+    },
+    {
+     "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+     "summary": "Trump’s remarks followed combative statements from Tehran after media reports that Trump was considering fresh strikes",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece",
+     "published": 1798781357.0
+    },
+    {
+     "title": "Iran ‘loaded, locked’ as Trump reportedly mulls new strikes",
+     "summary": "Abbas Araghchi said Iran is ‘ready for war, more prepared than ever before’ while warning the U.S. not to ‘threaten’ Tehran",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+     "published": 1798723968.0
+    },
+    {
+     "title": "Iran ready for war as Trump weighs fresh strikes",
+     "summary": "• Araghchi says armed forces are ‘loaded and locked’ for confrontation, warns of wider regional fallout • Iranian army reports strikes on 13 vessels in Strait of Hormuz MINAB: Iran’s foreign minister ",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055145/iran-ready-for-war-as-trump-weighs-fresh-strikes",
+     "published": 1798769890.0
+    },
+    {
+     "title": "‘No war, no peace’? Iran braces for status quo even as renewed fighting looms",
+     "summary": "Iran is preparing for two more years of “no war, no peace” during the remainder of President Donald Trump’s term as it seeks to weaken the US capacity to resume large-scale hostilities, according to a",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/week-asia/politics/article/3379989/no-war-no-peace-iran-braces-status-quo-even-renewed-fighting-looms",
+     "published": 1798728356.0
+    },
+    {
+     "title": "Trump says no attacks imminent but Iran is ‘misbehaving’",
+     "summary": "Several media outlets have reported that Trump is considering a new wave of major air strikes against Iran.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/united-states/trump-says-no-attacks-imminent-but-iran-is-misbehaving",
+     "published": 1798776600.0
+    },
+    {
+     "title": "Iran says ‘loaded, locked’ against threat of renewed US attacks",
+     "summary": "Trump is said to be weighing a new round of attacks, after a period of limited action in the Gulf.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/middle-east/iran-says-loaded-locked-against-threat-of-renewed-us-attacks",
+     "published": 1798718040.0
+    },
+    {
+     "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+     "summary": "DUBAI, Dec 31 - Iran said on Thursday that it was ready for a return to open warfare after US President Donald Trump reportedly met top security officials to discuss next steps in the conflict includi",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/middle-east/iran-says-new-us-attack-would-threaten-the-whole-region",
+     "published": 1798707208.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "HC pulls up HP govt over using HRTC buses for rallies; says transport employees owed ₹100 cr",
+     "summary": "HC pulls up HP govt over using HRTC buses for rallies; says transport employees owed ₹100 cr",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/hc-pulls-up-hp-govt-over-using-hrtc-buses-for-rallies-says-transport-employees-owed-rs-100-cr-101798707655721.html",
+     "published": 1798707655.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Forest Department staff injured in elephant attack in Kodagu district",
+     "summary": "He was part of a team that was driving away a herd of elephants from a coffee plantation on December 31 evening",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/karnataka/forest-department-staff-injured-in-elephant-attack-in-kodagu-district/article71879283.ece",
+     "published": 1798789133.0
+    },
+    {
+     "title": "Karnataka elephant death: Probe panel rules out tranquilliser overdose, identifies critical lapse",
+     "summary": "The panel found the elephant suffered injuries to its left foreleg, eventually leading to acute heart and lung failure",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/karnataka-elephant-death-probe-panel-rules-out-tranquilliser-overdose-identifies-critical-lapse-101798786891992.html",
+     "published": 1798786891.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "The end of the world? Why some experts are worried - and others aren't",
+     "summary": "2026 saw apocalyptic predictions about the end of the world. What are the real threats?",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo",
+     "published": 1798592629.0
+    },
+    {
+     "title": "5 global economic risks in 2027",
+     "summary": "Major cracks in energy, trade, inflation, AI and government debt were exposed in 2026. Will the new year bring the turnaround the world needs, or will something finally give?",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/5-global-economic-risks-in-2027/a-80260692",
+     "published": 1798544520.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "In Jharkhand, over 45 lakh names deleted in SIR, ruling JMM raises questions",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/jharkhand-sir-voter-deletions-final-electoral-roll-11026189/",
+     "published": 1798588226.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Nigeria: CJN Urges Judges to Resist Political Pressure Ahead of 2027 Elections",
+     "summary": "[Premium Times] \"Our allegiance must remain exclusively to the Constitution, the law and the demands of justice,\" the CJN warned Nigerian judges in New Year message on Thursday.",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010012.html",
+     "published": 1798787554.0
+    },
+    {
+     "title": "Nigeria: 14 NDC Kaduna Assembly Candidates Await Court Order for INEC Listing",
+     "summary": "[Daily Trust] The Nigeria Democratic Congress (NDC) in Kaduna State has said 14 of its candidates for the State House of Assembly election are awaiting a court order to compel the Independent National",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202701010011.html",
+     "published": 1798787553.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Adventist Hospital breach larger than thought as 646,000 and 965,000 records hit",
+     "summary": "Hong Kong Adventist Hospital has revealed that a data breach reported last month was far larger than first thought, spanning two hospitals and compromising personal data for 646,000 people at one site",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/hong-kong/society/article/3379990/adventist-hospital-breach-larger-thought-646000-and-965000-records-hit",
+     "published": 1798733316.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Death-in-custody arrest footage 'confronting', SA premier says",
+     "summary": "Footage of an arrest in Adelaide's west in which an Aboriginal man died in custody on Saturday has been described by the SA premier as \"confronting\", with Peter Malinauskas saying the incident has to ",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.abc.net.au/news/2027-01-01/sa-premier-says-mile-end-death-in-custody-footage-confronting/107549548",
+     "published": 1798777517.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
+     "summary": "Mourners gathered at the Swiss ski resort of Crans-Montana on Friday to mark the one year anniversary of a deadly fire that broke out in a bar killing 41 people gathered to celebrate the New Year. A c",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.france24.com/en/europe/20270101-survivors-bereaved-mark-anniversary-of-deadly-crans-montana-bar-fire",
+     "published": 1798773367.0
+    },
+    {
+     "title": "Mourners gather at Swiss Alpine ski resort to mark anniversary of deadly nightclub fire",
+     "summary": "Families, friends and authorities are marking the anniversary of a deadly nightclub fire in a Swiss Alpine resort",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/mourners-gather-swiss-alpine-ski-resort-mark-anniversary-139295723",
+     "published": 1798792147.0
+    },
+    {
+     "title": "Victims of devastating Swiss bar fire gather to remember dead, one year on",
+     "summary": "GRONE, Switzerland, Jan 1 - Families and officials will gather in Crans-Montana on Friday to remember victims of a bar blaze in the Swiss ski resort exactly a year ago that killed 41 people, stunning ",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/victims-of-devastating-swiss-bar-fire-gather-to-remember-dead-one-year-on",
+     "published": 1798758425.0
+    },
+    {
+     "title": "‘Don’t forget’: Survivors, bereaved mark Swiss bar fire a year on",
+     "summary": "A New Year fire killed 41 revellers in Switzerland’s Crans-Montana ski resort on Jan 1, 2026.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/survivors-bereaved-brace-for-1st-anniversary-of-switzerland-fire-tragedy",
+     "published": 1798746771.0
+    },
+    {
+     "title": "'Don't forget': Survivors, bereaved mark Swiss bar fire a year on",
+     "summary": "The blaze killed 41 people and injured 115 others, including Swiss nationals and several foreigners.",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.channelnewsasia.com/world/switzerland-bar-fire-memorial-survivors-6745596",
+     "published": 1798778208.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "What to Know About the UK’s New Smoking Ban, And Who It Affects",
+     "summary": "Under a new law, anyone born after Jan. 1, 2009, will never be able to buy tobacco legally in the U.K. Here’s how that works.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2027/01/01/world/europe/uk-smoking-ban-tobacco.html",
+     "published": 1798779665.0
+    },
+    {
+     "title": "Britain enacts groundbreaking law to create a smoke-free generation",
+     "summary": "Britain has enacted a groundbreaking law to eliminate smoking for future generations",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/britain-enacts-groundbreaking-law-to-create-a-smoke-free-generation/article71878935.ece",
+     "published": 1798778154.0
+    },
+    {
+     "title": "‘Beginning of the end for smoking’: UK’s new cigarette ban takes effect",
+     "summary": "A new law enters into force Friday across the UK aiming to create a new generation of young adults who will never be legally allowed to buy cigarettes. In what health minister Yvette Cooper called a “",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/world/europe/article/3380019/beginning-end-smoking-uks-new-cigarette-ban-takes-effect",
+     "published": 1798776222.0
+    },
+    {
+     "title": "Law creating ‘smoke-free generation’ enters force in Britain",
+     "summary": "The law also bars the sale of herbal smoking products, rolling tobacco and cigarette papers.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/law-creating-smoke-free-generation-enters-force-in-britain",
+     "published": 1798783500.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Trump chooses a replacement for Mike Waltz as he exits US ambassador to UN role",
+     "summary": "Trump’s announcement of a replacement for Waltz follows a number of departures and dismissals",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-lee-zeldin-mike-waltz-us-ambassador-to-un-b3110848.html",
+     "published": 1798754074.0
+    },
+    {
+     "title": "Trump announces Lee Zeldin as acting U.S. Ambassador to the UN",
+     "summary": "Mr. Zeldin replaces ‌Michael ⁠Waltz, whom Mr. Trump earlier ⁠this month chose as the third White House Press Secretary of his second term",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/trump-announces-lee-zeldin-as-acting-us-ambassador-to-the-un/article71878013.ece",
+     "published": 1798759706.0
+    },
+    {
+     "title": "Trump picks close ally Lee Zeldin as acting US envoy to United Nations",
+     "summary": "Trump named EPA chief Lee Zeldin acting U.S. ambassador to the United Nations, replacing Mike Waltz, who returned to Washington for a press secretary role. Zeldin pledged to defend US interests and de",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/world/us/trump-picks-close-ally-lee-zeldin-as-acting-us-envoy-to-united-nations/articleshow/137215491.cms",
+     "published": 1798777328.0
+    },
+    {
+     "title": "Trump taps EPA chief Zeldin as acting US ambassador to UN, replacing Waltz",
+     "summary": "US President Donald Trump announced on Thursday that Environmental Protection Agency Administrator Lee Zeldin will also serve as acting US ambassador to the United Nations, filling a post left vacant ",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/3380004/trump-taps-epa-chief-zeldin-acting-us-envoy-un-replacing-mike-waltz",
+     "published": 1798756088.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Do New Year’s resolutions really work? Scientists have a surprising answer",
+     "summary": "Nearly six in ten people who responded to a yearlong study were still sticking to their New Year’s resolutions, challenging the popular belief that most inevitably fail. Surprisingly, traditional goal",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
+     "published": 1798640037.0
+    },
+    {
+     "title": "Struggling to keep your New Year’s resolutions? Try these 4 approaches",
+     "summary": "From setting annual themes to finding ways to stay accountable, four Singaporeans share how they approach their goals, while a wellness coach explains how these strategies can help.",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.channelnewsasia.com/lifestyle/wellness/how-new-year-resolutions-6608391",
+     "published": 1798760298.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Can you beat BBC Sport's bumper sports quiz of 2026?",
+     "summary": "What better way to bring in 2027 than by testing your knowledge on all things sport in 2026?",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/articles/c6jee25lejkwo",
+     "published": 1798707618.0
+    },
+    {
+     "title": "Transfer sagas and wonder kids - young players to watch in 2027",
+     "summary": "From wonder kids to transfer sagas, BBC Sport takes a look at the young players to keep an eye on in 2027.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cm2l5d5kkywxo",
+     "published": 1798704356.0
+    },
+    {
+     "title": "What were the most-read Scottish sport stories of 2026?",
+     "summary": "With a packed year for Scottish sport coming to an end, BBC Scotland looks back at our most-read stories of 2026.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/articles/cxddd927jg13o",
+     "published": 1798715053.0
+    },
+    {
+     "title": "Biggest sporting events of 2027: AFCON, Cricket World Cup and more",
+     "summary": "From the FIFA Women's World Cup to the World Athletics Championships, Al Jazeera picks the key tournaments to watch.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://www.aljazeera.com/sports/2027/1/1/biggest-sporting-events-of-2027-afcon-cricket-world-cup-and-more",
+     "published": 1798779635.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Rawalpindi moves to identify state land amid talk of Islamabad expansion",
+     "summary": "• DC orders geo-tagging of properties owned by district council, municipal corporation • District administration says exercise has nothing to do with proposed expansion of capital territory RAWALPINDI",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055062/rawalpindi-moves-to-identify-state-land-amid-talk-of-islamabad-expansion",
+     "published": 1798777368.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "British woman who vanished in LA on Christmas Eve ‘found alive’ by police",
+     "summary": "Danielle Weightman went missing while on a trip to Los Angeles",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/uk/home-news/missing-danielle-weightman-found-la-b3110544.html",
+     "published": 1798711573.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Small boat migrant arrivals in UK fall to six-year low, government says",
+     "summary": "25,636 people arrived by small boats in 2026, down from 41,472 in 2025.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/small-boat-migrant-arrivals-in-uk-fall-to-six-year-low-government-says",
+     "published": 1798721029.0
+    },
+    {
+     "title": "Africa: Refugee and Migrant Deaths At Sea Rise Despite Fewer Crossings",
+     "summary": "[UN News] At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said in a ",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://allafrica.com/stories/202612310382.html",
+     "published": 1798718719.0
+    },
+    {
+     "title": "Refugee and migrant deaths at sea rise despite fewer crossings",
+     "summary": "At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said in a fresh call",
+     "outlet": "UN News",
+     "region": "Global",
+     "topic": "",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
+     "published": 1798718400.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Will implement UCC in Assam in 2027 as President gives nod to legislation: Himanta",
+     "summary": "Assam will be the third State in the country to implement the Uniform Civil Code",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/assam/will-implement-ucc-in-assam-in-2027-as-president-gives-nod-to-legislation-himanta/article71879466.ece",
+     "published": 1798789207.0
+    },
+    {
+     "title": "After Delhi's UCC push, a look at states that have implemented or proposed the law",
+     "summary": "The UCC refers to a common set of laws governing personal civil matters, irrespective of an individual's religion.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/after-delhis-ucc-push-a-look-at-states-that-have-implemented-or-proposed-the-law-101798708554951.html",
+     "published": 1798717850.0
+    },
+    {
+     "title": "Delhi to focus on introduction of Uniform Civil Code next year: CM Rekha Gupta",
+     "summary": "“Delhi should bring the Uniform Civil Code into its state. So that women’s interests can be protected even better,” the chief minister said.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/delhi-to-focus-on-introduction-of-uniform-civil-code-next-year-cm-rekha-gupta-101798706066202.html",
+     "published": 1798706131.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "AJK PM appoints two defeated PML-N candidates as advisers",
+     "summary": "MUZAFFARABAD: Azad Jammu and Kashmir Prime Minister Iftikhar Gillani on Thurs­day appointed two PML-N candidates who lost the recent general election as adviser and special assistant to the government",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055107/ajk-pm-appoints-two-defeated-pml-n-candidates-as-advisers",
+     "published": 1798771694.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "NASA’s Webb reveals what happened inside a star just hours before it exploded",
+     "summary": "NASA’s James Webb Space Telescope has uncovered evidence that a massive star underwent a dramatic internal transformation possibly just hours before exploding. Chemical fingerprints hidden in its scat",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261215010430.htm",
+     "published": 1798731532.0
+    },
+    {
+     "title": "Explosive cosmic winds could solve one of James Webb’s biggest mysteries",
+     "summary": "Powerful ultraviolet radiation from young stars may explain why the James Webb Space Telescope has discovered so many unexpectedly bright galaxies in the early universe. The radiation generates explos",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261214215238.htm",
+     "published": 1798701572.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "'Dream a little bigger': Head coach Gambhir rings in 2027 with message for fans",
+     "summary": "Indian cricket coach Gautam Gambhir and the BCCI welcomed 2027 with heartfelt New Year wishes. Several IPL franchises, including CSK, MI, RCB, KKR, DC, PBKS, RR and LSG, also greeted their fans. Their",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/sports/cricket/news/dream-a-little-bigger-head-coach-gautam-gambhir-bcci-ring-in-2027-with-special-message-for-fans/articleshow/137217455.cms",
+     "published": 1798784530.0
+    },
+    {
+     "title": "India Cricket Team Full Schedule 2027: Tests, ODIs, IPL, Asia Cup and World Cup",
+     "summary": "India's 2027 cricket calendar features the five-Test Border-Gavaskar Trophy against Australia, IPL 2027, the Asia Cup in Bangladesh and tours of the West Indies and South Africa. The year will culmina",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/sports/cricket/news/india-cricket-team-full-schedule-2027-tests-odis-ipl-asia-cup-and-world-cup/articleshow/137215399.cms",
+     "published": 1798778003.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Agriculture Minister outlines government’s key priorities for farm sector in 2027",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/government-agriculture-priorities-2027-farmers-income-exports-11027453/",
+     "published": 1798649090.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Politics overrules personal experience: partisanship and antidepressants",
+     "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
+     "outlet": "Ars Technica",
+     "region": "North America",
+     "topic": "technology",
+     "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
+     "published": 1798576900.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Air India made meaningful improvements in customer experience; still much to accomplish: CEO",
+     "summary": "Tewolde Gebremariam said the airline would continue to make necessary investments in cabin products and services as well as work to strengthen Mumbai and Bengaluru as important hubs",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/business/Industry/air-india-made-meaningful-improvements-in-customer-experience-still-much-to-accomplish-ceo/article71879555.ece",
+     "published": 1798791656.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Rubio spoke with Raúl Castro's grandson after U.S. strikes",
+     "summary": "Raúl Guillermo Rodríguez Castro has been the Cuban envoy for the Trump administration's contact with the Castro family.",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbsnews.com/news/rubio-raul-guillermo-rodriguez-castro-call/",
+     "published": 1798692271.0
+    },
+    {
+     "title": "Cubans celebrate New Year against backdrop of Trump warning",
+     "summary": "US President Donald Trump predicted that the ruling Castro family will have to leave.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/cubans-celebrate-new-year-against-backdrop-of-trump-warning",
+     "published": 1798778100.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Death of doctor arrested over ‘poison’ liquor post revives rule-of-law debate in China",
+     "summary": "Tan Qindong, a former Chinese anaesthesiologist whose arrest over a social media post sparked nationwide discussions on the limits of police power and free speech, died on Monday. He was 47. Tan’s wif",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/china/politics/article/3380027/death-doctor-arrested-over-poison-liquor-post-revives-rule-law-debate-china",
+     "published": 1798786814.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Hungary: Man shoots dead 9-year-old Roma girl",
+     "summary": "A man suspected of posting racist threats on social media shot and killed a 9-year-old Roma girl in western Hungary. Prime Minister Peter Magyar has described the ‌attack as \"incomprehensible.\"",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.dw.com/en/hungary-man-shoots-dead-9-year-old-roma-girl/a-80326055",
+     "published": 1798724700.0
+    },
+    {
+     "title": "Hungarian police to probe possible racist motive in fatal shooting of Roma girl",
+     "summary": "Prime Minister Péter Magyar says police will investigate potential racist motives behind the fatal shooting of a nine-year-old Roma girl in Hungary",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/hungarian-police-probe-racist-motive-fatal-shooting-9-139285524",
+     "published": 1798744148.0
+    },
+    {
+     "title": "Man fatally shoots 9-year-old Roma girl in Hungary after alleged racist threats",
+     "summary": "A 56-year-old man has shot and killed a 9-year-old Roma girl in southwestern Hungary",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/man-fatally-shoots-9-year-roma-girl-hungary-139270268",
+     "published": 1798722374.0
+    },
+    {
+     "title": "Man shoots dead girl, 9, in Hungary, shocking nation",
+     "summary": "A man suspected of posting racist threats on social media shot dead a nine-year-old Roma girl in a village in western Hungary, Prime Minister Peter Magyar said on Thursday, describing the attack as “i",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/world/europe/article/3379980/man-shoots-dead-girl-9-hungary-shocking-nation",
+     "published": 1798720485.0
+    },
+    {
+     "title": "Man shoots dead Roma girl aged 9 in Hungary, shocking nation",
+     "summary": "Hungary’s largest ethnic minority has long suffered poverty and discrimination.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/europe/man-shoots-dead-a-nine-year-old-roma-girl-in-hungary",
+     "published": 1798701602.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Bizarre crocodiles ruled Australia for 50 million years. What happened to them?",
+     "summary": "Australasia was once dominated by a bizarre family of crocodilians that included giant aquatic predators, dwarf island species, and formidable hunters that stalked prey on land. Fossil and archaeologi",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261222065132.htm",
+     "published": 1798708061.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Man Utd have clicked under Pochettino - Mainoo",
+     "summary": "It has taken 10 games, but Kobbie Mainoo feels head coach Mauricio Pochettino's methods have finally \"clicked\".",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cvlyyw1zk193o",
+     "published": 1798718437.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Europe’s Far-right Parties Split on Trump’s Cuba Strike",
+     "summary": "The divide shows some splintering of what once appeared to be an ideological alliance founded on cultural issues and opposition to migration.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/europes-far-right-parties-not-quite-unified-on-us-strike-in-cuba",
+     "published": 1798548280.0
+    }
+   ]
+  },
+  {
+   "label": 3,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Kim Jong Un puts nuclear units on alert after Donald Trump’s ‘barbaric’ US strikes on Cuba",
+     "summary": "The North Korean leader called US strikes on the port of Havana ‘illegal’, echoing many other world leaders",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/kim-jong-un-cuba-donald-trump-us-b3110545.html",
+     "published": 1798711090.0
+    },
+    {
+     "title": "After U.S. Strike on Cuba, Kim Jong-un Vows North Korea Will Deploy More Long-Range Missiles",
+     "summary": "The North Korean leader said the American attack on Cuba provided his country with a fresh incentive to defend his country with a nuclear arsenal against U.S. “savagery.”",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html",
+     "published": 1798665928.0
+    },
+    {
+     "title": "The U.S. strike on Cuba is roundly criticized at an emergency meeting of the U.N. Security Council.",
+     "summary": "",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/cuba-attack-un-security-council",
+     "published": 1798584309.0
+    },
+    {
+     "title": "World Leaders Condemn U.S. Strike on Cuba but Show Little Will to Stop Trump",
+     "summary": "The Trump administration accused Havana of amassing offensive weapons, while Cuba said it posed no threat. Much of the world criticized the attack but offered Cuba little beyond words.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/americas/us-trump-cuba-strikes-un-security-council.html",
+     "published": 1798635919.0
+    },
+    {
+     "title": "How The New York Times Is Fact-Checking Trump on Cuba Strikes",
+     "summary": "Our reporters and visual investigations journalists are drawing on sources, photos, satellite imagery and other information to shed new light on the U.S. strikes in Cuba.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/insider/trump-cuba-strikes-fact-checking.html",
+     "published": 1798574517.0
+    },
+    {
+     "title": "Law Experts Condemn Strike on Cuba",
+     "summary": "More than 120 people, most of them faculty members at U.S. universities and law schools, signed a letter saying that the attack violated international law.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/americas/cuba-us-strikes-law-experts.html",
+     "published": 1798553485.0
+    },
+    {
+     "title": "Some nations, including U.S. allies, take pains to soften criticism of the Cuba strikes.",
+     "summary": "",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/britain-france-australia-cuba-condemn",
+     "published": 1798567067.0
+    },
+    {
+     "title": "Here’s the latest.",
+     "summary": "President Trump faces criticism of the U.S. strikes on Cuba both from world leaders — including right-wing allies in Latin America.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/heres-the-latest",
+     "published": 1798595909.0
+    },
+    {
+     "title": "As criticism swirls over Cuba strike, Trump surrounds himself with praise",
+     "summary": "U.S. President Donald Trump may not have noticed the international pile-on of criticism over his military action in Cuba, as he's increasingly surrounded by a devoted cabinet and allies from the Shiel",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/world/analysis-trump-finds-praise-cuba-criticism-9.7477752",
+     "published": 1798707600.0
+    },
+    {
+     "title": "Did U.S. strikes on Cuba cross the line under International Law | Explained",
+     "summary": "Did the strikes violate the UN Charter? What does customary law say about force and weapons? Do regional pacts limit Washington? Did Trump need congressional approval? Can anyone hold Washington accou",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/did-us-strikes-on-cuba-cross-the-line-under-international-law-explained/article71879514.ece",
+     "published": 1798791465.0
+    },
+    {
+     "title": "Kim Jong-un backs Cuba in Revolution anniversary letter, condemns US military action",
+     "summary": "",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "url": "https://timesofindia.indiatimes.com/world/rest-of-world/kim-jong-un-backs-cuba-in-revolution-anniversary-letter-condemns-us-military-action/articleshow/137218082.cms",
+     "published": 1798786640.0
+    },
+    {
+     "title": "Kim Jong Un urges Cuba to ‘safeguard its sovereignty’ following US strikes",
+     "summary": "North Korean leader backs Havana after US attack and praises advances in Pyongyang’s missile defence capabilities.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "url": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes",
+     "published": 1798771631.0
+    },
+    {
+     "title": "Security Council LIVE: US attack on Cuba",
+     "summary": "The “force of law must prevail over the law of force.” That’s what the UN Secretary-General António Guterres told the Security Council on Tuesday as it held an emergency debate on the missile attack b",
+     "outlet": "UN News",
+     "region": "Global",
+     "topic": "",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169085",
+     "published": 1798545600.0
+    }
+   ]
+  },
+  {
+   "label": 2,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Trump says US working to get stranded Americans out of Cuba",
+     "summary": "The US president said he had been briefed on Israeli intelligence that Cuba could target his Florida estate - though Israel's former prime minister has denied knowledge of this.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
+     "published": 1798789387.0
+    },
+    {
+     "title": "Trump 'briefed that Cuban drones could target his Florida estate'",
+     "summary": "Donald Trump said he was briefed, ahead of the US strike on Cuba, that its drones could target his Mar-a-Lago estate in Florida - the site of December's G20 summit of world leaders.",
+     "outlet": "Sky News",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://news.sky.com/story/trump-claims-he-was-briefed-that-cuban-drones-could-target-his-florida-estate-13628984",
+     "published": 1798752120.0
+    },
+    {
+     "title": "US intelligence shreds Trump’s claim that Cuba is building missiles: report",
+     "summary": "Intelligence assessments reportedly do not support a claim by President Donald Trump this week that Cuba is developing missiles that can hit the United States",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/us-intelligence-trump-cuba-missiles-b3110517.html",
+     "published": 1798713366.0
+    },
+    {
+     "title": "Trump formally notifies Congress of Havana airstrikes, calling action ‘limited’ and ‘measured’ in letter",
+     "summary": "President Donald Trump has formally notified Congress of his military action in Cuba",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-letter-congress-cuba-airstrikes-b3110569.html",
+     "published": 1798712018.0
+    },
+    {
+     "title": "Congress Plans to Vote Next Week on Halting Military Action in Cuba",
+     "summary": "Democrats who had already planned to push through a measure to end the war with Iran said they would also put forward a resolution to shut down military action in Cuba.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/29/world/americas/congress-military-action-cuba.html",
+     "published": 1798594921.0
+    },
+    {
+     "title": "The U.S. targeted Cuban drones. How sophisticated were the weapons?",
+     "summary": "Here's what we know about the drones destroyed in U.S. airstrikes on Cuba.",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbsnews.com/news/cuba-drone-strike-weapons-destroyed-abilities/",
+     "published": 1798571483.0
+    },
+    {
+     "title": "U.S. intelligence has not found Cuba developing missiles cited by Trump: report",
+     "summary": "Democrats, who will take control of Congress in January, have promised to ‌examine the administration’s reasons for attacking a Latin American neighbour just one year after the U.S. raid on Venezuela ",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/us-intelligence-has-not-found-cuba-developing-missiles-cited-by-trump-report/article71875622.ece",
+     "published": 1798700037.0
+    },
+    {
+     "title": "US intelligence finds no evidence of Cuban missiles",
+     "summary": "WASHINGTON: US intelligence assessments do not support a claim by President Donald Trump this week that Cuba is developing missiles that can hit the United States, three people familiar with the findi",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.dawn.com/news/2055153/us-intelligence-finds-no-evidence-of-cuban-missiles",
+     "published": 1798772505.0
+    },
+    {
+     "title": "Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports",
+     "summary": "Dec 31 - US President Donald Trump told NBC News on Thursday that he was briefed on Israeli intelligence that drones from Cuba could target his estate in southern Florida, confirming an earlier Reuter",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/middle-east/trump-says-he-was-briefed-on-israeli-intelligence-that-cuban-drones-could-target-florida-estate-nbc",
+     "published": 1798746775.0
+    },
+    {
+     "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+     "summary": "US intelligence agencies have not determined that Cuba has a missile development programme, said the three people, who spoke on condition of anonymity.",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.channelnewsasia.com/world/cuba-us-intelligence-not-developing-missiles-6744316",
+     "published": 1798753500.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Jind-Sonipat hydrogen train to extend to Delhi after CRS approval",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/indias-first-hydrogen-train-delhi-jind-extension-crs-approval-11026547/",
+     "published": 1798614226.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Billionaires gather on Caribbean island for £390bn New Year’s Eve party",
+     "summary": "Dozens of CEOs and moguls have assembled on the island of St Barts for annual New Year’s Eve festivities",
+     "outlet": "The Independent",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://www.independent.co.uk/news/world/americas/billionaires-new-years-eve-party-st-barts-superyachts-b3110571.html",
+     "published": 1798729810.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Nazareth is Canberra's first baby of 2027",
+     "summary": "Canberra's first baby of 2027 was born just after midnight and was named after the biblical city of Nazareth.",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.abc.net.au/news/2027-01-01/first-baby-of-new-year-canberra-born-just-after-midnight-2027/107549344",
+     "published": 1798770958.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Microsoft boss reveals his 15 AI predictions for next year",
+     "summary": "Artificial intelligence will cause a \"major loss of control incident\" next year, Microsoft's AI chief has warned - and has described the rapid development in the technology as \"the greatest challenge ",
+     "outlet": "Sky News",
+     "region": "Europe",
+     "topic": "",
+     "url": "https://news.sky.com/story/critical-infrastructure-will-be-attacked-in-2027-microsoft-ai-exec-warns-13628808",
+     "published": 1798686840.0
+    },
+    {
+     "title": "Anthropic's New Year's resolution: Slow down AI if needed to stop hackers",
+     "summary": "Anthropic CEO Dario Amodei says security will be the company's top priority in 2027, even if it slows down building new models.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.cbc.ca/news/business/anthropic-dario-amodei-9.7478194",
+     "published": 1798737978.0
+    },
+    {
+     "title": "The future of AI is in China, says computational psychologist Michal Kosinski",
+     "summary": "After over a decade in the US, computational social scientist Michal Kosinski has moved to Hong Kong to look under the bonnet of artificial intelligence – a tool he warns could be less controllable th",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.scmp.com/news/china/science/article/3379912/future-ai-china-says-computational-psychologist-michal-kosinski",
+     "published": 1798754418.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Why Samajwadi Party is insisting on Congress list of candidates for UP polls",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/congress-samajwadi-party-uttar-pradesh-alliance-akhilesh-yadav-rahul-gandhi-11028454/",
+     "published": 1798716669.0
+    },
+    {
+     "title": "Samajwadi Party may offer 10-12 more seats to Congress in 48 hours for UP 2027 polls",
+     "summary": "Leaders say talks will resume after January 2 and express confidence the alliance will reach a consensus.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/samajwadi-party-may-offer-10-12-more-seats-to-congress-in-48-hours-for-up-2027-polls-101798766751185.html",
+     "published": 1798767145.0
+    },
+    {
+     "title": "‘Consensus reached, demands met’: Azam Khan on SP-Congress seat talks for UP polls",
+     "summary": "The SP has insisted that the Congress share details of its prospective candidates before seats are finalised, citing its PDA strategy.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.hindustantimes.com/india-news/consensus-reached-demands-met-azam-khan-on-sp-congress-seat-talks-for-up-polls-101798717272712.html",
+     "published": 1798718282.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Farke signs new Leeds deal until 2029",
+     "summary": "Leeds United manager Daniel Farke signs a new deal with the club to extend his stay until 2029.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cw244qg6n9d2o",
+     "published": 1798725590.0
+    }
+   ]
+  },
+  {
+   "label": 0,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "No charges for email address updates through Aadhaar mobile app till December 2027: UIDAI",
+     "summary": "This charge was waived for updates carried out through the Aadhaar mobile app for the period from July 1, 2026, to December 31, 2026",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/national/no-charges-for-email-address-updates-through-aadhaar-mobile-app-till-december-2027-uidai/article71879105.ece",
+     "published": 1798780699.0
+    },
+    {
+     "title": "Aadhaar email update free till December 31, 2027: UIDAI extends fee waiver",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "url": "https://indianexpress.com/article/india/aadhaar-email-update-free-till-december-2027-uidai-11028482/",
+     "published": 1798722823.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "held_out",
+   "articles": [
+    {
+     "title": "Panama’s Ricardo Martinelli Sentenced to Prison in Odebrecht Scandal",
+     "summary": "Ricardo Martinelli, who governed Panama from 2009 to 2014, was convicted in a case stemming from the Odebrecht corruption scandal.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "url": "https://www.nytimes.com/2026/12/31/world/americas/panama-ex-president-ricardo-martinelli-convicted.html",
+     "published": 1798760025.0
+    },
+    {
+     "title": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
+     "summary": "A Panamanian court has convicted former President Ricardo Martinelli of money laundering and sentenced him to 10 years in prison",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "url": "https://abcnews.com/International/wireStory/panamas-president-martinelli-sentenced-10-years-prison-odebrecht-139273589",
+     "published": 1798689852.0
+    },
+    {
+     "title": "Ex-Panama President hit with 10 year jail term for money laundering",
+     "summary": "Martinelli, 74, who governed from 2009 to 2014 and lives in Colombia, where he was granted asylum, had already been hit with a nearly 11-year sentence in a separate money laundering case",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "url": "https://www.thehindu.com/news/international/ex-panama-president-hit-with-10-year-jail-term-for-money-laundering/article71875121.ece",
+     "published": 1798683613.0
+    }
+   ]
+  },
+  {
+   "label": 1,
+   "split": "tune",
+   "articles": [
+    {
+     "title": "Libyan Red Crescent rescues Sudanese migrants after deadly incident at sea",
+     "summary": "TRIPOLI, Dec 31 - The Libyan Red Crescent said on Thursday its Surman branch had rescued a group of Sudanese migrants after an incident in the Mediterranean Sea off Libya's western coast in which seve",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "url": "https://www.straitstimes.com/world/middle-east/libyan-red-crescent-rescues-sudanese-migrants-after-deadly-incident-at-sea",
+     "published": 1798727408.0
+    }
+   ]
+  }
+ ]
+}
