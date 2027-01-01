@@ -1,13 +1,22 @@
-"""The website: one page, a JSON digest and a vote endpoint."""
+"""The website: one page, the digest, and the few things readers can send back.
 
+Readers are anonymous. A vote carries a random id made in the browser. Opens arrive as "this story was opened, that one
+above it was not", with no id at all. Addresses are used in memory to limit abuse and are never stored.
+"""
+
+import gzip
+import json
 import logging
 import os
 import threading
+import time
+from collections import defaultdict
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -16,6 +25,7 @@ from .pipeline import refresh
 from .store import Store
 
 log = logging.getLogger(__name__)
+MAX_BODY = 4096
 STATIC = Path(__file__).with_name("static")
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
@@ -32,6 +42,71 @@ class Vote(BaseModel):
     direction: Literal[-1, 0, 1]
 
 
+StoryId = Annotated[str, Field(min_length=1, max_length=32)]
+
+
+class Opens(BaseModel):
+    pairs: list[tuple[StoryId, StoryId]] = Field(min_length=1, max_length=5)  # (opened, skipped above it)
+
+
+class Limit:
+    """At most `most` per `seconds` for each address, counted in memory."""
+
+    def __init__(self, most: int, seconds: int):
+        self.most, self.seconds = most, seconds
+        self.window, self.counts, self.lock = 0, defaultdict(int), threading.Lock()
+
+    def allow(self, request: Request, amount: int = 1) -> None:
+        window = int(time.time() // self.seconds)
+        address = request.client.host if request.client else ""
+        with self.lock:
+            if window != self.window:
+                self.window = window
+                self.counts.clear()
+            self.counts[address] += amount
+            if self.counts[address] > self.most:
+                raise HTTPException(429, "Too many requests. Try again later.")
+
+
+def card(story: dict) -> dict:
+    """What the list needs. The rest is fetched when a reader opens the story's details."""
+    bar = lambda parts: [[p["name"], p["points"]] for p in parts if p["points"] > 0]  # noqa: E731
+    part = {p["key"]: p for p in story["parts"]}
+    reasons = [part["severity"]["reason"]] if part["severity"]["level"] > 0 else []
+    reasons += [part["scope"]["reason"]] + [part[k]["reason"] for k in ("novelty", "persistence") if part[k]["level"] >= 2]
+    return {
+        **{k: story[k] for k in ("id", "title", "summary", "topic", "interests", "score", "countries", "touches",
+                                 "outlet_count", "regions", "first", "updated")},
+        "field": story["field"]["score"], "severity": part["severity"]["level"], "url": story["sources"][0]["url"],
+        "bar": bar(story["parts"]), "field_bar": bar(story["field"]["parts"]), "why": reasons[:3],
+    }
+
+
+class Digests:
+    """The current digest, ready to send. Read from the database again only when a refresh has replaced it."""
+
+    def __init__(self, store: Store):
+        self.store, self.lock = store, threading.Lock()
+        self.stamp, self.stories, self.body, self.packed = None, {}, b"", b""
+
+    def load(self) -> bool:
+        stamp = self.store.digest_stamp()
+        if stamp is None:
+            return False
+        with self.lock:
+            if stamp != self.stamp:
+                digest = self.store.digest()
+                self.stories = {s["id"]: s for s in digest["stories"]}
+                try:
+                    cards = [card(s) for s in digest["stories"]]
+                except (KeyError, IndexError):  # written by an older version; the next refresh replaces it
+                    return False
+                self.body = json.dumps({**digest, "stories": cards}, ensure_ascii=False, separators=(",", ":")).encode()
+                self.packed = gzip.compress(self.body, 6)
+                self.stamp = stamp
+        return True
+
+
 def default_db() -> str:
     return os.environ.get("NEWSMETRIC_DB", "var/newsmetric.db")
 
@@ -41,6 +116,8 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
     if refresh_minutes is None:
         refresh_minutes = float(os.environ.get("NEWSMETRIC_REFRESH_MINUTES", "30"))
     store = Store(db_path or default_db())
+    digests = Digests(store)
+    votes, opens = Limit(200, 3600), Limit(600, 3600)
     stop = threading.Event()
 
     def keep_fresh():
@@ -60,8 +137,13 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
 
     app = FastAPI(title="NewsMetric", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
+
     @app.middleware("http")
     async def add_headers(request, call_next):
+        size = request.headers.get("content-length", "")
+        if request.method == "POST" and (not size.isdigit() or int(size) > MAX_BODY):
+            return JSONResponse({"detail": "Body missing or too large."}, status_code=413)
         response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
         if request.url.path.startswith("/api/") or request.url.path == "/":
@@ -73,23 +155,46 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
         return FileResponse(STATIC / "index.html")
 
     @app.get("/api/digest")
-    def digest():
-        found = store.digest()
-        if found is None:
+    def digest(request: Request):
+        if not digests.load():
             return JSONResponse({"status": "collecting"}, status_code=202)
-        return found
+        tag = f'"{digests.stamp}"'
+        if request.headers.get("if-none-match") == tag:
+            return Response(status_code=304, headers={"ETag": tag})
+        headers = {"ETag": tag, "Vary": "Accept-Encoding"}
+        if "gzip" in request.headers.get("accept-encoding", ""):
+            return Response(digests.packed, media_type="application/json", headers={**headers, "Content-Encoding": "gzip"})
+        return Response(digests.body, media_type="application/json", headers=headers)
+
+    def story_or_404(story_id: str) -> dict:
+        digests.load()
+        if story_id not in digests.stories:
+            raise HTTPException(404, "That story is no longer in the digest.")
+        return digests.stories[story_id]
+
+    @app.get("/api/stories/{story_id}")
+    def details(story_id: str):
+        story = story_or_404(story_id)
+        return {k: story[k] for k in ("id", "parts", "field", "sources", "related")}
 
     @app.post("/api/votes", status_code=204)
-    def vote(body: Vote):
-        story = next((s for s in (store.digest() or {"stories": []})["stories"] if s["id"] == body.story_id), None)
-        if story is None:
-            raise HTTPException(404, "That story is no longer in the digest.")
-        store.vote(story, body.voter, body.direction)
+    def vote(body: Vote, request: Request):
+        votes.allow(request)
+        store.vote(story_or_404(body.story_id), body.voter, body.direction)
+
+    @app.post("/api/opens", status_code=204)
+    def opened(body: Opens, request: Request):
+        opens.allow(request, len(body.pairs))
+        store.add_opens(body.pairs, time.time())
+
+    @app.get("/api/evolution")
+    def evolution():
+        return store.history()
 
     @app.get("/healthz")
     def health():
-        found = store.digest()
-        return {"ok": found is not None, "generated_at": found and found["generated_at"]}
+        stamp = store.digest_stamp()
+        return {"ok": stamp is not None, "generated_at": stamp}
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
     return app

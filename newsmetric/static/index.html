@@ -18,9 +18,9 @@
     <p class="status" id="status" role="status"></p>
   </header>
 
-  <main>
+  <main id="reading">
     <div class="intro">
-      <h1 id="day">Today</h1>
+      <h1 id="day" tabindex="-1">Today</h1>
       <p id="lede">The ten stories that mattered most in the last 24 hours. The bigger the headline, the more it matters.</p>
     </div>
 
@@ -29,16 +29,10 @@
         <button type="button" data-view="world" aria-pressed="true">For the world</button>
         <button type="button" data-view="mine" aria-pressed="false">For you</button>
       </div>
-      <form class="mix" id="mix" hidden>
-        <fieldset>
-          <legend>Topics you want</legend>
-          <div class="topics" id="topics"></div>
-        </fieldset>
-        <label class="country">Move up stories about
-          <select id="country"><option value="">no particular country</option></select>
-        </label>
-        <p class="note">Saved in this browser only. This never changes the world ranking.</p>
-      </form>
+      <div class="mine" id="mine" hidden>
+        <p id="answers"></p>
+        <button type="button" id="change">Change your answers</button>
+      </div>
     </div>
 
     <ol class="stories" id="stories" tabindex="-1" aria-label="Stories, most important first"></ol>
@@ -49,11 +43,88 @@
     <div class="message" id="message" hidden></div>
   </main>
 
+  <main id="personalise" hidden>
+    <div class="intro">
+      <h1 id="setup-title" tabindex="-1">What should your news look like?</h1>
+      <p>Answer what you like and skip the rest. Your top stories change as you go.</p>
+    </div>
+    <form class="setup" id="setup">
+      <div class="questions">
+        <section role="group" aria-labelledby="h-topics">
+          <h2 id="h-topics">How much do you want of each topic?</h2>
+          <p class="hint">More reserves a large part of your page for that topic.</p>
+          <div id="q-topics"></div>
+        </section>
+        <section role="group" aria-labelledby="h-words">
+          <h2 id="h-words">Any teams, people or subjects you never want to miss?</h2>
+          <div class="add"><input id="q-word" maxlength="40" autocomplete="off" aria-labelledby="h-words" placeholder="For example Chelsea or ISRO"><button type="button" id="add-word">Add</button></div>
+          <ul class="followed" id="words" aria-label="Words you follow" hidden></ul>
+        </section>
+        <section role="group" aria-labelledby="h-places">
+          <h2 id="h-places">Which countries matter to you?</h2>
+          <p class="hint">Where you live moves up most. Add others for family, work or interest.</p>
+          <div class="places">
+            <label>Where you live <select id="q-home"></select></label>
+            <label>Also follow <select id="q-follow"></select></label>
+          </div>
+          <ul class="followed" id="followed" aria-label="Countries you follow" hidden></ul>
+        </section>
+        <section role="group" aria-labelledby="h-touches">
+          <h2 id="h-touches">What could the news change in your life?</h2>
+          <p class="hint">Stories that touch these move up, whatever their topic.</p>
+          <div class="picks" id="q-touches"></div>
+        </section>
+        <section role="radiogroup" aria-labelledby="h-mix">
+          <h2 id="h-mix">What should decide the order?</h2>
+          <div class="picks" id="q-mix"></div>
+        </section>
+        <section role="radiogroup" aria-labelledby="h-upsetting">
+          <h2 id="h-upsetting">How much news do you want about deaths and violence?</h2>
+          <div class="picks" id="q-upsetting"></div>
+        </section>
+        <section role="radiogroup" aria-labelledby="h-length">
+          <h2 id="h-length">How much is enough for one day?</h2>
+          <div class="picks" id="q-length"></div>
+        </section>
+        <section role="group" aria-labelledby="h-learned">
+          <h2 id="h-learned">What the app has learned about you</h2>
+          <p class="hint" id="learned-none">Nothing yet. It learns from the stories you open, and keeps it in this browser.</p>
+          <ul class="followed" id="learned" aria-label="Learned from your reading. Press one to forget it." hidden></ul>
+          <button type="button" class="quiet" id="forget-all" hidden>Forget all of it</button>
+          <div class="picks switches"><span id="q-learn"></span><span id="q-share"></span></div>
+          <p class="note">Helping sends only “this story was opened, the one above it was not”. No name, no id, no history.</p>
+        </section>
+      </div>
+      <section class="preview" aria-labelledby="h-preview">
+        <h2 id="h-preview">Your top stories right now</h2>
+        <ol id="preview"></ol>
+        <p id="preview-empty" hidden></p>
+      </section>
+      <div class="actions">
+        <button type="submit" class="primary">Show my news</button>
+        <button type="button" id="setup-cancel">Cancel</button>
+        <button type="button" id="setup-reset">Clear</button>
+        <p class="note">Your answers stay in this browser.</p>
+      </div>
+    </form>
+  </main>
+
+  <main id="evolution" hidden>
+    <div class="intro">
+      <h1 tabindex="-1">How this ranking improves itself</h1>
+      <p>Every day it hides one part of the world’s newsrooms, guesses what they covered, and checks. A new version goes live only if it guesses better and still agrees with a fixed set of rated events.</p>
+    </div>
+    <p id="evolution-now"></p>
+    <ol class="attempts" id="attempts"></ol>
+    <p class="note">What readers open can adjust the order within a topic. It can never change the world ranking.</p>
+    <p class="leave"><button type="button" id="evolution-back">Back to the news</button></p>
+  </main>
+
   <footer>
     <details>
       <summary>How the ranking works</summary>
       <div class="how">
-        <p>NewsMetric reads headlines and short summaries from news outlets around the world, groups reports of the same event, and scores each event from 0 to 100 on six questions:</p>
+        <p>NewsMetric reads headlines and short summaries from news outlets around the world, groups reports of the same event, and scores each event from 0 to 100 on these questions:</p>
         <dl>
           <dt>Severity</dt><dd>Are people killed, or is there conflict, an emergency or major disruption?</dd>
           <dt>Coverage</dt><dd>How many different outlets report it?</dd>
@@ -61,8 +132,12 @@
           <dt>Lasting effect</dt><dd>Will it matter for a day, for months or for years?</dd>
           <dt>Rarity</dt><dd>Is it a first or a record, or is it routine?</dd>
           <dt>Knock-on effects</dt><dd>Does it touch the economy, energy, health, migration or security?</dd>
+          <dt>Newsroom interest</dt><dd>Is it the kind of story that newsrooms in other regions pick up? The app learns this by itself.</dd>
         </dl>
-        <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. The scoring follows fixed rules, not editors, and it makes mistakes. Use the buttons under a story to say when it does.</p>
+        <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. In “For you”, every topic is judged on its own scale instead. The ranking makes mistakes. Use the buttons under a story to say when it does.</p>
+        <p><a href="#evolution">See every change the ranking has made to itself</a></p>
+        <h3>Your privacy</h3>
+        <p>Your answers and reading habits stay in your browser. A vote is stored with a random number made by your browser. If you open stories, the app may send which story was opened and which one above it was not, with nothing that says who you are. You can turn that off in your answers.</p>
         <p id="outlets"></p>
       </div>
     </details>

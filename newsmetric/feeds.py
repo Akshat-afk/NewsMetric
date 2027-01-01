@@ -95,30 +95,63 @@ def parse_feed(content: bytes, source: dict, now: float | None = None) -> list[A
     return articles
 
 
-def _fetch(client: httpx.Client, source: dict) -> list[Article]:
-    with client.stream("GET", source["url"]) as response:
+def _retry_after(value: str | None, now: float) -> float:
+    """When a busy site may be asked again. Between 15 minutes and 6 hours, 1 hour if it did not say."""
+    try:
+        wait = float(value)
+    except (TypeError, ValueError):
+        wait = 3600
+    return now + min(max(wait, 900), 6 * 3600)
+
+
+def _fetch(client: httpx.Client, source: dict, known: dict) -> tuple[list[Article], dict]:
+    """Articles and what to remember for next time. `known` holds the validators from the last visit."""
+    headers = {name: known[key] for name, key in (("If-None-Match", "etag"), ("If-Modified-Since", "modified"))
+               if known.get(key)}
+    with client.stream("GET", source["url"], headers=headers) as response:
+        if response.status_code == 304:
+            return [], known
         response.raise_for_status()
         body = bytearray()
         for chunk in response.iter_bytes():
             body += chunk
             if len(body) > MAX_BYTES:
                 raise ValueError("feed is larger than the size limit")
-    return parse_feed(bytes(body), source)
+        found = parse_feed(bytes(body), source)
+        return found, {"etag": response.headers.get("etag"), "modified": response.headers.get("last-modified")}
 
 
-def fetch_all(sources: list[dict]) -> tuple[list[Article], list[dict]]:
-    """Fetch every feed. One broken feed never stops the rest; its status says why."""
-    with httpx.Client(timeout=20, follow_redirects=True, headers={"User-Agent": USER_AGENT}) as client:
+def fetch_all(sources: list[dict], memory: dict | None = None) -> tuple[list[Article], list[dict]]:
+    """Fetch every feed. One broken feed never stops the rest; its status says why.
+
+    `memory` maps a feed's address to what was learned last time. It is updated in place, so unchanged
+    feeds are not downloaded again and a site that answered "too many requests" is left alone for a while.
+    """
+    memory = {} if memory is None else memory
+    now = time.time()
+    with httpx.Client(timeout=15, follow_redirects=True, headers={"User-Agent": USER_AGENT}) as client:
         def one(source):
+            url = source["url"]
+            known = memory.get(url, {})
+            status = {"outlet": source["outlet"], "url": url, "ok": True, "count": 0}
+            if known.get("wait_until", 0) > now:
+                return [], {**status, "ok": False, "error": "waiting"}
             try:
-                found = _fetch(client, source)
-                return found, {"outlet": source["outlet"], "url": source["url"], "ok": True, "count": len(found)}
+                found, memory[url] = _fetch(client, source, known)
+                return found, {**status, "count": len(found)}
             except Exception as error:  # noqa: BLE001 - any feed can fail in any way
-                log.warning("Feed failed: %s: %s", source["url"], error)
-                return [], {"outlet": source["outlet"], "url": source["url"], "ok": False,
-                            "error": type(error).__name__}
+                code = getattr(getattr(error, "response", None), "status_code", None)
+                if code in (429, 503):
+                    memory[url] = {**known, "wait_until": _retry_after(error.response.headers.get("retry-after"), now)}
+                log.warning("Feed failed: %s: %s", url, f"status {code}" if code else type(error).__name__)
+                return [], {**status, "ok": False, "error": f"status {code}" if code else type(error).__name__}
 
-        with ThreadPoolExecutor(max_workers=12) as pool:
+        with ThreadPoolExecutor(max_workers=24) as pool:
             results = list(pool.map(one, sources))
-    articles = {a.id: a for found, _ in results for a in found}
+    # A story can sit in a general feed and a section feed. Keep the copy that knows its section.
+    articles: dict[str, Article] = {}
+    for found, _ in results:
+        for article in found:
+            if article.id not in articles or (article.topic and not articles[article.id].topic):
+                articles[article.id] = article
     return list(articles.values()), [status for _, status in results]

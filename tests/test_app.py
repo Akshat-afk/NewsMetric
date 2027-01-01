@@ -29,7 +29,7 @@ def news():
 def site(tmp_path, monkeypatch):
     path = str(tmp_path / "test.db")
     feeds = {"articles": news(), "ok": True}
-    monkeypatch.setattr(pipeline, "fetch_all", lambda sources: (
+    monkeypatch.setattr(pipeline, "fetch_all", lambda sources, memory=None: (
         feeds["articles"], [{"outlet": "BBC", "url": "x", "ok": feeds["ok"]}]))
     return TestClient(create_app(path, refresh_minutes=0)), Store(path), feeds
 
@@ -48,7 +48,47 @@ def test_digest_ranks_groups_and_drops_stale(site):
     assert "Turkey" in stories[0]["title"]
     assert stories[0]["outlet_count"] == 2
     assert stories[1]["topic"] == "sport"
-    assert sum(p["points"] for p in stories[0]["parts"]) == pytest.approx(stories[0]["score"], abs=0.5)
+    details = client.get(f"/api/stories/{stories[0]['id']}").json()
+    assert sum(p["points"] for p in details["parts"]) == pytest.approx(stories[0]["score"], abs=0.5)
+    assert sum(p["points"] for p in details["field"]["parts"]) == pytest.approx(stories[0]["field"], abs=0.5)
+    assert len(details["sources"]) == 2
+
+
+def test_digest_is_sent_once_per_refresh(site):
+    client, store, _ = site
+    pipeline.refresh(store, [{}])
+    first = client.get("/api/digest")
+    assert client.get("/api/digest", headers={"If-None-Match": first.headers["etag"]}).status_code == 304
+    pipeline.refresh(store, [{}])
+    assert client.get("/api/digest", headers={"If-None-Match": first.headers["etag"]}).status_code == 200
+
+
+def test_opens_are_counted_without_saying_who(site):
+    client, store, feeds = site
+    feeds["articles"] = [*news(), make(5, "Goalkeeper breaks leg in cup final defeat", "ESPN", topic="sport")]
+    stories = pipeline.refresh(store, [{}])["stories"]
+    a, b = [s["id"] for s in stories if s["topic"] == "sport"]
+    other = next(s["id"] for s in stories if s["topic"] != "sport")
+    send = lambda *pairs: client.post("/api/opens", json={"pairs": pairs}).status_code  # noqa: E731
+    assert send([a, b]) == send([a, b]) == 204
+    assert send([a, other], [a, a], [a, "unknown"]) == 204  # only stories of the same topic can be compared
+    assert [(p["topic"], p["count"]) for p in store.open_pairs()] == [("sport", 2)]
+    with store._db() as db:
+        assert [c[1] for c in db.execute("PRAGMA table_info(opens)")] == ["day", "opened", "skipped", "count"]
+
+
+def test_floods_and_huge_bodies_are_refused(site):
+    client, store, _ = site
+    story = pipeline.refresh(store, [{}])["stories"][0]["id"]
+    codes = [client.post("/api/votes", json={"story_id": story, "voter": VOTER, "direction": 1}).status_code for _ in range(201)]
+    assert codes[:200] == [204] * 200 and codes[200] == 429
+    assert client.post("/api/opens", content=b"x" * 5000).status_code == 413
+
+
+def test_a_digest_from_an_older_version_is_not_served(site):
+    client, store, _ = site
+    store.save_digest({"generated_at": 1.0, "stories": [{"id": "old", "title": "Old", "parts": []}]}, {}, drop_before=0)
+    assert client.get("/api/digest").status_code == 202
 
 
 def test_story_keeps_its_id_when_new_reports_arrive(site):

@@ -1,5 +1,5 @@
 {
- "labelled_by": "Claude, from headline and summary only, before the scorer existed. Not human judgement.",
+ "labelled_by": "An AI, from headline and summary only, before the scorer existed. Not human judgement.",
  "scale": "0 trivial or local, 1 minor, 2 significant, 3 major world event",
  "events": [
   {

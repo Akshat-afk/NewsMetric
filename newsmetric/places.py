@@ -55,5 +55,8 @@ GLOBAL_RE = re.compile(
 )
 
 
+COUNTRY_NAMES = sorted(_COUNTRIES)
+
+
 def countries_in(text: str) -> set[str]:
     return {name for name, pattern in _COUNTRY_RE.items() if pattern.search(text)}

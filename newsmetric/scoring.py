@@ -1,5 +1,7 @@
 """Score an event on the project's six-part rubric (testing/image.png), each part 0 to 3.
 
+A seventh part, newsroom interest, is learned (see learn.py). It is left out until something has been learned.
+
 Every part has a fixed scale, so a score means the same thing today and tomorrow, and every
 part says in words what it was based on. The earlier version rescaled each batch and could
 not be compared between days.
@@ -11,9 +13,10 @@ from dataclasses import dataclass
 
 from .places import GLOBAL_RE, countries_in
 
-WEIGHTS = {"severity": 0.28, "scope": 0.22, "coverage": 0.25, "novelty": 0.08, "persistence": 0.09, "cascading": 0.08}
+WEIGHTS = {"severity": 0.28, "scope": 0.22, "coverage": 0.25, "novelty": 0.08, "persistence": 0.09, "cascading": 0.08,
+           "pickup": 0.11}
 NAMES = {"severity": "Severity", "scope": "Reach", "coverage": "Coverage", "novelty": "Rarity",
-         "persistence": "Lasting effect", "cascading": "Knock-on effects"}
+         "persistence": "Lasting effect", "cascading": "Knock-on effects", "pickup": "Newsroom interest"}
 
 # "Important to the world" is not the same as "popular", so these topics count for less.
 TOPIC_FACTOR = {"sport": 0.45, "culture": 0.5, "crime": 0.85}
@@ -80,11 +83,18 @@ class Score:
     parts: dict            # part -> 0..3
     reasons: dict          # part -> plain sentence
     countries: list
+    touches: list          # every sector the event mentions, for "For you"
 
 
-def contributions(parts: dict, topic: str) -> dict:
+def pickup_reason(level: float) -> str:
+    if level >= 2.25:
+        return "The kind of story newsrooms in other regions usually pick up"
+    return "Sometimes picked up in other regions" if level >= 1.2 else "Rarely picked up outside its own region"
+
+
+def contributions(parts: dict, topic: str, weights: dict | None = None) -> dict:
     """Points each part adds to the total. They sum to it, so the page can draw the score honestly."""
-    weights = {k: WEIGHTS[k] for k in parts}
+    weights = {k: (weights or WEIGHTS)[k] for k in parts}
     factor = TOPIC_FACTOR.get(topic, 1.0) * 100 / (3 * sum(weights.values()))
     return {k: round(weights[k] * parts[k] * factor, 1) for k in parts}
 
@@ -134,7 +144,8 @@ def _plural(count, word):
     return f"{count:,} {word}" + ("" if count == 1 else "s")
 
 
-def score_event(articles: list, topic: str, has_outlets: bool = True, story_outlets: set | None = None) -> Score:
+def score_event(articles: list, topic: str, has_outlets: bool = True, story_outlets: set | None = None,
+                pickup: float | None = None, weights: dict | None = None) -> Score:
     """`story_outlets` adds the outlets that covered related events of the same story. `articles` need title, summary, outlet, region and published. Set has_outlets=False for
     data with no publisher column: coverage is then left out instead of guessed."""
     titles = [a.title for a in articles]
@@ -225,9 +236,11 @@ def score_event(articles: list, topic: str, has_outlets: bool = True, story_outl
     parts["cascading"] = 0.0 if soft else float(min(3, max(0, len(hit) - 1)))
     reasons["cascading"] = ("Touches " + ", ".join(hit[:3]) if parts["cascading"] else "No knock-on effects found")
 
-    weights = {k: w for k, w in WEIGHTS.items() if has_outlets or k != "coverage"}
+    if pickup is not None:
+        parts["pickup"], reasons["pickup"] = pickup, pickup_reason(pickup)
+    weights = {k: w for k, w in (weights or WEIGHTS).items() if k in parts and (has_outlets or k != "coverage")}
     total = 100 * sum(weights[k] * parts[k] for k in weights) / (3 * sum(weights.values()))
     total *= TOPIC_FACTOR.get(topic, 1.0)
     if not has_outlets:
         del parts["coverage"], reasons["coverage"]
-    return Score(round(total, 1), {k: round(v, 2) for k, v in parts.items()}, reasons, places)
+    return Score(round(total, 1), {k: round(v, 2) for k, v in parts.items()}, reasons, places, hit)

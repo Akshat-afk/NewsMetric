@@ -1,10 +1,13 @@
 # NewsMetric
 
-**The ten stories that mattered today, and why.** NewsMetric reads the news feeds of 28 outlets around the world, groups reports of the same event, and ranks the events by how much they matter. The bigger the headline, the more important the story.
+**The ten stories that mattered today, and why.** NewsMetric reads 99 news feeds of 57 outlets around the world, groups reports of the same event, and ranks the events by how much they matter. The bigger the headline, the more important the story.
 
 - **For the world**: one ranking, the same for everyone.
-- **For you**: pick your topics and a country to move up. This is saved in your browser and never changes the world ranking.
-- **Every score is explained**: open a story to see its six scores, the reason for each, and every outlet that covered it.
+- **For you**: say which topics, interests, teams, people and countries you care about. Each choice reserves places on your page, and some places always go to the biggest stories in the world. Every story says why it is there.
+- **It learns**: your browser learns from what you open. You can see, delete or switch off what it learned. The shared ranking tries to improve once a day and has to prove it first. Every attempt is public on the site.
+- **Every score is explained**: open a story to see its score, the reason for each part, and every outlet that covered it.
+
+Why it works this way: [the plan](docs/PLAN.md) and [the evidence](docs/EVIDENCE.md), including what did not work.
 
 ## Run it
 
@@ -27,19 +30,28 @@ Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90
 | `newsmetric rank Articles.csv -o ranked.csv` | Ranks your own CSV |
 | `newsmetric evaluate` | Checks the ranking against labelled events |
 | `newsmetric votes` | Shows what readers voted up and down |
+| `newsmetric history` | Shows every version of the ranking and its test results |
+| `newsmetric restore 1` | Goes back to an earlier version. 1 is the ranking before it learned anything |
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `NEWSMETRIC_DB` | `var/newsmetric.db` | Where the SQLite database is kept |
 | `NEWSMETRIC_REFRESH_MINUTES` | `30` | Minutes between refreshes. `0` turns them off |
 
-Run one `serve` process per database: each process refreshes by itself. Votes have no login or rate limit, so add one in front of the site before you open it to the public.
+Run one `serve` process per database: each process refreshes by itself.
+
+### Before you open it to the public
+
+- Put a web server with HTTPS in front of it. Votes and opens are limited per address, so NewsMetric must see the real one: if the web server runs on another machine, set `FORWARDED_ALLOW_IPS` to its address.
+- The limits stop simple floods, not a determined group with many addresses. Keep an eye on `newsmetric history`.
+- The site stores votes with a random id, and counts of "this story was opened, that one above it was not" without any id. Sharing opens is on by default and can be switched off by the reader. Privacy laws may ask for consent first. Get advice for the countries you serve.
+- Check that each outlet's terms allow your use of its feed.
 
 ## How the ranking works
 
 1. **Fetch** (`feeds.py`): headline, short summary and link only. Full articles are never stored. Outlets are listed in `sources.json`.
 2. **Group** (`events.py`): articles are one event when they share meaning (MiniLM embeddings), words and place within 72 hours. Related events are then folded into one story.
-3. **Score** (`scoring.py`): each event gets 0 to 3 on six questions, on a fixed scale, so scores can be compared between days.
+3. **Score** (`scoring.py`): each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be compared between days.
 
 | Part | Weight | Based on |
 | --- | --- | --- |
@@ -49,8 +61,14 @@ Run one `serve` process per database: each process refreshes by itself. Votes ha
 | Lasting effect | 9% | Laws, wars, treaties, time in the news |
 | Rarity | 8% | Firsts and records, or routine |
 | Knock-on effects | 8% | Economy, energy, health, migration and so on |
+| Newsroom interest | 11% | Learned: the kind of story newsrooms in other regions pick up |
 
-In the world ranking, sport counts for 45%, culture for 50% and crime for 85% of its score.
+These are starting weights, scaled to add up to 100%. In the world ranking, sport counts for 45%, culture for 50% and crime for 85% of its score.
+
+4. **Score within the topic** (`fields.py`): sport, culture, technology, science and business also get a score on their own scale, such as what is at stake and whether something actually happened.
+5. **Improve** (`learn.py`): once a day the app hides one region's newsrooms and learns to predict what they ran. A new version goes live only if it does better on newer events and still agrees with the rated ones. What readers open can only adjust the order within a topic, never the world ranking.
+
+**For you** (`static/personal.js`, `static/taste.js`) runs in the browser, so answers are never sent to the server. Places are shared out between your choices in proportion, the way some parliaments share out seats. The seventh story of every ten tries something you have not asked for.
 
 ## How good is it?
 
@@ -61,9 +79,11 @@ In the world ranking, sport counts for 45%, culture for 50% and crime for 85% of
 | Events used for tuning | 0.90 | 0.76 |
 | Held-out events | 0.90 | 0.77 |
 
-Read these numbers with care. The ratings were made by an AI (Claude) from headlines, not by people, they cover one day, and the same author wrote the scoring rules. The held-out events were not used to tune the scores directly, but they also appeared in the live ranking that was looked at while fixing bugs. Replace them with your own: copy `newsmetric/data/reference_events.json`, change the labels and run `newsmetric evaluate --labels yours.json`.
+Within topics, on 130 other events, it is 0.86 on events used for tuning and 0.73 on held-out events (counting outlets: 0.73 and 0.64).
 
-Known limits: English only, rules can misread unusual wording, and big but under-reported events can rank too low.
+Read these numbers with care. The ratings were made by an AI from headlines, not by people, they cover one day, and the same author wrote the scoring rules. The held-out events were not used to tune the scores directly, but they also appeared in the live ranking that was looked at while fixing bugs. Replace them with your own: copy `newsmetric/data/reference_events.json`, change the labels and run `newsmetric evaluate --labels yours.json`.
+
+Known limits: English only, rules can misread unusual wording, big but under-reported events can rank too low, and about one story in four may be filed under the wrong topic.
 
 ## Ranking your own CSV
 
@@ -78,6 +98,8 @@ pip install -e '.[dev]'
 ```bash
 pytest
 ```
+
+The "For you" page is tested with Node.js, and those tests are skipped if Node is not installed.
 
 The notebooks in `testing/` are the original experiments. The package replaces them: the first ranker put 9 cricket articles in its top 10, because its "events" were whole topics.
 

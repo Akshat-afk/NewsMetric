@@ -69,8 +69,9 @@ def group_stories(centres: np.ndarray, places: list[set], order: list[int]) -> l
         return []
     block = centres[order] / np.maximum(np.linalg.norm(centres[order], axis=1, keepdims=True), 1e-9)
     similar = block @ block.T >= STORY_SIMILARITY
-    linked = np.array([[similar[i, j] and bool(places[a] & places[b]) for j, b in enumerate(order)]
-                       for i, a in enumerate(order)])
+    named = sorted(set().union(*(places[i] for i in order)))
+    mentions = np.array([[name in places[i] for name in named] for i in order], dtype=np.float32).reshape(len(order), -1)
+    linked = similar & (mentions @ mentions.T > 0)
     _, labels = connected_components(csr_matrix(linked), directed=False)
     stories: dict[int, list[int]] = {}
     for position, label in zip(order, labels):

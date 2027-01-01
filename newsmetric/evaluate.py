@@ -7,10 +7,12 @@ from types import SimpleNamespace
 import numpy as np
 
 from .embed import embed
+from .fields import FIELD_WEIGHTS, field_parts, field_total
 from .scoring import score_event
 from .topics import classify
 
 REFERENCE = Path(__file__).with_name("data") / "reference_events.json"
+FIELDS = REFERENCE.with_name("reference_fields.json")
 
 
 def pair_accuracy(scores, labels) -> float:
@@ -49,4 +51,20 @@ def evaluate(path=None) -> dict:
             "top_10_significant": top_precision(totals, labels, 10),
             "top_10_significant_outlet_count_only": top_precision([r["outlets"] for r in rows], labels, 10),
         }
+    return report
+
+
+def evaluate_fields() -> dict:
+    """The same check within sport, culture, technology, science and business, against the world score and outlet counts."""
+    rows = []
+    for event in json.loads(FIELDS.read_text("utf-8"))["events"]:
+        articles = [SimpleNamespace(**a) for a in event["articles"]]
+        rows.append((event["split"], event["label"], field_total(field_parts(articles, event["topic"])[0], FIELD_WEIGHTS),
+                     score_event(articles, event["topic"]).total, len({a.outlet for a in articles})))
+    report = {}
+    for split in ("tune", "held_out"):
+        _, labels, field, world, outlets = zip(*(r for r in rows if r[0] == split))
+        report[split] = {"events": len(labels), "pair_accuracy": round(pair_accuracy(field, labels), 3),
+                         "pair_accuracy_world_score": round(pair_accuracy(world, labels), 3),
+                         "pair_accuracy_outlet_count_only": round(pair_accuracy(outlets, labels), 3)}
     return report

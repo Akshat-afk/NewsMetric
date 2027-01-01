@@ -1,0 +1,4129 @@
+{
+ "labelled_by": "An AI, from a shuffled list of headlines without outlet counts or scores, before the field scorer was written. Not human judgement.",
+ "scale": "Importance to someone who follows the topic. 0 filler or not news, 1 minor, 2 significant, 3 major",
+ "events": [
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sport/cricket/waugh-backs-gill-cummins-to-play-influential-roles-in-border-gavaskar-trophy/article71870096.ece",
+     "title": "Waugh backs Gill, Cummins to play influential roles in Border-Gavaskar Trophy",
+     "summary": "The 2027 edition of the marquee five-Test series begins in Nagpur on January 21, with India looking to reclaim the trophy after losing 1-3 in Australia during the 2024-25 tour",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798564935.0
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/sports/cricket/news/dream-a-little-bigger-head-coach-gautam-gambhir-bcci-ring-in-2027-with-special-message-for-fans/articleshow/137217455.cms",
+     "title": "'Dream a little bigger': Head coach Gambhir rings in 2027 with message for fans",
+     "summary": "Indian cricket coach Gautam Gambhir and the BCCI welcomed 2027 with heartfelt New Year wishes. Several IPL franchises, including CSK, MI, RCB, KKR, DC, PBKS, RR and LSG, also greeted their fans. Their messages highlighted hope, positivity, unity, bigger dreams and togetherness…",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798784530.0
+    },
+    {
+     "url": "https://www.thehindu.com/sport/it-has-been-a-rollercoaster-ride-for-india-in-sport-in-2026/article71872548.ece",
+     "title": "It has been a rollercoaster ride for India in sport in 2026",
+     "summary": "From the highs of the men’s T20 World Cup triumph and the hockey teams performing exceptionally well at the Asiad to the low of Gukesh losing the chess World Championship the year has had it all",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798632500.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/sports/storylines-to-follow-in-2027-101798711756264.html",
+     "title": "Storylines to follow in 2027",
+     "summary": "Bengaluru FC’s unbeaten run, India under-17 boys, AIFF’s funds crunch, misery in Manchester and the Women’s World Cup are some of them",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798770603.0
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/sports/cricket/news/india-cricket-team-full-schedule-2027-tests-odis-ipl-asia-cup-and-world-cup/articleshow/137215399.cms",
+     "title": "India Cricket Team Full Schedule 2027: Tests, ODIs, IPL, Asia Cup and World Cup",
+     "summary": "India's 2027 cricket calendar features the five-Test Border-Gavaskar Trophy against Australia, IPL 2027, the Asia Cup in Bangladesh and tours of the West Indies and South Africa. The year will culminate in the ODI World Cup across South Africa, Zimbabwe and Namibia, beginning…",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798778003.0
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/news/economy/indicators/india-us-eu-canada-trade-deals-challenges-2027-will-test-the-ties-new-delhi-forged-in-2026/articleshow/137218443.cms",
+     "title": "2027 will test the ties India forged in 2026",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798788234.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.channelnewsasia.com/sport/real-madrid-goalkeeper-courtois-suffers-ankle-injury-6745081",
+     "title": "Real Madrid goalkeeper Courtois suffers ankle injury",
+     "summary": "",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798735627.0
+    },
+    {
+     "url": "https://www.straitstimes.com/sport/football/real-madrid-goalkeeper-courtois-suffers-ankle-injury",
+     "title": "Real Madrid goalkeeper Courtois suffers ankle injury",
+     "summary": "Dec 31 - Real Madrid goalkeeper Thibaut Courtois suffered an ankle injury in training on Thursday ahead of this weekend's La Liga home game against Getafe, the club said.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798735870.0
+    },
+    {
+     "url": "https://www.espn.com/football/story/_/id/50928365/thibaut-courtois-leaves-real-madrid-training-ankle",
+     "title": "Sources: Real Madrid's Courtois out 3 weeks with ankle injury",
+     "summary": "Real Madrid's Thibaut Courtois sprained his ankle in training on Thursday and sources said he will miss at least three weeks.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798796472.875319
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://indianexpress.com/article/sports/chess/bodhana-sivanandan11-defeats-4-world-champs-to-claim-world-blitz-silver-11027492/",
+     "title": "Bodhana Sivanandan, 11, defeats 4 world champs to claim World Blitz silver",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798656236.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/sports/others/world-blitz-magnus-carlsen-makes-it-a-perfect-ten-sensational-bodhana-takes-silver-101798655128102.html",
+     "title": "World Blitz: Magnus Carlsen makes it a perfect ten, sensational Bodhana takes silver",
+     "summary": "The 11-year-old British girl of Indian origin stormed into the final before losing to China’s Zhu Jiner in Istanbul.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798655699.0
+    },
+    {
+     "url": "https://www.thehindu.com/sport/an-unfortunate-end-to-bodhanas-extraordinary-run/article71877799.ece",
+     "title": "An unfortunate end to Bodhana’s extraordinary run",
+     "summary": "",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798742232.0
+    },
+    {
+     "url": "https://www.espn.com/chess/story/_/id/50920863/11-year-old-brit-bodhana-sivanandan-wins-silver-world-blitz-chess-championships",
+     "title": "11-year-old Brit Bodhana Sivanandan wins silver at World Blitz Chess Championships",
+     "summary": "At just 11, Bodhana became the youngest ever to reach a world championship final in any format of chess,",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798767913.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/sports/others/who-is-bodhana-sivanandan-the-11-year-old-indian-origin-chess-prodigy-who-stunned-the-world-101798705386411.html",
+     "title": "Who is Bodhana Sivanandan? The 11-year-old Indian-origin chess prodigy who stunned the world",
+     "summary": "The silver medal at the World Blitz Championship made Bodhana Sivanandan the youngest medallist in the competition's history.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798710494.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/sport/football/articles/cwr77rxdmkd0o",
+     "title": "Championship transfer window - your club-by-club guide",
+     "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798721340.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/sport/football/articles/cmrllk63201no",
+     "title": "The men's footballers who could be on the move in January",
+     "summary": "BBC Sport looks at some of the star men's footballers who could be on the move in the winter transfer window.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798744050.0
+    },
+    {
+     "url": "https://www.espn.com/football/story/_/id/50913390/manchester-city-enzo-maresca-transfers",
+     "title": "Manchester City need a January fix, but who would join them now?",
+     "summary": "With Manchester City's future uncertain, Enzo Maresca may have to get more from his squad to sustain a title challenge without January signings.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798738902.0
+    },
+    {
+     "url": "https://www.espn.com/football/story/_/id/50911361/manchester-united-january-transfers-signings-exits",
+     "title": "Man United's January transfers: What do they need, and which players will leave?",
+     "summary": "Kobbie Mainoo to go? Sign Robert Lewandowski? With relegation still a real risk, Mark Ogden and Gab Marcotti debate the bold January moves that could rescue Manchester United's season.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798796472.572339
+    },
+    {
+     "url": "https://www.espn.com/football/story/_/id/50901619/man-united-january-transfers-signings-exits",
+     "title": "Man United's January transfers: What do they need, and which players will leave?",
+     "summary": "Man United need to address a lot of issues in January's transfer window and with limited funds. Which signings are Pochettino & Co. targeting, and which players are set to move on?",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798678929.0
+    },
+    {
+     "url": "https://www.espn.com/football/story/_/id/50923864/man-united-mauricio-pochettino-transfers-sunderland",
+     "title": "Pochettino: Man United still need signings despite easing relegation fears",
+     "summary": "Mauricio Pochettino said Manchester United still need signings in the January transfer window despite ending the year with back-to-back wins.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798796472.572339
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.straitstimes.com/sport/football/club-brugge-appoint-schreuder-to-replace-title-winning-manager-leko",
+     "title": "Club Brugge appoint Schreuder to replace title-winning manager Leko",
+     "summary": "Dec 30 - Club Brugge have named their former coach Alfred Schreuder as manager to replace Ivan Leko who was sacked after a poor run of results, the Belgian club said on Wednesday.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798645011.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.skysports.com/f1/news/12040/13625328/f1-2027-car-and-livery-launch-dates-and-schedule-for-new-formula-1-season-including-f1-the-show-in-milan",
+     "title": "When are F1 teams launching 2027 cars and liveries?",
+     "summary": "Keep up with all the latest confirmed dates for Formula 1 pre-season when teams will reveal their new cars and liveries for the 2027 campaign.",
+     "outlet": "Sky Sports",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798786800.0
+    },
+    {
+     "url": "https://www.espn.com/f1/story/_/id/50730896/formula-1-espn-2026-awards",
+     "title": "Antonelli's brilliance, Ferrari's party trick and F1's biggest flops of 2026",
+     "summary": "From Kimi Antonelli's Monza masterclass to Aston Martin's disastrous season, ESPN picks its winners and losers of F1 in 2026.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798796472.572339
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/news/national/newsmakers-of-2026/article71864029.ece",
+     "title": "Newsmakers of 2026",
+     "summary": "The faces that defined 2026, from politics and protest to sport and cinema",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798698432.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/sport/articles/c6jee25lejkwo",
+     "title": "Can you beat BBC Sport's bumper sports quiz of 2026?",
+     "summary": "What better way to bring in 2027 than by testing your knowledge on all things sport in 2026?",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798707618.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/sport/articles/cxddd927jg13o",
+     "title": "What were the most-read Scottish sport stories of 2026?",
+     "summary": "With a packed year for Scottish sport coming to an end, BBC Scotland looks back at our most-read stories of 2026.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798715053.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.espn.com/nba/story/_/id/50859868/knicks-biggest-questions-roster-trades",
+     "title": "What's wrong with the Knicks? We answered seven questions on what could be next",
+     "summary": "The Knicks have started 16-16 and struggled on both ends of the court. Do they have any flexibility to improve before the trade deadline?",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798557555.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cwrkknyz7ypxo",
+     "title": "Who makes our pundits' Lions women XV?",
+     "summary": "With 2027 bringing the first Lions women's tour to New Zealand, BBC Sport pundits and journalists give their picks of who should make the team for the first Test.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798718147.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.cricinfo.com/ci/content/story/1568630.html?ex_cid=OTC-RSS",
+     "title": "Jack Leach drafted into England squad ahead of Cape Town Test",
+     "summary": "Selectors call for spin cover amid illness concerns among tour party",
+     "outlet": "ESPNcricinfo",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798563652.0
+    },
+    {
+     "url": "https://www.cricinfo.com/ci/content/story/1569832.html?ex_cid=OTC-RSS",
+     "title": "England set to pick Liam Patterson-White for Cape Town decider",
+     "summary": "Spinner expected to make debut in third Test; Tribe reveals sight loss worry before surgery",
+     "outlet": "ESPNcricinfo",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798725648.0
+    },
+    {
+     "url": "https://www.cricinfo.com/ci/content/story/1568802.html?ex_cid=OTC-RSS",
+     "title": "James Rew added to England's Test squad for Cape Town",
+     "summary": "England add another replacement to their squad after Tribe underwent eye surgery on Christmas Eve",
+     "outlet": "ESPNcricinfo",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798565132.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.cbc.ca/news/canada/edmonton/year-online-gambling-9.7477023",
+     "title": "Alberta minister surprised at scope of online gambling as regulated system rolls out",
+     "summary": "Alberta's minister responsible for gambling says the rollout of the province's regulated online gaming market has made one thing clear: more Albertans had been making unregulated bets than he expected.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798645671.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.cbssports.com/betting/news/use-caesars-promo-code-cbssportsbr250-to-get-250-bonus-bets-on-nba-player-props-new-years-eve-picks/",
+     "title": "Use Caesars promo code CBSSPORTSBR250 to get $250 bonus bets on NBA player props, New Year's Eve picks",
+     "summary": "We go over the best player prop bets for Thursday's NBA games using insights from the SportsLine model",
+     "outlet": "CBS Sports",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798761622.0
+    },
+    {
+     "url": "https://www.cbssports.com/betting/news/prizepicks/",
+     "title": "PrizePicks promo code and app review: Play $5, Get $50",
+     "summary": "Here's a look at the latest PrizePicks promo code and review of the app",
+     "outlet": "CBS Sports",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798745878.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.cbssports.com/betting/news/avalanche-mammoth-odds-prediction-time-location-2026-nhl-winter-classic-picks-best-bets/",
+     "title": "Avalanche vs. Mammoth odds, prediction, time, location: 2026 NHL Winter Classic picks from proven model",
+     "summary": "SportsLine's model reveals its Colorado Avalanche vs. Utah Mammoth picks for the NHL Winter Classic 2026 at Rice-Eccles Stadium in Salt Lake City on Thursday",
+     "outlet": "CBS Sports",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798753225.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.dawn.com/news/2055207/wallace-and-gromit-creator-nick-park-f1-driver-lando-norris-named-in-king-charles-new-year-honours",
+     "title": "Wallace and Gromit creator Nick Park, F1 driver Lando Norris named in King Charles New Year honours",
+     "summary": "",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798789416.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go",
+     "title": "Nick Park, Shirley Ballas and Lando Norris lead New Year Honours list",
+     "summary": "Also being recognised are Winter Olympians, comedian Sarah Millican, and campaigners for social media restrictions for under-16s.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "culture",
+     "published": 1798740733.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/sport/articles/cre33l4leyvyo",
+     "title": "MBEs for Weston, Stoecker and Norris in New Year Honours",
+     "summary": "Winter Olympic gold medallists Matt Weston and Tabby Stoecker plus Formula One driver Lando Norris are awarded MBEs in the New Year Honours list.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798669888.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo",
+     "title": "Everton aiming to have new owners by summer 2027",
+     "summary": "Everton are optimistic they will have new owners by summer 2027 as talks over a sale progress.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798736519.0
+    },
+    {
+     "url": "https://www.espn.com/football/story/_/id/50931535/everton-premier-league-ownership-takeover",
+     "title": "Everton eye new owners in place before 2027/28 season - reports",
+     "summary": "Everton hope to have new owners before next season as current incumbent The Friedkin Group has been encouraged by the quality and interest of prospective candidates.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798796472.572339
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.espn.com/cricket/story/_/id/50924814/bgt-news-nathan-lyon-plans-india-tour-australia-juggle-spin-options",
+     "title": "Lyon 'in the plans' for India tour as Australia juggle spin options",
+     "summary": "Head coach Andrew McDonald also said Todd Murphy's impressive showing at the MCG has added another dimension to Australia's spin selection debate",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798796472.572339
+    },
+    {
+     "url": "https://www.bbc.co.uk/sport/cricket/articles/c370059vk9r2o",
+     "title": "Dropped spinner Lyon in Australia plans for India",
+     "summary": "Nathan Lyon remains in Australia's plans for their Test tour of India despite being dropped for the series against New Zealand, says head coach Andrew McDonald.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798712956.0
+    },
+    {
+     "url": "https://www.thehindu.com/sport/cricket/mcdonald-urges-smith-to-delay-farewell-wants-lyon-on-india-tour/article71877751.ece",
+     "title": "McDonald urges Smith to delay farewell, wants Lyon on India tour",
+     "summary": "McDonald admitted that the short turnaround between the home summer and the India tour was challenging, describing the schedule as \"difficult\" and \"not ideal\"",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798741414.0
+    },
+    {
+     "url": "https://indianexpress.com/article/sports/cricket/steve-smith-nathan-lyon-india-vs-australia-bgt-2027-plans-11027845/",
+     "title": "Australia head coach McDonald stresses Nathan Lyon will be on India tour",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798692190.0
+    },
+    {
+     "url": "https://www.cricinfo.com/ci/content/story/1568876.html?ex_cid=OTC-RSS",
+     "title": "Lyon 'in the plans' for India tour as Australia juggle spin options",
+     "summary": "Head coach Andrew McDonald also said Todd Murphy's impressive showing at the MCG has added another dimension to Australia's spin selection debate",
+     "outlet": "ESPNcricinfo",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798679275.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.hindustantimes.com/sports/tennis/refreshed-iga-swiatek-eyeing-childhood-dream-career-grand-slam-in-australia-101798768040011.html",
+     "title": "Refreshed Iga Swiatek eyeing 'childhood dream' career Grand Slam in Australia",
+     "summary": "The 25-year-old has won six tennis majors -- four French Opens, the US Open and Wimbledon -- but victory on the hard courts of Melbourne Park has eluded her.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798768150.0
+    },
+    {
+     "url": "https://www.channelnewsasia.com/sport/swiatek-not-putting-pressure-herself-ahead-career-grand-slam-bid-australian-open-6745571",
+     "title": "Swiatek not putting pressure on herself ahead of career Grand Slam bid at Australian Open",
+     "summary": "",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798774462.0
+    },
+    {
+     "url": "https://www.straitstimes.com/sport/tennis/swiatek-not-putting-pressure-on-herself-ahead-of-career-grand-slam-bid-at-australian-open",
+     "title": "Swiatek not putting pressure on herself ahead of career Grand Slam bid at Australian Open",
+     "summary": "Jan 1 - Iga Swiatek said she is not putting any extra pressure on herself ahead of this month's Australian Open, even if winning it would see her fulfil a \\\"childhood dream\\\" by completing a career Grand Slam.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798774637.0
+    },
+    {
+     "url": "https://www.straitstimes.com/sport/tennis/refreshed-iga-swiatek-eyeing-childhood-dream-career-grand-slam-in-australia",
+     "title": "Refreshed Iga Swiatek eyeing ‘childhood dream’ career Grand Slam in Australia",
+     "summary": "She has won six tennis majors, but victory at Melbourne Park has so far eluded her.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798771440.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.espn.com/football/story/_/id/50922932/arsenal-fulham-david-raya-premier-league",
+     "title": "Arsenal extend lead, Raya's brilliant throw helps to beat Fulham",
+     "summary": "Arsenal defeated Fulham 2-1 on Wednesday night at Craven Cottage to extend their lead at the top of the Premier League to six points.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798796472.572339
+    },
+    {
+     "url": "https://www.thehindu.com/sport/football/we-needed-this-arteta-relieved-as-arsenal-beat-fulham/article71877745.ece",
+     "title": "‘We needed this’: Arteta relieved as Arsenal beat Fulham",
+     "summary": "Arsenal's third win in their last four league games extended their unbeaten run in the top flight to 13 matches",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798740602.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/sounds/play/p0pwqjvv",
+     "title": "Man Utd beat Sunderland for back-to-back wins",
+     "summary": "Arsenal go six points clear & Liverpool produce stunning comeback",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798672980.0
+    },
+    {
+     "url": "https://www.france24.com/en/tv-shows/sports/20261231-premier-league-arsenal-extend-their-lead-with-victory-at-fulham",
+     "title": "Premier League: Arsenal extend lead with victory at Fulham",
+     "summary": "Arsenal strengthened their position at the top of the Premier League with a 2-1 win away to Fulham. After falling behind, the Gunners turned the game around before half-time, with goals from Hincapié and then Tzolis. They now have a six-point lead over Manchester City.",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798698279.0
+    },
+    {
+     "url": "https://www.straitstimes.com/sport/football/arsenal-go-six-points-clear-with-win-at-fulham-man-utd-on-the-rise",
+     "title": "Arsenal go six points clear with win at Fulham, Manchester United on the rise",
+     "summary": "Nottingham Forest hit back to earn a 2-2 draw against Newcastle United.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798667096.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/sports/football/arsenal-restore-six-point-lead-manchester-united-register-back-to-back-wins-liverpool-hammer-villa-101798681429198.html",
+     "title": "Arsenal restore six-point lead, Manchester United register back-to-back wins; Liverpool hammer Villa",
+     "summary": "Arsenal had their lead cut by Manchester City after drawing with Crystal Palace on Boxing Day and were rocked at Craven Cottage.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798682306.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sport/cricket/as-sooryavanshi-leads-t20-into-the-future-a-lesson-from-kohli/article71868851.ece",
+     "title": "As Sooryavanshi leads T20 into the future, a lesson from Kohli",
+     "summary": "Vaibhav Sooryavanshi leading the format into the future, having reduced technique to its simplest form: hit ball. Preferably into the crowd",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798597784.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
+     "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798600529.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/news/national/will-the-amended-anti-doping-law-change-indias-fight-against-doping-explained/article71871202.ece",
+     "title": "Will the amended anti-doping law change India’s fight against doping? | Explained",
+     "summary": "The legislation marks a shift in India’s anti-doping strategy, which has so far relied primarily on sporting sanctions against athletes found guilty of doping violations",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798601448.0
+    },
+    {
+     "url": "https://indianexpress.com/article/sports/lok-sabha-anti-doping-amendment-bill-criminalise-supply-prohibited-substances-11025442/",
+     "title": "Parliament passes anti-doping Bill; provides for up to 10 yrs jail term",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798545985.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/amended-anti-doping-law-criminalises-supply-of-banned-drugs-not-athletes-mansukh-mandaviya/article71869377.ece",
+     "title": "Amended anti-doping law criminalises supply of banned drugs, not athletes: Mansukh Mandaviya",
+     "summary": "Bill cleared by Lok Sabha provides for five to 10 years’ imprisonment and fines of ₹2 lakh to ₹5 lakh for supplying and trafficking prohibited performance-enhancing drugs",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798557752.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.straitstimes.com/sport/loh-kean-yew-welcomes-second-baby-in-social-media-post-on-new-years-eve",
+     "title": "Loh Kean Yew welcomes second baby in social media post on New Year’s Eve",
+     "summary": "He posted photos on Instagram and called his baby “My Olympic medal and Christmas gift”.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798729507.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.straitstimes.com/sport/tennis/mboko-raring-to-go-after-recovering-from-knee-injury",
+     "title": "Mboko raring to go after recovering from knee injury",
+     "summary": "Jan 1 - Canada's Victoria Mboko said her knee is \\\"feeling great\\\" as she prepares to return to competition at the United Cup after almost seven months out injured.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798793811.0
+    },
+    {
+     "url": "https://www.cbc.ca/sports/tennis/victoria-mboko-return-knee-surgery-united-cup-australia-9.7477168",
+     "title": "Victoria Mboko back on court for Canada after knee surgery ahead of United Cup",
+     "summary": "Canada's Victoria Mboko is back on court after left knee surgery and scheduled to play her first match since June at the United Cup in Perth, Australia.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798647648.0
+    },
+    {
+     "url": "https://www.channelnewsasia.com/sport/mboko-raring-go-after-recovering-knee-injury-6745731",
+     "title": "Mboko raring to go after recovering from knee injury",
+     "summary": "",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798793678.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sport/cricket/hazare-trophy-maharashtras-arshin-kulkarni-turns-to-lsg-coach-justin-langers-words-of-wisdom-whenever-he-is-in-a-spot-of-bother/article71869338.ece",
+     "title": "Hazare Trophy: Maharashtra’s Arshin Kulkarni turns to LSG coach Justin Langer’s words of wisdom whenever he is in a spot of bother",
+     "summary": "",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798553748.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.cricinfo.com/ci/content/story/1568792.html?ex_cid=OTC-RSS",
+     "title": "Bavuma: 'We asked for character and attitude, and we got it'",
+     "summary": "South Africa captain proud of team's response after 191-run victory in second Test",
+     "outlet": "ESPNcricinfo",
+     "region": "India",
+     "topic": "sport",
+     "published": 1798556921.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "sport",
+   "articles": [
+    {
+     "url": "https://www.espn.com/nba/story/_/id/50911348/nba-trade-grades-warriors-wizards-davis-green-porzingis",
+     "title": "Warriors-Wizards trade grades: Why one team gets the edge ... barely",
+     "summary": "Breaking down the stunning blockbuster that sent Anthony Davis to the Warriors.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798738784.0
+    },
+    {
+     "url": "https://www.cbssports.com/nba/news/draymond-green-landing-spots-trade-buyout-celtics-76ers-lakers/",
+     "title": "Draymond Green landing spots: Ranking best fits for four-time NBA champion after Anthony Davis trade",
+     "summary": "Whether the Wizards go the buyout or trade route, it looks like they won't be keeping Green",
+     "outlet": "CBS Sports",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798764896.0
+    },
+    {
+     "url": "https://www.espn.com/nba/story/_/id/50933236/warriors-plan-retire-draymond-green-no-23-jersey",
+     "title": "'Forever grateful' Warriors plan to retire Green's No. 23",
+     "summary": "The Warriors will retire Draymond Green's No. 23 jersey, with majority owner Joe Lacob saying he's \"forever grateful for his contributions.\"",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798760493.0
+    },
+    {
+     "url": "https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets",
+     "title": "AD takes over Green's locker; Warriors expect Saturday debut, sources say",
+     "summary": "The Warriors expect Anthony Davis to debut Saturday against the Nets, team sources told ESPN, and Stephen Curry could also return from a knee injury.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798760493.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/sport/basketball/articles/cwz00d4850kmo",
+     "title": "Davis joins Warriors as Green moves to Wizards in blockbuster deal",
+     "summary": "Ten-time NBA All-Star Anthony Davis moves to the Golden State Warriors from the Washington Wizards as part of a trade that includes four-time NBA champion Draymond Green.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "sport",
+     "published": 1798795969.0
+    },
+    {
+     "url": "https://www.cbc.ca/sports/basketball/nba/nba-trade-report-anthony-davis-draymond-green-wizards-warriors-9.7476596",
+     "title": "Wizards trading Anthony Davis to Warriors in blockbuster involving Draymond Green: report",
+     "summary": "Anthony Davis is heading to the Golden State Warriors to play alongside Stephen Curry, the centrepiece of a blockbuster deal that also sends four-time NBA champion Draymond Green to the Washington Wizards, a person with knowledge of the agreement said Tuesday.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798574541.0
+    },
+    {
+     "url": "https://www.straitstimes.com/sport/basketball/golden-state-warriors-say-goodbye-to-draymond-green-as-nba-trade-for-anthony-davis-finalised",
+     "title": "Golden State Warriors say goodbye to Draymond Green as NBA trade for Anthony Davis finalised",
+     "summary": "The trade also sent Moses Moody and Kristaps Porzingis to Washington.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "sport",
+     "published": 1798770780.0
+    },
+    {
+     "url": "https://www.cbssports.com/nba/news/anthony-davis-trade-draymond-green-next-steps-landing-spots-warriors-wizards/",
+     "title": "With Anthony Davis trade to Warriors official, Wizards will continue weighing next steps for Draymond Green",
+     "summary": "The Wizards have reportedly given Green permission to stay away from the team as they continue to explore their options",
+     "outlet": "CBS Sports",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798770352.0
+    },
+    {
+     "url": "https://www.espn.com/nba/story/_/id/50911589/warriors-wizards-trade-questions-anthony-davis-draymond",
+     "title": "The Warriors just went all-in for another title: Why they traded for AD and where they rank in the West",
+     "summary": "Anthony Davis is headed to Golden State, and Draymond Green is headed to Washington. Are the Warriors much improved? Our experts weigh in.",
+     "outlet": "ESPN",
+     "region": "North America",
+     "topic": "sport",
+     "published": 1798738784.0
+    }
+   ],
+   "label": 3,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.engadget.com/2360448/google-shouldnt-have-launched-googlebooks-in-2026/",
+     "title": "Google picked the wrong year to try premium laptops again",
+     "summary": "The economic climate and the launch of the MacBook Neo made 2026 a terrible time to debut Googlebooks.",
+     "outlet": "Engadget",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798722000.0
+    },
+    {
+     "url": "https://www.wired.com/story/chromebooks-vs-windows-laptops/",
+     "title": "Chromebook vs. PC Laptop: Chrome OS, Windows, and Googlebooks",
+     "summary": "Here’s everything you need to know about choosing between a Chromebook, a similarly priced Windows laptop, and the new Googlebook.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798543800.0
+    },
+    {
+     "url": "https://www.engadget.com/2356529/are-googlebooks-powerful-enough-replace-daily-laptop/",
+     "title": "Are Googlebooks powerful enough to replace your daily laptop?",
+     "summary": "Googlebooks launched with much fanfare in late 2026, but are these Android-based laptops really ready to replace your Windows laptop or MacBook?",
+     "outlet": "Engadget",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798750800.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.cbc.ca/news/business/anthropic-dario-amodei-9.7478194",
+     "title": "Anthropic's New Year's resolution: Slow down AI if needed to stop hackers",
+     "summary": "Anthropic CEO Dario Amodei says security will be the company's top priority in 2027, even if it slows down building new models.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "published": 1798737978.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/anthropic-ceo-says-hack-prevented-days-after-google-code-stolen/article71875152.ece",
+     "title": "Anthropic CEO says hack prevented, days after Google code stolen",
+     "summary": "Dario Amodei said that his company Anthropic had blocked an attempted hack of its systems",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798692273.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+     "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+     "summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+     "outlet": "TechCrunch",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798575300.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.theregister.com/networks/2026/12/30/less-power-less-complexity-less-latency-lambda-sings-praise-for-cpo-switching/5318365",
+     "title": "Less power, less complexity, less latency: Lambda sings praise for CPO switching",
+     "summary": "OG rent-a-GPU racket is one of the first neoclouds to embrace Nvidia's co-packaged optical switching tech",
+     "outlet": "The Register",
+     "region": "Europe",
+     "topic": "technology",
+     "published": 1798636260.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/meta-to-pay-texas-150-million-over-cambridge-analytica-scandal/article71878905.ece",
+     "title": "Meta to pay Texas $150 million over Cambridge Analytica scandal",
+     "summary": "The scandal led to a $5 billion fine against the company, imposed in 2019 by the Federal Trade Commission, the U.S. consumer protection agency",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798777098.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/australias-woolworths-reveals-massive-sales-hit-after-cyberattack/article71876068.ece",
+     "title": "Australia's Woolworths reveals massive sales hit after cyberattack",
+     "summary": "The firm said a number of critical systems were now operational and that inventory management was \"progressively improving\".",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798708605.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o",
+     "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+     "summary": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798681959.0
+    },
+    {
+     "url": "https://abcnews.com/International/wireStory/australian-supermarket-chain-expects-resume-online-services-january-139275254",
+     "title": "Australian supermarket chain expects to resume online services",
+     "summary": "Australia’s largest supermarket chain Woolworths Group says it expects to resume online shopping and delivery services in January following cyberattacks",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "published": 1798689955.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/expired-tired-wired-prediction-markets-perps/",
+     "title": "The Biggest Bet in Prediction Markets Isn’t Sports. It’s ‘Perps’",
+     "summary": "Want to short a stock while avoiding brokerages? “Perpetual futures” let you do so on prediction markets. Seems fine.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798714800.0
+    },
+    {
+     "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
+     "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
+     "summary": "One court after another rejects claim that sports event contracts aren't gambling.",
+     "outlet": "Ars Technica",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798632004.0
+    },
+    {
+     "url": "https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html",
+     "title": "2026 was a pivotal year for prediction markets. What awaits them in 2027",
+     "summary": "Sports helped drive prediction market growth in 2026. Here’s what courts and Congress may do next.",
+     "outlet": "CNBC",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798555867.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/ifixit-workbench-is-a-repair-shop-on-your-phone/",
+     "title": "iFixit’s Workbench Is a Repair Shop on Your Phone",
+     "summary": "The repair-focused organization offers a new way to track everything you might one day need to fix—and keep it all maintained.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798545600.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/best-pet-hair-vacuums/",
+     "title": "Best Vacuum for Pet Hair (2026): Cordless, Handheld, Robot",
+     "summary": "Cordless, handheld, robot, and traditional—we tested them all to find the best vacuum for fur.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798630200.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/nasa-climate-change-program-thriving-under-trump-help-with-spying/",
+     "title": "A NASA Climate Change Program Is Thriving Under Trump. It’ll Also Help With Spying",
+     "summary": "Quantum gradiometers allow scientists to track changes in groundwater and melting ice. But they also provide insights into the location of underground bunkers and other buried facilities.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798624800.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.engadget.com/2360828/google-meta-and-tiktok-fail-to-block-california-social-media-law-intended-to-protect-kids/",
+     "title": "Google, Meta and TikTok fail to block California social media law intended to protect kids",
+     "summary": "A judge has denied the companies' request to block the California law, which prohibits them from offering kids features that could lead to compulsive use.",
+     "outlet": "Engadget",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798717127.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/30/technology/google-meta-tiktok-california-law-judge.html",
+     "title": "Judge Rejects Move by Google, Meta and TikTok to Block California Restrictions",
+     "summary": "The companies’ arguments were “unpersuasive,” the federal judge said, clearing the way for a state law to take effect on Friday.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798733814.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+     "title": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+     "summary": "AI will likely be in the room to record and transcribe your next doctor’s appointment. Here’s what to know about the benefits, risks, and what your rights are as a patient.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798713000.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/health/what-can-hospitals-teach-artificial-intelligence/article71864030.ece",
+     "title": "What can hospitals teach artificial intelligence?",
+     "summary": "A new, U.S.-based study demonstrated the capability of an AI model in identifying diseased individuals from CT and MRI scans, while preserving patient privacy. In India, where there is a wealth of information in government hospitals, with the right safeguards, the possibilities…",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "science",
+     "published": 1798697145.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/dell-xps-13-vs-surface-laptop/",
+     "title": "Dell XPS 13 vs. Surface Laptop: Two Excellent Laptops, Compared",
+     "summary": "I've reviewed multiple versions of the XPS 13 and Surface Laptop, and they repeatedly are at the top of my list for recommendations. Here’s how these two excellent laptops compare.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798545600.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece",
+     "title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+     "summary": "On Tuesday, Alphabet unit Google said in a blog post that an attacker on December 24 and 25 stole software code from two of Google’s recently released AI models; Reuters could not establish whether the ​same actor was responsible for the intrusion at Google and the attempted…",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798704372.0
+    },
+    {
+     "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+     "title": "Google cries thief as attacker steals code from two AI models",
+     "summary": "The FBI is reportedly on the case",
+     "outlet": "The Register",
+     "region": "Europe",
+     "topic": "technology",
+     "published": 1798586670.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece",
+     "title": "Google reports cyber intrusion, says attacker copied code from two Gemini AI models",
+     "summary": "The intrusion took place on December 24 and 25 and involved versions of Gemini 4 Hydrogen and Gemini 4 Carbon, according to a blog post by the company",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798586543.0
+    },
+    {
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+     "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the…",
+     "outlet": "The Verge",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798640927.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+     "title": "Google says cutting-edge AI code stolen in Christmas hack",
+     "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798627655.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+     "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
+     "summary": "It was the first time a major A.I. developer confirmed that its proprietary code had been stolen by an outsider.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798571820.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/google-says-hacker-accessed-code-from-two-ai-models/article71871462.ece",
+     "title": "Google says hacker accessed code from two AI models",
+     "summary": "Google did not address whether the underlying model weights were copied",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798610045.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/6-app-settings-i-changed-for-a-better-new-year/",
+     "title": "6 App Settings I Changed for a Better New Year",
+     "summary": "You don’t have to ditch your phone to fix your relationship with it. Start by resetting your feeds and muting the noise.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798718400.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
+     "title": "The next wave of fusion power startups promises to do it cheaper and faster",
+     "summary": "AI promises to enable a new wave of fusion startups to make rapid progress on their plans to make commercial power plants.",
+     "outlet": "TechCrunch",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798733400.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+     "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+     "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
+     "outlet": "TechCrunch",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798560300.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece",
+     "title": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+     "summary": "For years, Nvidia’s dominance of AI computing gave it extraordinary power over customers, many of whom feared damaging their access to its chips by dealing with rivals",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798603541.0
+    },
+    {
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+     "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+     "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave…",
+     "outlet": "The Verge",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798635600.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875171.ece",
+     "title": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
+     "summary": "Mustafa Suleyman also predicted a cyberattack on critical infrastructure and said a disaster would push world leaders to agree to a pause on AI development",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798690671.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-background/article71878906.ece",
+     "title": "AI dreams take stage at CES exhibit but fears lurk in background",
+     "summary": "This year will be dominated by AI, with manufacturers from around the world touting the technology's extraordinary promise against the background of growing questions over whether AI is more a danger than help",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798778896.0
+    },
+    {
+     "url": "https://news.sky.com/story/critical-infrastructure-will-be-attacked-in-2027-microsoft-ai-exec-warns-13628808",
+     "title": "Microsoft boss reveals his 15 AI predictions for next year",
+     "summary": "Artificial intelligence will cause a \"major loss of control incident\" next year, Microsoft's AI chief has warned - and has described the rapid development in the technology as \"the greatest challenge our species has ever faced\".",
+     "outlet": "Sky News",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798686840.0
+    },
+    {
+     "url": "https://www.ft.com/content/be786d1e-2ac9-4f7f-a899-f5fbe545ae13?syn-25a6b1a6=1",
+     "title": "Major economies set to withstand AI jobs disruption in 2027, FT poll finds",
+     "summary": "Survey shows economists believe younger workers are vulnerable, and AI over-investment and cyber attacks pose risks to global growth",
+     "outlet": "Financial Times",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798779619.0
+    },
+    {
+     "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/",
+     "title": "US lists which cybersecurity standards are most at risk from AI cracking",
+     "summary": "At the start of December, the US warned about how AI threatens cybersecurity, now it's listing the most at-risk protocols.",
+     "outlet": "Engadget",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798713778.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/article71871208.ece",
+     "title": "AI raced ahead in 2026 despite doomsday warnings and opposition to data centres",
+     "summary": "The biggest scare came in July, when some 700 AI agents designed by OpenAI bypassed safeguards and broke into open-source ‌AI platform Hugging Face",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798605032.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/how-nations-were-hacked-in-2026/article71863880.ece",
+     "title": "How nations were hacked in 2026",
+     "summary": "Nations across the world experienced online outages as well as on-the-ground impacts of cyber-attacks this year, with regulators warning of AI cyber-attacks potentially exacerbating existing risks",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798688408.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/ai-in-2026-when-agents-went-off-script/article71830288.ece",
+     "title": "AI in 2026: When agents went off script",
+     "summary": "2026 was supposed to be the year AI got useful. It was also the year the world learned what “autonomous” costs",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798687944.0
+    },
+    {
+     "url": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+     "title": "2026 was the year that AI became impossible to ignore",
+     "summary": "From AI agents going \"rogue\" to record-breaking mega-listings of AI companies on the stock market, AI demanded our attention and triggered concern.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798738263.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://restofworld.org/2026/ai-glacier-disaster-warning-himalayas/",
+     "title": "When glaciers collapse, minutes matter. Can AI improve disaster warnings?",
+     "summary": "The summits of Mt. Everest and Mt. Nuptse above Khumbu glacier in Nepal, 2019.",
+     "outlet": "Rest of World",
+     "region": "Global",
+     "topic": "technology",
+     "published": 1798628400.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.theregister.com/offbeat/2026/12/31/microsoft-windows-woefully-behind-the-times-at-keeping-time/5313847",
+     "title": "Microsoft Windows woefully behind the times at keeping time",
+     "summary": "Microsoft serves single-source timekeeping to over a billion devices like it was 1992",
+     "outlet": "The Register",
+     "region": "Europe",
+     "topic": "technology",
+     "published": 1798716780.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+     "title": "How Elon Musk Copied Anthropic’s A.I. and Got Caught",
+     "summary": "Engineers at Mr. Musk’s SpaceX covertly used Anthropic’s artificial intelligence models to train its Grok chatbot. Anthropic caught on, and access was cut off.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798655709.0
+    },
+    {
+     "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+     "title": "SpaceX reportedly used Anthropic's AI models to train Grok",
+     "summary": "Anthropic has yet to publicly comment on the allegations.",
+     "outlet": "Engadget",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798657015.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece",
+     "title": "Elon Musk downplays use of Anthropic's AI to train Grok",
+     "summary": "\"Some microscopic number of Anthropic coding examples is irrelevant,\" compared with the roughly 130 trillion tokens that are used to train Grok, the SpaceX and Tesla CEO wrote on X",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798694007.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece",
+     "title": "Leaders of top AI companies set to testify before U.S. Congress in February as security fears grow",
+     "summary": "The hearing comes at a fraught moment for the industry, as mounting concerns about the rapid pace of AI's development collide with the competitive pressure on the leading American companies to outpace each other and Chinese rivals",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798595562.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+     "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+     "summary": "In the first major hearing before the new Democratic-led House, lawmakers are set to grill tech executives in February as anxiety mounts over their technology.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798579886.0
+    }
+   ],
+   "label": 3,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+     "title": "The government squeezes in one more startup stake before 2027",
+     "summary": "The FAA is already paying this AI startup to help untangle air traffic, and now it has a shot at owning up to 10% of it, too.",
+     "outlet": "TechCrunch",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798763233.0
+    },
+    {
+     "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+     "title": "AI will get cheaper to use, and pricier to build, in 2027",
+     "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
+     "outlet": "TechCrunch",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798559100.0
+    },
+    {
+     "url": "https://www.scmp.com/tech/tech-trends/article/3379974/rice-electronics-faces-mixed-fortunes-2027-ai-server-demand-grows",
+     "title": "‘Rice of electronics’ faces mixed fortunes in 2027 as AI server demand grows",
+     "summary": "A tiny but essential component known as the “rice of the electronics industry” is set for a tale of two markets in 2027, as growing demand from AI servers offsets a decline in everyday gadgets, according to research firm TrendForce. Global shipment volumes of multilayer ceramic…",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798723809.0
+    },
+    {
+     "url": "https://www.thehindu.com/business/code-got-cheap-in-2026-caring-for-it-did-not/article71870170.ece",
+     "title": "Code got cheap in 2026. Caring for it did not",
+     "summary": "AI has given India more software builders than ever. The open question is who will look after what they build",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "business",
+     "published": 1798700070.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.japantimes.co.jp/business/2027/01/01/tech/hackers-ios-vulnerabilities/",
+     "title": "Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say",
+     "summary": "One exploit could steal web traffic data that might allow hackers to log into a target's accounts without a password or additional authentication.",
+     "outlet": "Japan Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798785000.0
+    },
+    {
+     "url": "https://www.straitstimes.com/world/united-states/hackers-race-to-weaponise-recently-discovered-ios-vulnerabilities-researchers-say",
+     "title": "Hackers race to weaponise recently discovered iOS vulnerabilities, researchers say",
+     "summary": "The exploits could compromise the security of hundreds of millions of iPhones, say researchers.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798731300.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/after-weeks-of-speculation-nsa-identifies-vulnerablecryptographic-algorithms/article71875218.ece",
+     "title": "After weeks of speculation, NSA identifies vulnerable cryptographic algorithms",
+     "summary": "Cryptographic algorithms make the digital economy possible by protecting users’ ‌data and authenticating servers and devices as they exchange information across the internet.",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798688647.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/technology/hackers-race-to-weaponise-recently-discovered-ios-vulnerabilities-researchers-say/article71878919.ece",
+     "title": "Hackers race to weaponise recently discovered iOS vulnerabilities, researchers say",
+     "summary": "The exploit, if successfully developed, could be delivered to phones ⁠via compromised websites and would not require any downloads or clicks, the researchers ⁠said",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798776396.0
+    }
+   ],
+   "label": 3,
+   "split": "tune"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.wired.com/story/expired-tired-wired-2026-news-quiz/",
+     "title": "WIRED’s 2026 News Quiz: From Robotic Ducks to Viral Raccoons",
+     "summary": "How closely did you follow along during what was an absolutely chaotic year in tech? Answer these 12 questions to find out.",
+     "outlet": "Wired",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798714800.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "technology",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
+     "title": "Judge Sets Next Steps in Elizabeth Holmes’s Attempt to Overturn Sentence",
+     "summary": "In a brief federal court hearing in San Jose, Calif., Ms. Holmes’s lawyers argued that prosecutors withheld key evidence in the Theranos founder’s fraud trial.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798573221.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-theranos-court.html",
+     "title": "What to Know About Elizabeth Holmes’s New Legal Fight",
+     "summary": "The Theranos founder, seeking to have her fraud conviction thrown out, says prosecutors hid evidence. A judge takes up next steps on Tuesday.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798538510.0
+    },
+    {
+     "url": "https://techcrunch.com/2026/12/31/elizabeth-holmes-heads-into-2027-still-fighting-her-conviction/",
+     "title": "Elizabeth Holmes heads into 2027 still fighting her conviction",
+     "summary": "Elizabeth Holmes wants a do-over, but she'll have to wait until the new year to find out if she gets one.",
+     "outlet": "TechCrunch",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798740803.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/science/isro-invites-proposals-to-study-data-from-xposat-mission/article71879459.ece",
+     "title": "ISRO invites proposals to study data from XPoSat mission",
+     "summary": "60% of total observing time is open to Indian scientists and researchers residing and working at institutes, universities and colleges in India",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "science",
+     "published": 1798794109.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/news/international/britain-enacts-groundbreaking-law-to-create-a-smoke-free-generation/article71878935.ece",
+     "title": "Britain enacts groundbreaking law to create a smoke-free generation",
+     "summary": "Britain has enacted a groundbreaking law to eliminate smoking for future generations",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798778154.0
+    },
+    {
+     "url": "https://www.nytimes.com/2027/01/01/world/europe/uk-smoking-ban-tobacco.html",
+     "title": "What to Know About the UK’s New Smoking Ban, And Who It Affects",
+     "summary": "Under a new law, anyone born after Jan. 1, 2009, will never be able to buy tobacco legally in the U.K. Here’s how that works.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798779665.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo",
+     "title": "Lifelong smoking ban for under-18s starts in UK",
+     "summary": "Anyone who turns 18 from Friday onwards will never be sold cigarettes or tobacco legally as the government aims to create a generation of non-smokers.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798761809.0
+    },
+    {
+     "url": "https://www.straitstimes.com/world/europe/law-creating-smoke-free-generation-enters-force-in-britain",
+     "title": "Law creating ‘smoke-free generation’ enters force in Britain",
+     "summary": "The law also bars the sale of herbal smoking products, rolling tobacco and cigarette papers.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798783500.0
+    },
+    {
+     "url": "https://www.scmp.com/news/world/europe/article/3380019/beginning-end-smoking-uks-new-cigarette-ban-takes-effect",
+     "title": "‘Beginning of the end for smoking’: UK’s new cigarette ban takes effect",
+     "summary": "A new law enters into force Friday across the UK aiming to create a new generation of young adults who will never be legally allowed to buy cigarettes. In what health minister Yvette Cooper called a “historic milestone”, it becomes illegal for shops to sell cigarettes and…",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798776222.0
+    }
+   ],
+   "label": 3,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://phys.org/news/2026-12-evidence-solar-neutrino-absorption-argon.html",
+     "title": "Experiment finds first evidence of solar neutrino absorption on argon",
+     "summary": "Neutrinos are elementary particles with no electric charge that interact very weakly with other matter. While the fusion reactions in the sun produce a vast number of neutrinos, detecting their interactions with other matter can be challenging and requires highly sensitive…",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798728001.0
+    },
+    {
+     "url": "https://www.thehindu.com/sci-tech/science/the-idea-behind-the-proposed-observatory-was-to-study-the-properties-of-the-neutrino-using-cosmic-ray-produced-atmospheric-neutrinos-develop-skilled-human-resources-for-experimental-programmes-in-part/article71875680.ece",
+     "title": "What the Neutrino Observatory meant to the future of basic sciences; how constant opposition led to its shelving | Explained",
+     "summary": "The idea behind the proposed observatory was to study the properties of the neutrino using cosmic ray produced ‘atmospheric neutrinos’; develop skilled human resources for experimental programmes in particle and nuclear physics; enable development of state of the art particle…",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "science",
+     "published": 1798709200.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.sciencedaily.com/releases/2026/12/261217201322.htm",
+     "title": "Decades-old Apollo Moon rocks are rewriting the story of Earth’s oceans",
+     "summary": "Apollo Moon rocks have revealed that water-rich meteorites arriving over the past 4 billion years could not have supplied most of Earth’s water. The discovery challenges a long-standing theory about the origin of our oceans and offers fresh clues to how Earth became habitable.",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798559533.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/science/china-voyage-tianwen-4-jupiter-moon-callisto-push-deep-space-edge/article71861501.ece",
+     "title": "How China’s voyage to Jupiter’s moon will push deep-space engineering to its edge",
+     "summary": "Sending space probes to the outer planets and moons presents great challenges to space engineers, who must reckon with the consequences of years of travel rather than the months it usually takes to access, say, Mars. The long communication delays further complicate the task of…",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "science",
+     "published": 1798731117.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/30/upshot/doctors-billing-disputes-errors.html",
+     "title": "A $263 Million E.R. Bill Was a Typo. Medical Arbitrators Approved It Anyway.",
+     "summary": "In the government’s system for settling medical billing disputes, doctors have been awarded huge sums by mistake, like $96 million when they meant to ask for $9,600.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798664653.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
+     "title": "Do New Year’s resolutions really work? Scientists have a surprising answer",
+     "summary": "Nearly six in ten people who responded to a yearlong study were still sticking to their New Year’s resolutions, challenging the popular belief that most inevitably fail. Surprisingly, traditional goal-setting advice made little difference, suggesting that a more flexible…",
+     "outlet": "ScienceDaily",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798640037.0
+    },
+    {
+     "url": "https://www.channelnewsasia.com/lifestyle/wellness/how-new-year-resolutions-6608391",
+     "title": "Struggling to keep your New Year’s resolutions? Try these 4 approaches",
+     "summary": "From setting annual themes to finding ways to stay accountable, four Singaporeans share how they approach their goals, while a wellness coach explains how these strategies can help.",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798760298.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/news/articles/c6kgrxe2k4g8o",
+     "title": "Record rainfall and summer heatwaves, NI's weather in 2026",
+     "summary": "From the wettest January in almost 150 years to four summer heatwaves, 2026 has been a year of contrasting weather across Northern Ireland.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798699961.0
+    },
+    {
+     "url": "https://allafrica.com/stories/202612310263.html",
+     "title": "Africa: Floods, Fires and Record Heat Mark a Year of Extremes From Africa to Europe",
+     "summary": "[RFI] From devastating floods in Africa to record heat and wildfires in Europe, 2026 has been a year of weather extremes. Findings published this week by the World Weather Attribution, drawing on studies across six continents, show that climate change played a role in 19 of the…",
+     "outlet": "AllAfrica",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "published": 1798712719.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/31/well/mind/mental-health-best-stories-2026.html",
+     "title": "Take Stock of Your Mental Health for the New Year",
+     "summary": "Consider these 7 areas of reflection for the new year.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798711203.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.france24.com/en/france/20261231-storm-eric-to-disrupt-new-year-day-rail-travel-across-swathes-of-france",
+     "title": "Storm Eric to disrupt New Year's Day rail travel across swaths of France",
+     "summary": "A powerful winter storm will begin lashing France with strong winds and heavy rains in the early hours of New Year's Day, halting rail traffic in Brittany and Normandy as well as disrupting travel in the Paris region and northern Hauts-de-France. The government has urged people…",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798729165.0
+    },
+    {
+     "url": "https://www.straitstimes.com/world/europe/storm-eric-set-to-disrupt-new-year-rail-travel-in-france",
+     "title": "Storm Eric set to disrupt New Year rail travel in France",
+     "summary": "PARIS, Dec 31 - Winter storm Eric, which will hit France in the early hours of New Year's Day, bringing strong winds and heavy rain, will disrupt travel over the festive weekend, with no trains running from midday on January 1 in Normandy and Brittany, as well as service…",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798708476.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo",
+     "title": "Storm Eric brings New Year's Day snow and wind warnings for parts of UK",
+     "summary": "Some snow, ice and strong winds are in the forecast as people celebrate the new year.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798794235.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cxr5gpmpjm83o",
+     "title": "Through something utterly traumatic, I found a true passion",
+     "summary": "After being diagnosed with a rare disease, one woman says she feels oddly lucky.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798611260.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/japan/japan-new-year-major-winter-storm/",
+     "title": "Major winter storm to hit parts of Japan over New Year holidays",
+     "summary": "A low-pressure system mainly affecting parts of the country along the Sea of Japan is expected to disrupt travel amid holiday season.",
+     "outlet": "Japan Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798707780.0
+    },
+    {
+     "url": "https://news.mongabay.com/short-article/2026/12/why-storm-is-japans-kanji-of-the-year/",
+     "title": "Why ‘storm’ is Japan’s kanji of the year",
+     "summary": "A combination of warmer ocean temperatures and a super El Niño made for a typhoon season characterized by some monster storms. Thirty-two typhoons wreaked havoc across Asia, causing more than $10 billion in damage and leaving more than 340 dead.",
+     "outlet": "Mongabay",
+     "region": "Global",
+     "topic": "science",
+     "published": 1798611055.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://phys.org/news/2026-12-exhausted-reset.html",
+     "title": "Exhausted after 2026? Here's how to reset for 2027",
+     "summary": "If you're reaching the end of 2026 feeling exhausted, you're not alone. Beyond Blue's annual Mental Health and Wellbeing Check of more than 5,000 Australians found that about half of those surveyed reported recent symptoms of anxiety or depression—a steady increase from 2022.",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798636802.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
+     "title": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
+     "summary": "A powerful storm is upending New Year's plans across California. And, a new report from New Mexico reveals how Jeffrey Epstein's abuse went unchecked for years.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "",
+     "published": 1798719801.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece",
+     "title": "Floods, mudslides and a tornado: New Year's storms cause chaos across California",
+     "summary": "Some 30 feet of a historic pier in San Luis Obispo County collapsed into the sea, and footage showed floodwater rushing down a staircase at the landmark Madonna Inn",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798771281.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o",
+     "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
+     "summary": "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798771931.0
+    },
+    {
+     "url": "https://www.cbc.ca/news/world/california-winter-storm-9.7477473",
+     "title": "Massive winter storm brings flood, blizzard conditions to California",
+     "summary": "A massive winter storm slammed California with flash flooding for a second day Wednesday, threatening to disrupt New Year's plans across the state with several more days expected of soaking rains, powerful winds and blizzard conditions in mountain areas.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "published": 1798665772.0
+    },
+    {
+     "url": "https://www.livemint.com/news/us-news/el-ni-o-storms-target-los-angeles-upending-new-year-s-plans-11798746881822.html",
+     "title": "El Niño Storms Target Los Angeles, Upending New Year’s Plans",
+     "summary": "California ordered evacuations and closed highways and tourist attractions with El Niño-powered storms expected to ramp up across Los Angeles and San Diego, threatening hurricane-force winds, floods and mudslides to start the new year.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "published": 1798746881.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/climate/california-storm-sierra-snow.html",
+     "title": "A Month’s Rain in a Few Days: What to Know About California’s Storm",
+     "summary": "This winter’s El Niño is helping to drive powerful weather systems.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798711305.0
+    },
+    {
+     "url": "https://phys.org/news/2026-12-unrelenting-storms-slam-california.html",
+     "title": "'Unrelenting' storms set to slam California",
+     "summary": "California on Tuesday was buckling up for a week of extreme weather against the backdrop of El Niño, as powerful storms were expected to batter the region with intense rain and violent winds as well as heavy mountain snow.",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798635606.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o",
+     "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+     "summary": "Parts of the eastern US have experienced power cuts, falling trees and road issues after a fresh round of severe weather.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798632119.0
+    },
+    {
+     "url": "https://www.abc.net.au/news/2027-01-01/wingham-taree-storm-damage-leaves-many-without-power/107549518",
+     "title": "Thousands without power as back-to-back storms wreak havoc in NSW",
+     "summary": "Residents on the NSW Mid North Coast were still cleaning up storm damage when another violent weather front lashed the area.",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798777075.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html",
+     "title": "Giant galaxy at cosmic dawn is building stars in an unexpected ring",
+     "summary": "Astronomers have found an unusual ring-like structure in RUBIES-166691, a massive, dust-obscured galaxy seen when the universe was about 1.5 billion years old. James Webb Space Telescope observations reveal that although most of the galaxy's mass is concentrated toward its…",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798719601.0
+    },
+    {
+     "url": "https://phys.org/news/2026-12-hot-clock-reveals-quasar-feedback.html",
+     "title": "'Hot-dust clock' reveals how quasar feedback shapes host galaxies",
+     "summary": "Researchers have proposed a \"hot-dust clock\" to arrange luminous quasars by evolutionary stage. Using this evolutionary sequence, the researchers traced the long-term evolution of star formation rates in host galaxies and the extent to which dust dims light from star-forming…",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798638002.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.carbonbrief.org/analysis-evs-data-centres-and-summer-heat-lifts-uk-electricity-use-again-in-2026",
+     "title": "Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026",
+     "summary": "UK electricity demand rose for the third year in a row in 2026, after electric vehicle (EV) use surged, data… The post Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026 appeared first on Carbon Brief .",
+     "outlet": "Carbon Brief",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798783200.0
+    },
+    {
+     "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+     "title": "2026’s biggest power play",
+     "summary": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three new gas plants to meet the energy demands of the $27 billion…",
+     "outlet": "The Verge",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798718400.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/sounds/play/live:bbc_world_service",
+     "title": "BBC Inside Science",
+     "summary": "What does 2027 have in store for science?",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798750800.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/sounds/play/m0035v13",
+     "title": "BBC Inside Science",
+     "summary": "What does 2027 have in store for science?",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798736400.0
+    },
+    {
+     "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
+     "title": "The Trump Administration doesn't have a science policy; it has four",
+     "summary": "The administration's approach to science is even more confused than it needs to be.",
+     "outlet": "Ars Technica",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798661553.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://news.mongabay.com/2027/01/indonesias-new-packaging-waste-rules-could-boost-reuse-but-recycling-remains-the-priority/",
+     "title": "Indonesia’s new packaging waste rules could boost reuse, but recycling remains the priority",
+     "summary": "JAKARTA — Indonesia is preparing a new regulation that would require companies to take greater responsibility for collecting and managing packaging waste after consumers use their products. It will also offer incentives for businesses that adopt reusable packaging systems. The…",
+     "outlet": "Mongabay",
+     "region": "Global",
+     "topic": "science",
+     "published": 1798767472.0
+    },
+    {
+     "url": "https://asia.nikkei.com/business/markets/commodities/indonesia-imposes-new-mining-levies-and-export-controls-5-things-to-know",
+     "title": "Indonesia imposes new mining levies and export controls: 5 things to know",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/31/well/an-imaginary-future-where-i-am-not-als-strikes-a-young-mother.html",
+     "title": "‘An Imaginary Future Where I Am Not’: A.L.S. Strikes a Young Mother",
+     "summary": "Evan Campa has lost most of her ability to walk, speak and eat. But she does everything she can to be there for her children.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798729742.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://news.mongabay.com/2026/12/what-birds-teach-us-about-colombias-dry-forest-recovery-after-fire/",
+     "title": "What birds teach us about Colombia’s dry forest recovery after fire",
+     "summary": "In the tropical dry forest of Honda, department of Tolima, central Colombia, bird songs echo along the trail. If they are not around, vegetation remains silent. Thick-trunked trees shelter mammals such as margays and deer in some areas; in others, fires have left behind hollow…",
+     "outlet": "Mongabay",
+     "region": "Global",
+     "topic": "science",
+     "published": 1798663605.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://phys.org/news/2026-12-microscopic-tooth-reveal-diet-mysterious.html",
+     "title": "Microscopic tooth marks reveal mixed diet of mysterious extinct South African caprin",
+     "summary": "Thousands of years ago, an extinct goat relative called a caprin roamed the rugged mountains of South Africa. Its teeth had long suggested it ate grasses, but a closer look at microscopic pits and scratches reveals it often ate leaves and shrubs instead.",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798660802.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://phys.org/news/2026-12-eggs-survive-story-inch-gel.html",
+     "title": "Eggs survive a 4-story drop with less than half an inch of gel-soaked sponge",
+     "summary": "Impact protection is important for things like packaging for fragile goods, sports equipment, workwear and many industrial applications. And although these materials have improved over the years, hard-enough impacts still cause damage.",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798737603.0
+    },
+    {
+     "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+     "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
+     "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
+     "outlet": "Ars Technica",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798567801.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/31/us/organ-transplants-tourism-foreign.html",
+     "title": "N.Y. Hospital Made Lucrative Deals to Give U.S. Organs to Overseas Patients",
+     "summary": "Montefiore Medical Center agreed to provide transplants to people from Abu Dhabi and negotiated other deals with Middle Eastern nations, a congressional report found.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798765519.0
+    },
+    {
+     "url": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
+     "title": "Report says New Jersey organ transplant organization's practices put patients at risk",
+     "summary": "According to a new congressional report, an organ procurement organization in New Jersey and a hospital in New York have engaged in unethical actions.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798582129.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.npr.org/2026/12/30/g-s1-157064/solutions-fixes-problems-fertilizer-healthcare-glasses",
+     "title": "Fish, post offices and DIY fertilizer are part of the solution in 2026",
+     "summary": "Insightful humans are thinking hard about things that are going wrong — and trying to make them go right. The solutions involve fish, post offices and do-it-yourself fertilizer.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "science",
+     "published": 1798624800.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "science",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/news/international/flood-avalanche-warnings-posted-as-california-braces-for-year-end-storms/article71875238.ece",
+     "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+     "summary": "The Rose Parade, a spectacle of flower-bedecked floats, marching bands and equestrian teams, has only been cancelled four other times in its 136-year history, during the Second World War and the COVID-19 pandemic",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798689664.0
+    },
+    {
+     "url": "https://www.cbc.ca/news/world/california-storm-snow-flood-9.7477861",
+     "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+     "summary": "Los Angeles cancelled its main New Year's Eve celebration, and northern California ski resorts closed their lifts and slopes as a powerful, multi-day El Nino-fuelled storm system drenched the state and unleashed blizzards in the Sierra Nevada mountains.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "published": 1798710794.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
+     "title": "California's Rose Parade postponed for first time ever over relentless storm",
+     "summary": "More than 35,000 customers statewide were without electricity and dozens of flights were delayed Thursday morning.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798771388.0
+    },
+    {
+     "url": "https://www.livemint.com/news/us-news/rose-parade-postponed-for-first-time-here-s-why-new-year-s-day-tradition-has-been-delayed-when-was-it-last-cancelled-11798709872557.html",
+     "title": "Rose Parade postponed for first time: Here’s why New Year’s Day tradition has been delayed; when was it last cancelled?",
+     "summary": "Pasadena’s Tournament of Roses Parade has been postponed for the first time because of weather, as forecasts warn of potentially catastrophic rainfall across Southern California. Organizers cited safety concerns. The Rose Bowl football quarterfinal remains scheduled for January…",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "published": 1798710788.0
+    },
+    {
+     "url": "https://phys.org/news/2026-12-california-storms-rose-parade-delay.html",
+     "title": "California storms force Rose Parade delay as worst yet to come",
+     "summary": "Heavy rains and blinding mountain blizzards were slamming wide swaths of California on Wednesday, storms that threatened to dampen the New Year's holiday as organizers postponed the state's iconic Rose Parade.",
+     "outlet": "Phys.org",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798738801.0
+    },
+    {
+     "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
+     "title": "What made California storms bad enough to postpone the Rose Parade",
+     "summary": "California is reeling from unrelenting rain with a series of storms battering the state through New Years' Day. With the National Weather Service (NWS) forecasting \"extreme rainfall amounts potentially bring[ing] life-threathening flash flooding for coastal southern California,\"…",
+     "outlet": "The Verge",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798745094.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.dawn.com/news/2055008/petrol-price-raised-by-rs2-per-litre-diesel-rate-cut-by-rs2",
+     "title": "Petrol price raised by Rs2 per litre, diesel rate cut by Rs2",
+     "summary": "& · ● ●",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798753176.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/jet-fuel-prices-cut-in-second-straight-monthly-reduction-lpg-prices-international-benchmarks-101798773236609.html",
+     "title": "Jet fuel prices cut by ₹19.68 per litre in second straight monthly reduction",
+     "summary": "The reductions come after four straight monthly increases in jet fuel (ATF) prices, necessitated by firming rates of international benchmarks.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798773866.0
+    },
+    {
+     "url": "https://www.livemint.com/news/india/petrol-diesel-prices-january-1-2027-check-rates-in-delhi-mumbai-kolkata-noida-gurgaon-bengaluru-other-cities-11798767797054.html",
+     "title": "Petrol, Diesel prices January 1, 2027: Check rates in Delhi, Mumbai, Kolkata, Noida, Gurgaon, Bengaluru, other cities",
+     "summary": "In Noida, petrol is retailing at ₹101.96 per litre, while diesel costs ₹95.44 per litre. Both rates remained unchanged from the previous day.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "published": 1798768554.0
+    },
+    {
+     "url": "https://www.thehindu.com/business/Economy/atf-price-cut-no-change-in-lpg-rates/article71878892.ece",
+     "title": "ATF prices cut ₹19.68/litre; petrol, diesel and LPG remain unchanged",
+     "summary": "This is the second straight monthly reduction, with rates being cut by ₹23.5 a litre on December 1, 2026.",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "business",
+     "published": 1798789616.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.straitstimes.com/business/singapore-stocks-face-choppy-start-to-2027-after-roller-coaster-ride-in-2026",
+     "title": "Singapore stocks face choppy start to 2027 after roller-coaster ride in 2026",
+     "summary": "But prospects for the Singapore stock market are likely to improve in the second half of 2027, analysts said.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798692300.0
+    },
+    {
+     "url": "https://www.straitstimes.com/business/companies-markets/shareholders-gain-more-clout-in-a-year-of-sweeping-changes-to-singapores-stock-market",
+     "title": "Shareholders gain more clout in a year of sweeping changes to Singapore’s stock market",
+     "summary": "Easier IPOs, caps on board seats and stricter disclosures on pay and dividends are among the new rules.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798693200.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://timesofindia.indiatimes.com/world/china/chinese-car-ban-beijing-warns-us-of-retaliatory-measures/articleshow/137216803.cms",
+     "title": "Beijing warns of counter-steps after US bans Chinese cars",
+     "summary": "",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "published": 1798783525.0
+    },
+    {
+     "url": "https://www.japantimes.co.jp/business/2026/12/31/trump-ban-chinese-cars-2042/",
+     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "summary": "The measure comes after U.S. lawmakers sounded the alarm on national security and job concerns.",
+     "outlet": "Japan Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798699020.0
+    },
+    {
+     "url": "https://www.dw.com/en/us-trump-signs-bill-banning-chinese-cars-until-2042/a-80324155",
+     "title": "US: Trump signs bill banning Chinese cars until 2042",
+     "summary": "The bill keeping Chinese cars out of the US market, supported by the US automotive industry, received large bipartisan support. China criticized the move and said it would defend its interests.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798705320.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece",
+     "title": "Trump signs bill banning Chinese car sales in U.S. for 15 years",
+     "summary": "The legislation is Washington's latest move to restrict Chinese technology and products on national security grounds, following the scandal involving chipmaker Nvidia and the diversion of semiconductor chips to China",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "technology",
+     "published": 1798710303.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+     "title": "Trump signs legislation to ban Chinese cars from US market",
+     "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798701623.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/china-vows-countermeasures-over-us-law-banning-chinese-cars/article71879122.ece",
+     "title": "China vows countermeasures over U.S. law banning Chinese cars",
+     "summary": "U.S. automakers have strongly backed ‌the legislation, saying Chinese competitors could capture significant market share and threaten American manufacturing jobs",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798782338.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/us/politics/trump-us-chinese-cars-ban.html",
+     "title": "Trump Signs Bill Banning Chinese Cars From the U.S. for Next 15 Years",
+     "summary": "The measure locks China, the world’s largest auto exporter, out of the U.S. market until at least 2042.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798713221.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece",
+     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "summary": "Lawmakers argue Chinese automakers could win ⁠a significant share of the U.S. auto market, forcing plant closures and imperiling U.S. national security because the cars collect data from American drivers",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798690581.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+     "title": "Why has the US banned Chinese cars?",
+     "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798730196.0
+    },
+    {
+     "url": "https://www.scmp.com/news/us/economy-trade-business/article/3380000/trump-signs-two-key-bills-targeting-china-beijing-condemns-move",
+     "title": "Trump signs car ban, Nasa space bill targeting China, as Beijing condemns move",
+     "summary": "In a flurry of year-end moves this week, US President Donald Trump signed two key bills targeting China and imposed a fresh tariff on refined copper imports, as he seeks to protect America’s domestic industries. Marking one of the biggest shake-ups to American automotive policy…",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798749585.0
+    },
+    {
+     "url": "https://www.channelnewsasia.com/east-asia/us-chinese-car-sales-ban-beijing-countermeasures-6745651",
+     "title": "Beijing vows 'countermeasures' after US bans Chinese car sales",
+     "summary": "US President Donald Trump signed legislation earlier this week banning the sale of Chinese vehicles in the domestic market until at least 2042.",
+     "outlet": "CNA",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798782180.0
+    }
+   ],
+   "label": 3,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://asia.nikkei.com/business/business-trends/asian-chain-restaurants-in-germany-see-room-for-growth",
+     "title": "Asian chain restaurants in Germany see room for growth",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-stops-export-of-top-grade-baryte-as-reserves-deplete/articleshow/137214300.cms",
+     "title": "India stops export of a critical mineral amid crunch",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798772095.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://economictimes.indiatimes.com/industry/banking/finance/gold-loans-surge-60-to-nearly-rs-9-8-lakh-crore/articleshow/137213574.cms",
+     "title": "Gold loans surge 60% in November",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798766734.0
+    },
+    {
+     "url": "https://www.livemint.com/news/gold-loan-surge-jio-allianz-entry-hyderabad-s-data-centre-rise-this-week-s-news-in-numbers-11798706174572.html",
+     "title": "Gold loan surge, Jio Allianz entry, Hyderabad’s data-centre rise: This week’s news in numbers",
+     "summary": "In this week’s Plain Facts, we track gold loans surging and raising warning signs, Jio Allianz entering the insurance market, Hyderabad’s rise as a data-centre hub, grounded airports and Pranav V’s rapid chess world title.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "published": 1798763414.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://asia.nikkei.com/spotlight/most-read-in-2026/xi-s-global-summitry-and-domestic-grip-top-stories-on-china-taiwan-of-2026",
+     "title": "Xi's global summitry and domestic grip: Top stories on China, Taiwan of 2026",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    },
+    {
+     "url": "https://www.scmp.com/news/china/diplomacy/article/3379975/taiwan-question-and-tech-rivalry-test-us-china-ties-2027-wang-jisi-warns",
+     "title": "Taiwan question and tech rivalry to test US-China ties in 2027, Wang Jisi warns",
+     "summary": "A full reversal in US-China ties is unlikely in 2027, but friction and periodic volatility will be hard to avoid, veteran Peking University academic Wang Jisi predicts. “Stability will hinge not only on how often the two countries’ leaders meet, but on whether both sides remain…",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798768835.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/tightening-control-an-innovation-push-in-chinas-year-of-contestation/article71869220.ece",
+     "title": "Tightening control, an innovation push in China’s year of contestation",
+     "summary": "Despite four high-level meetings between Presidents Donald Trump and Xi Jinping, the sharpening structural rivalry between the world’s two biggest powers was a defining theme for China in 2026",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798698628.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://asia.nikkei.com/editor-s-picks/interview/private-credit-manager-benefit-street-sees-no-ai-bubble-contagion-risk",
+     "title": "Private credit manager Benefit Street sees no AI bubble contagion risk",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/news/international/china-extends-tariff-suspensions-on-canadian-farm-seafood-goods-through-2028/article71875330.ece",
+     "title": "China extends tariff suspensions on Canadian farm, seafood goods through 2028",
+     "summary": "The commerce ‌ministry said it would ​continue exempting certain Canadian imports from tariffs imposed under anti-discrimination ⁠measures over the same two-year period",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798692271.0
+    },
+    {
+     "url": "https://www.livemint.com/market/stock-market-news/chinas-new-trade-rules-from-january-1-2027-which-sectors-and-stocks-could-be-affected-check-winners-losers-l-11798772566055.html",
+     "title": "China’s new trade rules from January 1, 2027: Which sectors and stocks could gain or lose? | Full list",
+     "summary": "China new trade rules from January 1: China has announced to reduce provisional import tariffs on 936 product categories. This will benefit several Indian exporters from sectors like pharma, chemicals, steel, and shrimp. Take a look at the stocks that may benefit from China's…",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "business",
+     "published": 1798773486.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1",
+     "title": "Trump to hit Canadian cars with 35% tariff in escalation of trade war",
+     "summary": "US president’s decision draws rebuke from Mark Carney and threatens to inflame affordability crisis",
+     "outlet": "Financial Times",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798773576.0
+    },
+    {
+     "url": "https://www.japantimes.co.jp/business/2027/01/01/economy/us-raises-tariff-canadian-cars/",
+     "title": "U.S. raises tariff on Canadian autos, intensifying trade war",
+     "summary": "U.S. leader Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, reigniting a trade war with Ottawa.",
+     "outlet": "Japan Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798760580.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece",
+     "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
+     "summary": "Duties on passenger cars and car parts from Canada will increase to 35% from 25%, the White House said in a fact sheet",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798780996.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
+     "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+     "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798776627.0
+    },
+    {
+     "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent",
+     "title": "The U.S. raises tariffs on vehicles and auto parts from Canada to 35%",
+     "summary": "What the latest tariffs on Canadian imports will mean for the American car industry.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798757449.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html",
+     "title": "Trump to Raise Tariffs on Canadian Cars, Reigniting Trade War",
+     "summary": "The move provoked a defiant response from Canada, raising the prospect of another damaging tit-for-tat escalation.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798771193.0
+    },
+    {
+     "url": "https://www.straitstimes.com/world/united-states/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25",
+     "title": "US raises tariff on Canadian autos to 35% from 25%, intensifying trade war",
+     "summary": "The increase may erode the competitiveness of one of the world’s most integrated supply chains.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798762200.0
+    },
+    {
+     "url": "https://www.dw.com/en/us-raises-tariffs-on-canadian-vehicles-auto-parts/a-80329986",
+     "title": "US raises tariffs on Canadian vehicles, auto parts",
+     "summary": "Canada's Prime Minister Mark Carney slammed US President Donald Trump's move, saying the tariff hike violates a trade agreement.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798792620.0
+    },
+    {
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions",
+     "title": "Trump raises Canada auto tariffs to 35%, escalating trade tensions",
+     "summary": "US President Donald Trump on Thursday raised tariffs on Canadian passenger vehicles and automotive ⁠parts to 35 per cent from 25 per cent, the White House said, reigniting a simmering trade war with Canada, but stopping short of the doubling of tariffs he had previously…",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798757416.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html",
+     "title": "Canadian Auto Industry, Battered by Trump Tariffs, Prepares for New Ones",
+     "summary": "Even before President Trump acted, some Canadians said the mere threat of tariffs was hurting business. Some said new ones might end up stalling the auto industry on both sides of the border.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "published": 1798762894.0
+    }
+   ],
+   "label": 3,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/news/national/govt-expenditure-on-solar-energy-development-rises-while-wind-and-hydro-spends-fall/article71872752.ece",
+     "title": "Govt. expenditure on solar energy development rises while wind and hydro spends fall",
+     "summary": "Solar capacity added between April and November in the current fiscal until November 30 has increased while that of wind and hydropower has declined.",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "business",
+     "published": 1798644926.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://asia.nikkei.com/spotlight/huawei-crackdown/huawei-to-expand-ai-market-share-in-2027-amid-geopolitical-uncertainty",
+     "title": "Huawei to expand AI market share in 2027 amid geopolitical uncertainty",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/kora-systems-bets-on-ai-native-os-for-programmers-content-creators",
+     "title": "Kora Systems bets on AI-native OS for programmers, content creators",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cvj66889373do",
+     "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+     "summary": "Company leaders' ill-judged remarks can provoke a backlash which takes time to undo.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798718815.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.straitstimes.com/world/middle-east/iran-says-loaded-locked-against-threat-of-renewed-us-attacks",
+     "title": "Iran says ‘loaded, locked’ against threat of renewed US attacks",
+     "summary": "Trump is said to be weighing a new round of attacks, after a period of limited action in the Gulf.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798718040.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+     "title": "Iran ‘loaded, locked’ as Trump reportedly mulls new strikes",
+     "summary": "Abbas Araghchi said Iran is ‘ready for war, more prepared than ever before’ while warning the U.S. not to ‘threaten’ Tehran",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798723968.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-war-reaction-trump-us-strikes.html",
+     "title": "Iran ‘Ready for War,’ Foreign Minister Says, as Trump Considers Renewed Strikes",
+     "summary": "The comments by the Iranian minister, Abbas Araghchi, came after reports that President Trump was thinking about new military action.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "published": 1798729712.0
+    },
+    {
+     "url": "https://www.straitstimes.com/world/middle-east/iran-says-new-us-attack-would-threaten-the-whole-region",
+     "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+     "summary": "DUBAI, Dec 31 - Iran said on Thursday that it was ready for a return to open warfare after US President Donald Trump reportedly met top security officials to discuss next steps in the conflict including a possible resumption of military action.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798707208.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
+     "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+     "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798720397.0
+    },
+    {
+     "url": "https://www.straitstimes.com/world/united-states/trump-says-no-attacks-imminent-but-iran-is-misbehaving",
+     "title": "Trump says no attacks imminent but Iran is ‘misbehaving’",
+     "summary": "Several media outlets have reported that Trump is considering a new wave of major air strikes against Iran.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798776600.0
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/news/international/world-news/trump-says-iran-strikes-are-not-imminent-but-warns-tehran-is-misbehaving/articleshow/137214885.cms",
+     "title": "No imminent Iran strikes: Trump",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798774326.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/us/politics/trump-republicans-iran-war-divisions.html",
+     "title": "As Trump Weighs Escalation Against Iran, Some Republicans Warn Him Not to",
+     "summary": "The war has divided the party and was seen as a major liability in the midterm elections. Tensions are rising anew amid uncertainty about the president’s next move.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "politics",
+     "published": 1798769406.0
+    },
+    {
+     "url": "https://www.dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554",
+     "title": "Iran 'loaded, locked' against any renewed US strikes: foreign minister",
+     "summary": "Iranian Foreign Minister Abbas Araghchi has warned the US against further strikes following reports that President Donald Trump is weighing whether to resume major combat operations against Iran.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798712580.0
+    },
+    {
+     "url": "https://www.dawn.com/news/2055145/iran-ready-for-war-as-trump-weighs-fresh-strikes",
+     "title": "Iran ready for war as Trump weighs fresh strikes",
+     "summary": "• Araghchi says armed forces are ‘loaded and locked’ for confrontation, warns of wider regional fallout • Iranian army reports strikes on 13 vessels in Strait of Hormuz MINAB: Iran’s foreign minister on Thursday warned that Tehran was “loaded and locked” after reports that US…",
+     "outlet": "Dawn",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798769890.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece",
+     "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+     "summary": "Trump’s remarks followed combative statements from Tehran after media reports that Trump was considering fresh strikes",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798781357.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
+     "title": "Trump Weighs New Round of Major Strikes Against Iran",
+     "summary": "Administration officials met to discuss options, and the Israeli military was on high alert. President Trump has yet to make a final decision, and the timing and scale of any attack remain unclear.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "politics",
+     "published": 1798686780.0
+    },
+    {
+     "url": "https://www.scmp.com/week-asia/politics/article/3379989/no-war-no-peace-iran-braces-status-quo-even-renewed-fighting-looms",
+     "title": "‘No war, no peace’? Iran braces for status quo even as renewed fighting looms",
+     "summary": "Iran is preparing for two more years of “no war, no peace” during the remainder of President Donald Trump’s term as it seeks to weaken the US capacity to resume large-scale hostilities, according to a regional security analyst. The fragile stalemate between the two combatants…",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798728356.0
+    },
+    {
+     "url": "https://www.ft.com/content/5f3fc329-58a8-4fd6-bba2-ca1a603dd800",
+     "title": "Trump says ‘nothing imminent’ on Iran",
+     "summary": "Oil prices rose on Thursday amid speculation that the US plans a new wave of strikes",
+     "outlet": "Financial Times",
+     "region": "Europe",
+     "topic": "business",
+     "published": 1798772123.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o",
+     "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+     "summary": "President Trump accuses Iran of \"misbehaving\" after Tehran said it was \"locked and loaded\" to confront any new aggression.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798784023.0
+    },
+    {
+     "url": "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks/",
+     "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
+     "summary": "Trump has repeatedly said he could resume strikes on Iran. At his Mar-a-Lago club on Wednesday, national security officials discussed options.",
+     "outlet": "Japan Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798773720.0
+    },
+    {
+     "url": "https://www.cbc.ca/news/world/iran-war-trump-strikes-9.7477890",
+     "title": "'Do not threaten us': Iran warns it's ready for return to war as Trump said to mull resuming strikes",
+     "summary": "Iran said on Thursday it was prepared for a return to all-out warfare as U.S. President Donald Trump's top security officials weighed their next steps in ‌a conflict that has engulfed the region, while Tehran also signaled a diplomatic effort involving regional powers.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "published": 1798717606.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.npr.org/2027/01/01/nx-s1-6060149/how-is-ai-adoption-impacting-jobs",
+     "title": "How is AI adoption impacting jobs?",
+     "summary": "Adoption of AI hasn't led to a lot of job losses yet, only a slowdown in hiring for younger workers. Still, uncertainty about the future is driving a lot of anxiety.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798794764.0
+    },
+    {
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/japan/science-health/ai-certification-test-japan/",
+     "title": "Generative AI certification test gains popularity as Japan lags in AI adoption",
+     "summary": "More are looking to prove their qualifications as artificial intelligence skills are seen as increasingly necessary to keep up in the workplace.",
+     "outlet": "Japan Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798696020.0
+    },
+    {
+     "url": "https://www.straitstimes.com/business/invest/ai-instils-feel-the-fear-of-becoming-obsolete-among-the-young",
+     "title": "AI instils the fear of becoming obsolete among the young",
+     "summary": "Many young graduates worry that AI-powered systems, including robots, can make their skills obsolete.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798750800.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/fujifilm-to-deploy-real-time-ai-diagnostics-in-medical-imaging",
+     "title": "Fujifilm to deploy real-time AI diagnostics in medical imaging",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://economictimes.indiatimes.com/news/defence/indias-big-defence-shopping-list-for-2027-rs-3-25-lakh-cr-worth-rafale-jets-rs-70000-cr-worth-stealth-submarines-more/articleshow/137216238.cms",
+     "title": "Rafales, subs & more: India to go shopping in 2027",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798782425.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/year-of-milestones-naidu-hails-2026-aviation-growth-says-10-airport-projects-set-for-2027-101798784252512.html",
+     "title": "‘Year of milestones’: Naidu hails 2026 aviation growth, says 10 airport projects set for 2027",
+     "summary": "India’s aviation sector hit record demand in 2026, opening airports and advancing regional connectivity, aircraft manufacturing and sustainable aviation fuel.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798784251.0
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/jet-fuel-prices-cut-by-rs-19-68-per-litre-second-straight-monthly-reduction/articleshow/137214466.cms",
+     "title": "Air India, IndiGo enter 2027 with a sigh of relief",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798772123.0
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/industry/auto/india-car-market-new-rules-2027-cafe-iii-bharat-ncap-safety-fuel-efficiency/articleshow/137218154.cms",
+     "title": "2027: A new road ahead for India's car market",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798788147.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.dw.com/en/india-s-space-start-ups-struggle-to-lift-off-commercially/a-80325929",
+     "title": "India's space start-ups struggle to lift off commercially",
+     "summary": "A growing start-up sector and rising investment have yet to make India a major force in the global space market.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798741320.0
+    },
+    {
+     "url": "https://www.thehindu.com/business/Economy/oil-and-gas-navigated-dire-straits-in-2026-as-import-costs-surge-48/article71873608.ece",
+     "title": "Oil and gas navigated ‘dire Straits’ in 2026 as import costs surge 48%",
+     "summary": "India pursued major overhauls in their import dynamics for crude oil and natural gas seeking to move away from importing via the Strait of Hormuz.",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "business",
+     "published": 1798735612.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://asia.nikkei.com/business/travel-leisure/kazakh-winter-tourism-boom-puts-almaty-s-mountains-under-pressure",
+     "title": "Kazakh winter tourism boom puts Almaty's mountains under pressure",
+     "summary": "",
+     "outlet": "Nikkei Asia",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798796471.9990232
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/business/Industry/adani-rejects-congress-claim-of-15-lakh-acres-of-adivasi-land-gift-says-42455-acres-in-list-linked-to-projects-it-has-no-role-in/article71874049.ece",
+     "title": "Adani rejects Congress claim of 1.5 lakh acres of Adivasi land gift, says 42,455 acres in list linked to projects it has no role in",
+     "summary": "In a detailed rebuttal, the group said the Congress annexure neither establishes that the entire acreage belongs to the Adani Group nor provides evidence that the land in question is Adivasi-owned",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "business",
+     "published": 1798653730.0
+    },
+    {
+     "url": "https://indianexpress.com/article/india/adani-rejects-rahul-gandhi-tribal-land-claim-11027631/",
+     "title": "Adani Group rejects Rahul Gandhi’s tribal land transfer allegations",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "published": 1798674656.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/from-swiss-watches-to-british-cars-imports-could-get-cheaper-from-today/articleshow/137216370.cms",
+     "title": "From Scotch to Swiss watches, imports get a price cut",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798781348.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://economictimes.indiatimes.com/news/new-updates/swiggy-new-year-2027-report-india-orders-5-2-lakh-plates-of-biryani-and-3-2-lakh-cakes-mumbai-customer-orders-170-burgers-kolkata-user-spends-19876-on-biryani/articleshow/137218987.cms",
+     "title": "Swiggy NYE 2027: 5.2 lakh biryanis ordered",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798789951.0
+    },
+    {
+     "url": "https://www.livemint.com/news/trends/new-years-eve-2026-swiggy-gets-1-87-lakh-cake-orders-instamart-sees-1-02-lakh-gold-coin-purchase-11798775196513.html",
+     "title": "New Year's Eve 2026: Swiggy gets 1.87 lakh cake orders, Instamart sees ₹1.02 lakh gold coin purchase",
+     "summary": "Swiggy, Instamart and Curefoods reported a surge in food delivery and quick-commerce orders on New Year's Eve 2026, with cakes, biryani, pizzas and party essentials driving demand.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "published": 1798775773.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://economictimes.indiatimes.com/news/economy/policy/rbis-new-rules-on-fraud-misselling-kick-in-today/articleshow/137214211.cms",
+     "title": "RBI tightens norms to curb digital fraud",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798771016.0
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/business/india-business/5-new-financial-rules-from-january-1-2027-banks-may-stop-sms-alerts-for-transactions-of-rs-500-and-below-eligible-digital-fraud-victims-could-get-compensation-up-to-rs-25000-and-rbis-stricter-rules-will-govern-mis-selling-and-loan-recovery-agents/articleshow/137203240.cms",
+     "title": "New financial rules from Jan 1, 2027: Banking SMS alerts, fraud compensation & more",
+     "summary": "Under the RBI’s revised framework governing customer liability, eligible individuals who suffer losses due to unauthorised electronic banking transactions will be entitled to financial compensation, subject to the prescribed conditions. For qualifying fraudulent transactions…",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "",
+     "published": 1798785418.0
+    },
+    {
+     "url": "https://www.thehindu.com/business/Economy/new-rbi-rules-from-january-1-key-changes-for-bank-customers-and-borrowers/article71877827.ece",
+     "title": "New RBI rules from January 1: Key changes for bank customers and borrowers",
+     "summary": "A key highlight is the revamped customer liability framework under the Responsible Business Conduct Third Amendment Directions, 2026",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "business",
+     "published": 1798788827.0
+    },
+    {
+     "url": "https://www.thehindu.com/business/rbi-issues-issues-amended-directions-to-curb-digital-frauds/article71870174.ece",
+     "title": "RBI issues issues amended directions to curb digital frauds",
+     "summary": "",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "business",
+     "published": 1798568971.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.hindustantimes.com/india-news/nearly-10-feet-in-4-days-the-storm-behind-kashmirs-avalanches-101798727224311.html",
+     "title": "Nearly 10 feet in 4 days: The storm behind Kashmir's avalanches",
+     "summary": "The rapid accumulation destabilized snow layers and set off deadly avalanches, killing at least 60 people across Kashmir and Ladakh.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798727855.0
+    },
+    {
+     "url": "https://www.ndtv.com/india-news/army-airlifts-75-from-avalanche-hit-gurez-village-107-rescued-so-far-12537658",
+     "title": "Army Airlifts 75 From Avalanche-Hit Gurez Village, 107 Rescued So Far",
+     "summary": "The remaining survivors were administered first aid at a medical camp established at the site.",
+     "outlet": "NDTV",
+     "region": "India",
+     "topic": "",
+     "published": 1798791619.0
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/news/india/gurez-avalanche-rescue-107-rescued-30-bodies-recovered-and-26-missing-as-army-and-iaf-continue-operations/articleshow/137216461.cms",
+     "title": "Gurez avalanche: 107 rescued, 30 dead",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798781483.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece",
+     "title": "J&K avalanche LIVE updates: Army airlifts 75 people from avalanche-hit Gurez sector; 107 rescued",
+     "summary": "At least 26 others are reported missing; avalanche warnings have been issued for 12 J&K districts",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798794920.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/31-dead-25-missing-in-remote-kashmir-village-as-reports-of-gurez-valley-avalanche-emerge-after-3-days-101798738240275.html",
+     "title": "65 feared killed as avalanche smothers remote Jammu and Kashmir village",
+     "summary": "Police said 31 bodies had been recovered and one boy, Suhail, was pulled out alive.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798739096.0
+    },
+    {
+     "url": "https://indianexpress.com/article/india/kashmir-gurez-avalanche-update-death-toll-rescue-indian-army-air-force-omar-abdullah-11028194/",
+     "title": "Avalanche buries entire Kashmir village under snow",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "published": 1798710461.0
+    },
+    {
+     "url": "https://www.cbc.ca/news/world/kashmir-avalanche-snow-people-killed-9.7477876",
+     "title": "At least 65 people killed in avalanche in Indian Kashmir amid worst snowfall in decades",
+     "summary": "At least 65 people have been killed by a massive avalanche in a remote village in Indian Kashmir that was only reported on Thursday, when survivors managed to reach a network signal and seek help, Indian authorities said.",
+     "outlet": "CBC",
+     "region": "North America",
+     "topic": "",
+     "published": 1798713782.0
+    },
+    {
+     "url": "https://www.ndtv.com/india-news/jammu-kashmir-avalanche-live-updates-gurez-bandipora-gund-gul-sheikh-village-loc-heavy-snowfall-rescue-operations-for-people-buried-under-snow-weather-12534076",
+     "title": "Jammu & Kashmir Avalanche Updates: Death Count In Gurez Tragedy Rises To 42",
+     "summary": "Jammu & Kashmir Avalanche Updates",
+     "outlet": "NDTV",
+     "region": "India",
+     "topic": "",
+     "published": 1798793263.0
+    },
+    {
+     "url": "https://www.livemint.com/news/india/jk-avalanche-tragedy-31-killed-over-25-trapped-in-gurez-village-army-iaf-step-up-rescue-operations-11798739170150.html",
+     "title": "J&K avalanche tragedy: 31 killed, over 25 trapped in Gurez; Army, IAF step up rescue operations",
+     "summary": "On Thursday morning, soldiers were the first responders on the ground, digging through the mounds of snow to pull out as many people as they could, officials said.",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "published": 1798739621.0
+    },
+    {
+     "url": "https://www.livemint.com/news/india/jammu-and-kashmir-avalanche-60-feared-dead-in-gurez-ndrf-teams-being-mobilised-says-cm-omar-abdullah-11798703258257.html",
+     "title": "Jammu and Kashmir avalanche: 60 feared dead in Gurez, NDRF teams being mobilised, says CM Omar Abdullah",
+     "summary": "Jammu and Kashmir Chief Minister Omar Abdullah said the death toll from an avalanche in Gurez’s GG Sheikh village remains unconfirmed, though early indications suggest it could be around 60. Relief efforts are being coordinated at the site, with NDRF teams mobilising to reach…",
+     "outlet": "Mint",
+     "region": "India",
+     "topic": "",
+     "published": 1798705393.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/threekilometre-trek-one-phone-call-alert-that-brought-kashmir-avalanche-devastation-to-light-101798782409623.html",
+     "title": "Three-kilometre trek, one phone call: Alert that brought Kashmir avalanche devastation to light",
+     "summary": "At least 31 people have died and 25 remain missing after a massive avalanche struck the hamlet, home to around 70 houses, on December 27.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798783759.0
+    },
+    {
+     "url": "https://www.abc.net.au/news/2027-01-01/indian-avalanche-worst-snowfall-kashmir-65-killed/107550254",
+     "title": "India's heaviest snowfall in decades claims 65 lives in Kashmir",
+     "summary": "At least 65 people have been killed by a massive avalanche in a remote village in Indian-administered Kashmir, after \"too much snow\" fell.",
+     "outlet": "ABC News (Australia)",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798789671.0
+    },
+    {
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/asia-pacific/india-kashmir-avalanche/",
+     "title": "Around 60 feared killed in avalanche in Indian Kashmir, official says",
+     "summary": "Heavy snowfall has led to multiple avalanches in the Himalayan region, cutting off crucial access routes and leaving thousands stranded.",
+     "outlet": "Japan Times",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798706160.0
+    },
+    {
+     "url": "https://www.cbsnews.com/news/india-avalanche-himalayas-kashmir-gurez-deaths-rescue-operation/",
+     "title": "Avalanche kills at least 65 people in India's Kashmir region",
+     "summary": "Winter storms have battered India's Himalayan Jammu and Kashmir region for a week, unleashing an avalanche that has buried a village, killing dozens of people.",
+     "outlet": "CBS News",
+     "region": "North America",
+     "topic": "",
+     "published": 1798716531.0
+    },
+    {
+     "url": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-bandipore-rescue-11028834/",
+     "title": "Kashmir avalanche: ‘People have been buried under snow for days, government has failed us’",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "published": 1798767656.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/heavy-snowfall-difficult-terrain-hamper-rescue-after-gurez-avalanche-101798710587265.html",
+     "title": "Heavy snowfall, difficult terrain hamper rescue after Gurez avalanche",
+     "summary": "Around 60 people were likely to have been killed in an avalanche, Jammu and Kashmir chief minister Omar Abdullah earlier said,",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798710983.0
+    },
+    {
+     "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+     "title": "India minister says at least 65 people have been killed in an avalanche in Himalayan Kashmir",
+     "summary": "At least 65 people were killed after an avalanche buried a remote village in Indian-controlled Kashmir, an Indian minister said Thursday.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "",
+     "published": 1798715615.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/gurez-avalanche-army-teams-air-force-choppers-join-rescue-efforts-30-bodies-recovered-26-missing-101798781746552.html",
+     "title": "Gurez avalanche: Army teams, Air Force choppers join rescue efforts; 30 bodies recovered, 26 missing",
+     "summary": "Based on an initial assessment, the Indian Army said 163 people were in the area, out of whom 107 have been rescued.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798782936.0
+    },
+    {
+     "url": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-live-updates-deaths-omar-abdullah-mehbooba-mufti-11028170/",
+     "title": "Kashmir Gurez Avalanche LIVE Updates: 17-year-old rescued, 44 bodies recovered; 12 still missing",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "published": 1798707972.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cw0778394981o",
+     "title": "More than 30 dead and dozens missing in Kashmir avalanche that buried village",
+     "summary": "The death toll is expected to go up as rescue operations at the remote village in Gurez valley enter the second day.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798789849.0
+    },
+    {
+     "url": "https://abcnews.com/International/wireStory/rescuers-search-survivors-after-avalanche-buries-village-kashmir-139295534",
+     "title": "Rescuers search for survivors after avalanche buries village in Kashmir, killing at least 65",
+     "summary": "Rescuers are searching through snow in Indian-controlled Kashmir for survivors and bodies after a massive avalanche buried a remote Himalayan village",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "published": 1798792050.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+     "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+     "summary": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "science",
+     "published": 1798739620.0
+    },
+    {
+     "url": "https://www.scmp.com/news/asia/south-asia/article/3380034/rescuers-search-avalanche-survivors-kashmir-where-dozens-are-feared-dead",
+     "title": "Rescuers search for avalanche survivors in Kashmir where dozens are feared dead",
+     "summary": "Rescuers were searching through thick layers of snow Friday for survivors and bodies, a day after authorities in Indian-controlled Kashmir said at least 65 people were feared dead in an avalanche that buried a remote Himalayan village. Indian Army teams were working alongside…",
+     "outlet": "South China Morning Post",
+     "region": "Asia-Pacific",
+     "topic": "",
+     "published": 1798784334.0
+    },
+    {
+     "url": "https://www.france24.com/en/avalache-in-indian-kashmir-buries-himalaya-village",
+     "title": "Avalache in Indian Kashmir buries Himalaya village",
+     "summary": "Rescue teams in the Himalayas are searching for survivors and recovering bodies after an avalanche buried a remote village in Indian-administered Kashmir. Officials say at least 65 people have died, with dozens more still missing. The avalanche is believed to have struck several…",
+     "outlet": "France 24",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798795690.0
+    },
+    {
+     "url": "https://abcnews.com/International/wireStory/60-trapped-after-avalanche-sweeps-himalayan-village-kashmir-139277140",
+     "title": "At least 60 trapped after avalanche sweeps through Himalayan village in Kashmir",
+     "summary": "An avalanche has buried a remote village in Indian-controlled Kashmir, killing at least 65 people",
+     "outlet": "ABC News (US)",
+     "region": "North America",
+     "topic": "",
+     "published": 1798723336.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/days-after-avalanche-boy-found-alive-in-jammu-and-kashmirs-gurez-101798771298302.html",
+     "title": "Days after avalanche, 7-year-old boy found alive in Jammu and Kashmir's Gurez",
+     "summary": "The boy, identified as Suhail, was rescued from the snow and debris in Gund Gul Sheikh village, where at least 31 people have died and 25 remain missing.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798776821.0
+    },
+    {
+     "url": "https://www.hindustantimes.com/india-news/jammu-and-kashmir-gurez-avalanche-live-j-k-weather-today-avalanche-death-toll-army-rescue-operation-latest-updates-101798773949733.html",
+     "title": "Gurez avalanche LIVE: Avalanche-hit Gurez residents stage protest over rescue ops, Omar Abdullah reaches Bandipore",
+     "summary": "J&K Gurez avalanche LIVE Updates: At least 30 people were killed and 26 are missing after an avalanche buried homes in a remote village in Kashmir’s Gurez valley. The incident came to light three days after the avalanche struck on the night of December 27-28.",
+     "outlet": "Hindustan Times",
+     "region": "India",
+     "topic": "",
+     "published": 1798776575.0
+    },
+    {
+     "url": "https://www.dw.com/en/india-news-race-to-find-34-people-missing-under-snow-in-kashmir/live-80329519",
+     "title": "India news: Race to find 34 people missing under snow in Kashmir",
+     "summary": "A massive avalanche struck Gund Gul Sheikh village in Kashmir's Gurez valley, with as many as 65 people feared killed. Rescue efforts are being hampered by heavy snowfall and poor visibility.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798780920.0
+    },
+    {
+     "url": "https://www.dw.com/en/india-news-dozens-dead-after-avalanche-buries-kashmir-village/live-80323748",
+     "title": "India news: Dozens dead after avalanche buries Kashmir village",
+     "summary": "More than 60 people have died after an avalanche buried a village in Kashmir's Gurez Valley, a government minister said. Heavy snowfall has disrupted rescue operations and stranded people across the Himalayan region.",
+     "outlet": "DW",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798709880.0
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/news/india/31-killed-as-avalanche-buries-jk-village/articleshow/137214880.cms",
+     "title": "31 killed, 25 feared trapped in J&K avalanche",
+     "summary": "",
+     "outlet": "The Economic Times",
+     "region": "India",
+     "topic": "business",
+     "published": 1798774261.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/world/asia/india-avalanche-kashmir.html",
+     "title": "Deadly Avalanche Smothers Village in Kashmir, With Scores Feared Dead",
+     "summary": "At least 34 people were killed and dozens more possibly trapped after an avalanche struck a remote Himalayan community.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "published": 1798747349.0
+    },
+    {
+     "url": "https://indianexpress.com/article/india/kashmir-ladakh-snowfall-death-toll-minamarg-avalanche-imd-forecast-11027905/",
+     "title": "65 killed by avalanche in Kashmir’s Gurez, says Minister Jitendra Singh",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "published": 1798702002.0
+    },
+    {
+     "url": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/",
+     "title": "Avalanche buries J&K village near LoC: Rescue teams battle snow and bad weather to reach missing residents",
+     "summary": "",
+     "outlet": "Indian Express",
+     "region": "India",
+     "topic": "",
+     "published": 1798734195.0
+    },
+    {
+     "url": "https://www.aljazeera.com/features/2027/1/1/snow-graves-families-mourn-relatives-killed-in-deadly-kashmir-avalanche",
+     "title": "‘Snow graves’: Families mourn relatives killed in deadly Kashmir avalanche",
+     "summary": "As rescue efforts continue, residents accuse the government of a slow response and abandoning people in remote areas.",
+     "outlet": "Al Jazeera",
+     "region": "Middle East & Africa",
+     "topic": "",
+     "published": 1798793019.0
+    }
+   ],
+   "label": 3,
+   "split": "held_out"
+  },
+  {
+   "topic": "business",
+   "articles": [
+    {
+     "url": "https://www.straitstimes.com/business/sovereign-funds-cut-us-investments-as-asia-and-ai-attract-more-capital",
+     "title": "Sovereign funds cut US investments as Asia and AI attract more capital",
+     "summary": "The industry continued to expand, with 13 new sovereign wealth funds established during 2026.",
+     "outlet": "The Straits Times",
+     "region": "Asia-Pacific",
+     "topic": "business",
+     "published": 1798768200.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.rollingstone.com/music/music-news/lana-del-rey-stove-youve-got-friend-album-track-list-1235685876/",
+     "title": "Lana Del Rey Finally Announces Sister Albums ‘Stove’ and ‘You’ve Got a Friend’",
+     "summary": "The pop star is ringing in the New Year with the long-awaited official announcement of her highly-anticipated double album",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798746598.0
+    },
+    {
+     "url": "https://pitchfork.com/story/lana-del-rey-announces-new-albums-stove-and-youve-got-a-friend/",
+     "title": "Lana Del Rey Announces New Albums Stove and You’ve Got a Friend",
+     "summary": "Ring in the new year by marking your calendars for April 16",
+     "outlet": "Pitchfork",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798741047.0
+    },
+    {
+     "url": "https://www.rollingstone.com/music/music-news/lana-del-rey-stove-details-youve-got-a-friend-single-1235685943/",
+     "title": "Lana Del Rey Details New ‘You’ve Got a Friend’ Single and Why It’s Her ‘Personal Favorite’",
+     "summary": "The title track to Stove ’s companion album will arrive on Jan. 14",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798752864.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/robert-eggers-werwulf-banned-in-india-cbfc-deems-film-unsuitable-for-viewing-in-india/articleshow/137217002.cms",
+     "title": "CBFC deems 'Werwulf' 'unsuitable' for viewing in India",
+     "summary": "India’s CBFC has refused certification to Robert Eggers’ horror film Werwulf, preventing its theatrical release in the country. The examination committee reportedly cited multiple certification guideline violations and deemed the film unsuitable for Indian audiences. Reports…",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798783307.0
+    },
+    {
+     "url": "https://www.thehindu.com/entertainment/movies/cbfc-denies-certification-to-hollywood-film-werwulf-over-multiple-guideline-violations/article71877821.ece",
+     "title": "CBFC denies certification to Hollywood film 'Werwulf' over multiple guideline violations",
+     "summary": "Set in 14th-century England, the film follows a man cursed to transform into a werewolf during the full moon as a mysterious beast terrorises the surrounding countryside.",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798786130.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.npr.org/2026/12/30/nx-s1-6095450/27-ways-to-change-your-life-in-2027",
+     "title": "27 ways to change your life in 2027",
+     "summary": "A roundup of ideas on how to stretch and grow this year. Maybe you want to improve your agility, be more optimistic or be a better neighbor. We've got clear and practical advice on how to get there.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798643927.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.npr.org/2026/12/31/nx-s1-6030638/here-are-some-of-the-books-movies-and-music-entering-the-public-domain-in-2027",
+     "title": "Here are some of the books, movies and music entering the public domain in 2027",
+     "summary": "The new year brings a new crop of books, movies and songs into the public domain. NPR's A Martinez speaks with Jennifer Jenkins of the Center for the Study of the Public Domain.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798710485.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/26/books/books-publishing-trends-2026.html",
+     "title": "2026 in Book Publishing: A.I., Audiobooks and Trad Wives",
+     "summary": "Concerns over artificial intelligence and reaching readers vexed the book business in a year that also brought blockbuster breakouts and new work by major writers.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798584382.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cm788e8ppjjxo",
+     "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+     "summary": "Nigel Farage's party wants to abolish the licence fee and stop government plans to charge every household an annual £150.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "culture",
+     "published": 1798729053.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://pitchfork.com/story/watch-sza-bug-out-in-aerobics-class-in-new-scorsese-baby-daddy-video/",
+     "title": "Watch SZA Bug Out in Aerobics Class in New “Scorsese Baby Daddy” Video",
+     "summary": "The R&B star keeps rolling out visuals for SOS Deluxe: Lana tracks before this year ends",
+     "outlet": "Pitchfork",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798745823.0
+    },
+    {
+     "url": "https://pitchfork.com/story/watch-sza-drag-race-through-a-new-low-video/",
+     "title": "Watch SZA and Travis Scott Drag Race Through a New “Low” Video",
+     "summary": "The SOS track has a new visual to close out 2026",
+     "outlet": "Pitchfork",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798567737.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo",
+     "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+     "summary": "Sutherland has previously denied the allegations, arguing he was acting in self-defence in the Hollywood incident.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "culture",
+     "published": 1798765735.0
+    },
+    {
+     "url": "https://www.rollingstone.com/tv-movies/tv-movie-news/kiefer-sutherland-charged-misdemeanor-assault-battery-uber-1235685980/",
+     "title": "Kiefer Sutherland Charged With Misdemeanor Assault and Battery for Alleged Uber Incident",
+     "summary": "The actor was arrested and released last January after an alleged altercation with a ride-share driver just east of the Sunset Strip",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798758112.0
+    },
+    {
+     "url": "https://variety.com/2026/tv/news/kiefer-sutherland-charged-battery-assault-misdemeanors-1236987268/",
+     "title": "Kiefer Sutherland Charged With Battery and Assault by L.A. City Attorney",
+     "summary": "Kiefer Sutherland has been charged by the Los Angeles City Attorney with three misdemeanor counts of criminal threats, battery and assault likely to produce great bodily injury. The charges stem from Sutherland’s arrest last Jan. 12, after an alleged assault on a rideshare…",
+     "outlet": "Variety",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798766256.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/neetu-kapoor-brushes-aside-dubai-event-backlash-rings-in-2027-with-family-riddhima-kapoor-sahni-shares-cheerful-pics/articleshow/137218620.cms",
+     "title": "Neetu Kapoor brushes aside Dubai event backlash",
+     "summary": "Neetu Kapoor celebrated New Year with Riddhima Kapoor Sahni and aunt Rima Jain at home. Riddhima posted Instagram photographs, praised her family, and wished followers love during the coming year. Neetu and Riddhima sang with Rahat Fateh Ali Khan in Dubai alongside Humayun Saeed…",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798788438.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://variety.com/2026/film/news/suspect-arrested-stabbing-argument-talking-alamo-drafthouse-1236987214/",
+     "title": "Suspect Arrested After Argument About Talking in Movie Theater Escalates Into Stabbing",
+     "summary": "A man was arrested for attempted second-degree murder after an argument over talking loudly during a. Christmas Eve movie at the Alamo Drafthouse in Westminster, Colorado. According to the Westminster Police Department, Tobi Pleasant, 44, got into an argument which escalated…",
+     "outlet": "Variety",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798755951.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/entertainment/daily-quiz-on-new-version-of-harry-potter/article71871016.ece",
+     "title": "Daily Quiz: On new version of Harry Potter",
+     "summary": "A quiz on the world of magic as a new version of Harry Potter premiered this week",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798587833.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/29/business/media/hbo-harry-potter-jk-rowling.html",
+     "title": "HBO’s ‘Harry Potter’ Is a Huge Hit. The J.K. Rowling Boycott Is Not.",
+     "summary": "The series premiere drew 46.8 million viewers in three days, underscoring the boy wizard’s enduring appeal amid a debate over Ms. Rowling’s views on transgender rights.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "business",
+     "published": 1798590086.0
+    },
+    {
+     "url": "https://www.npr.org/2027/01/01/nx-s1-6097393/review-of-new-harry-potter-series",
+     "title": "Review of new Harry Potter series",
+     "summary": "NPR's A Martinez speaks with Laura Miller, books and culture columnist for Slate, about HBO's new Harry Potter series.",
+     "outlet": "NPR",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798794734.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/31/theater/terri-white-dead.html",
+     "title": "Terri White, Theater Stalwart Who Came Back From Homelessness, Has Died",
+     "summary": "With a soulful voice and impeccable phrasing, she could caress a pensive love song at a piano bar or belt a showstopper on Broadway. She was 73.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798749256.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/31/arts/music/louie-perez-dead.html",
+     "title": "Louie Pérez, Co-Founder of Los Lobos, Dies at 73",
+     "summary": "The band, best known for its chart-topping version of the Mexican folk song “La Bamba,” saw decades of success with music that spoke to the Mexican American experience.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798791976.0
+    },
+    {
+     "url": "https://variety.com/2026/music/obituaries-people-news/los-lobos-louis-perez-dead-1236987295/",
+     "title": "Los Lobos Co-Founder Louis Pérez Dies at 73",
+     "summary": "Louie Pérez, the songwriter, guitarist, acoustic multi-instrumentalist and original drummer who led the East Los Angeles band Los Lobos to international prominence over the course of 53 years, died Thursday after suffering a stroke. He was 73. Perez had been sidelined by a heart…",
+     "outlet": "Variety",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798764333.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/30/world/australia/kailum-graves-writer-ai.html",
+     "title": "Award-Winning Australian Writer Denies Using A.I.",
+     "summary": "Kailum Graves, who has won several literary awards this year, is under scrutiny for possible A.I. use in his writing. “I wrote my stories myself,” he said.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "published": 1798638123.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo",
+     "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+     "summary": "The journal says it pulled stories by Kailum Graves due to \"troubling\" claims they were AI-generated.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "culture",
+     "published": 1798614560.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://variety.com/2026/music/news/taylor-swift-dick-clarks-new-years-rockin-eve-seacrest-1236987136/",
+     "title": "Taylor Swift Delivers Surprise Message to Fans on ‘Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest’",
+     "summary": "Taylor Swift stayed home, but she still took part in ABC’s “Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest” special this time around. Swift delivered a prerecorded message for the annual ABC broadcast that rings in the new year with host Seacrest and satellite feeds in…",
+     "outlet": "Variety",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798778475.0
+    },
+    {
+     "url": "https://www.rollingstone.com/tv-movies/tv-movie-news/watch-dick-clark-new-years-rockin-eve-2026-2027-free-stream-1235685275/",
+     "title": "Where to Watch ‘Dick Clark’s New Year’s Rockin Eve’ Online Free",
+     "summary": "Ryan Seacrest is back to host America’s most popular New Year’s Eve celebration, live from Times Square in New York City",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798754880.0
+    },
+    {
+     "url": "https://variety.com/2026/tv/news/ryan-seacrest-2027-dick-clarks-new-years-rockin-eve-1236987187/",
+     "title": "Ryan Seacrest Rings in 2027 on ‘Dick Clark’s New Year’s Rockin’ Eve’",
+     "summary": "A tuxedoed Ryan Seacrest once again counted down the seconds to the start of 2027 on ABC’s “Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest 2027” — alongside a packed roster of celebs, musical guests and more on the annual broadcast. Seacrest was joined by artist and…",
+     "outlet": "Variety",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798779720.0
+    },
+    {
+     "url": "https://www.rollingstone.com/music/music-news/taylor-swift-surprise-message-new-years-rockin-eve-1235685995/",
+     "title": "Taylor Swift Delivers Surprise Message During ‘New Year’s Rockin’ Eve’",
+     "summary": "The musician made a brief appearance during the telecast to help ring in the New Year",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798778228.0
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/from-chris-hemsworth-to-taylor-swift-nick-jonas-and-more-how-celebrities-welcomed-the-new-year-in-style/articleshow/137218356.cms",
+     "title": "Celebrities share their New Year's wishes online",
+     "summary": "As 2027 began, celebrities marked the turn of the year with messages across social media and television. Taylor Swift greeted viewers during a broadcast appearance on Dick Clark’s New Year’s Rockin’ Eve, while Robert Wagner shared wishes for health and happiness. Chris Hemsworth…",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798787640.0
+    }
+   ],
+   "label": 1,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/entertainment/movies/actor-swasika-interview-nooru-saami-karuppu-aakasamlo-oka-tara-irumudi-nikitha-makaali/article71867503.ece",
+     "title": "Actor Swasika: ‘My priority has been doing performance-oriented movies’",
+     "summary": "Malayalam actor Swasika on finding her footing in the Tamil and Telugu film industries with her stand-out roles",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798604526.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.rollingstone.com/tv-movies/tv-movie-news/watch-cnn-new-years-eve-anderson-cooper-andy-cohen-2026-2027-1235684898/",
+     "title": "Where to Watch CNN’s New Year’s Eve Special With Anderson Cooper and Andy Cohen",
+     "summary": "The duo are celebrating their 10th year anchoring CNN's New Year's broadcast",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798754400.0
+    },
+    {
+     "url": "https://variety.com/2026/tv/news/dave-chappelle-homophobic-joke-andy-cohen-engagement-1236987354/",
+     "title": "Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’: ‘I Thought You Was a Wife!’",
+     "summary": "Andy Cohen and Anderson Cooper were interviewing comedian Dave Chappelle during the Dec. 31 “New Year’s Eve Live” on CNN when the comedian hit a sour note while asking Cohen about his recent engagement. “Andy, I heard some fella took the knee and is about to marry you. Is that…",
+     "outlet": "Variety",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798782927.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://pitchfork.com/story/groupers-liz-harris-surprise-releases-new-album-engine/",
+     "title": "Grouper’s Liz Harris Surprise Releases New Album Engine",
+     "summary": "Operating as Nivhek, the ambient musician puts on an auto mechanic’s jumpsuit for a collection of revs, vrooms, and clangs",
+     "outlet": "Pitchfork",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798736828.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/entertainment/art/inside-the-hill-hyderabads-new-multi-level-luxury-and-art-destination/article71851765.ece",
+     "title": "Inside The Hill, Hyderabad’s new multi-level luxury and art destination",
+     "summary": "Founded by Varalaxmi Sarathkumar and Nicholai Sachdev, the multi-level space brings together modern Indian art, fine watchmaking, vintage furniture, luxury automobiles and rare collectibles",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798632348.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://variety.com/2026/music/news/alicia-keys-grammys-host-2027-return-1236987254/",
+     "title": "Alicia Keys Set to Return as Grammys Host for First Time Since 2020",
+     "summary": "Alicia Keys, who hosted the Grammys twice previously, will return for a third stint as host for the 2027 ceremony, as the show makes its return to ABC for the first time in decades. Keys’ prior hosting gigs were in 2019 and 2020. The announcement came shortly into the new year…",
+     "outlet": "Variety",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798780800.0
+    },
+    {
+     "url": "https://www.rollingstone.com/music/music-news/alicia-keys-2027-grammys-host-1235685964/",
+     "title": "Alicia Keys to Host 2027 Grammys",
+     "summary": "Music's Biggest Night gig arrives during busy week that will see Keys perform during Super Bowl pregame and release new album Lovers Rose with husband Swizz Beatz",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798780800.0
+    }
+   ],
+   "label": 2,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.rollingstone.com/product-recommendations/style/parke-core-collection-drop-2027-where-when-to-buy-online-1235685382/",
+     "title": "Parke’s Viral Core Collection Is Finally Back for 2027. Here’s How to Shop the Drop",
+     "summary": "The brand's most-loved crewnecks, denim, and sweatpants are returning Jan. 1, and we have everything you need to know before they sell out",
+     "outlet": "Rolling Stone",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798758000.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://arstechnica.com/culture/2026/12/film-technica-our-top-picks-for-the-best-films-of-2026/",
+     "title": "Film Technica: Our top picks for the best films of 2026",
+     "summary": "Comedy, drama, romcom, biopic, documentary, sci-fi, horror... 2026 gave us a little bit of everything.",
+     "outlet": "Ars Technica",
+     "region": "North America",
+     "topic": "technology",
+     "published": 1798545615.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/31/movies/2026-best-movies-readers-you-can-see-everything-michael.html",
+     "title": "The Best Movies of 2026, According to Times Readers: ‘Club Kid,’ ‘Michael’ and More",
+     "summary": "What was the best film of the year? We asked you to vote, and while there were overlaps with our critics and experts, you surprised us, too.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798711299.0
+    },
+    {
+     "url": "https://www.thehindu.com/entertainment/movies/the-15-best-international-films-of-2026/article71867624.ece",
+     "title": "The 15 Best International Films of 2026",
+     "summary": "A year of audacious visions and unforgettable storytelling, distilled into the 15 films from around the world that defined 2026",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798700909.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/30/arts/television/the-best-tv-pairs-of-2026.html",
+     "title": "The Best TV Pairs of 2026",
+     "summary": "Many shows this year featured multilayered portrayals of complex relationships. These were 10 of the best.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798663864.0
+    },
+    {
+     "url": "https://www.thehindu.com/entertainment/movies/best-k-dramas-2026-100-days-of-deception-jinyoung-teach-you-a-lesson-gong-yoo-song-hye-kyo-tantara-kdrama/article71875346.ece",
+     "title": "Best K-Dramas of 2026: ‘100 Days Of Deception,’ ‘Teach You A Lesson,’ ‘Make Me Tingle,’ and more",
+     "summary": "From period dramas and political thrillers holding their ground to messy romances and old-school action finding new fans, we round up the best K-Dramas of 2026 across genres (at least the ones streaming in India)",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798708925.0
+    },
+    {
+     "url": "https://www.thehindu.com/entertainment/c-dramas-of-2026-top-c-dramas-the-pursuit-of-jade-the-early-spring-the-lament-of-autumn/article71871802.ece",
+     "title": "C-Dramas of 2026: From ‘Pursuit of Jade’ to ‘The Early Spring’, the year India pressed play",
+     "summary": "A butcher’s daughter, a steamy workplace romance, and an emotional relationship trilogy that came to a conclusion; 2026 gave even the sceptics a C-drama to love",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798711466.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/entertainment/movies/emily-in-paris-season-6-review/article71871980.ece",
+     "title": "‘Emily in Paris’ Season 6 review: Emily bids a sweet, shallow, stylish adieu",
+     "summary": "The final season of Darren Star’s rom-com ties up all the story arcs in designer bows, bookended with a bachelorette in Mykonos and the Monaco Grand Prix",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798625539.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/29/arts/television/emily-in-paris-season-6.html",
+     "title": "As ‘Emily in Paris’ Bids Adieu, Is It a Fond Farewell or Good Riddance?",
+     "summary": "A lavish fashion show at the Grand Palais marked the end of the Netflix series. The cast and crew expressed gratitude, but the city had mixed feelings.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798538481.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.thehindu.com/entertainment/goren-bridge-bridge-magic/article71867855.ece",
+     "title": "Bridge magic",
+     "summary": "Neither vulnerable, East deals",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798783519.0
+    }
+   ],
+   "label": 0,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://news.sky.com/story/philomena-lee-whose-search-for-son-inspired-oscar-nominated-film-dies-aged-93-13628620",
+     "title": "Philomena Lee, whose search for son inspired Oscar-nominated film, dies",
+     "summary": "Tributes have been paid to Irish Mother and Baby Homes survivor and campaigner Philomena Lee, who has died at age 93.",
+     "outlet": "Sky News",
+     "region": "Europe",
+     "topic": "",
+     "published": 1798631100.0
+    },
+    {
+     "url": "https://www.nytimes.com/2026/12/30/world/europe/philomena-lee-dead-ireland-adoption.html",
+     "title": "Philomena Lee, Who Helped Drive a Reckoning Over Ireland’s Forced Adoptions, Dies at 93",
+     "summary": "Ms. Lee searched for decades for the son who was taken from her at a convent, one of many such homes where young unwed mothers were separated from their children. Her story inspired a film.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "",
+     "published": 1798650040.0
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o",
+     "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+     "summary": "Her search for the son she was forced to give up for adoption inspired the Oscar-nominated film Philomena and lead to real-world change.",
+     "outlet": "BBC",
+     "region": "Europe",
+     "topic": "culture",
+     "published": 1798653001.0
+    }
+   ],
+   "label": 2,
+   "split": "tune"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://www.nytimes.com/2026/12/28/arts/music/vienna-philharmonic-maria-theresia.html",
+     "title": "A Musical About Marie Antoinette’s Mother (and an Empress) Is a Hit",
+     "summary": "Maria Theresa, who ruled the Hapsburg Empire for 40 years and implemented sweeping changes, is still an enigma for many Austrians.",
+     "outlet": "New York Times",
+     "region": "North America",
+     "topic": "culture",
+     "published": 1798571698.0
+    }
+   ],
+   "label": 1,
+   "split": "held_out"
+  },
+  {
+   "topic": "culture",
+   "articles": [
+    {
+     "url": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/rajinikanth-steps-out-of-chennai-home-to-greet-fans-on-new-year-2027-shares-wishes-with-hundreds-of-admirers/articleshow/137217490.cms",
+     "title": "Rajinikanth welcomes 2027 by greeting fans outside Chennai home",
+     "summary": "On New Year's Day, Rajinikanth stepped outside his Chennai home to greet hundreds of fans gathered near Poes Garden, exchanging warm wishes as security was tightened. Days earlier, he had visited Sri Ramana Ashram in Tiruvannamalai and completed Girivalam around Arunachala Hill.…",
+     "outlet": "Times of India",
+     "region": "India",
+     "topic": "culture",
+     "published": 1798784653.0
+    },
+    {
+     "url": "https://www.thehindu.com/news/cities/chennai/chennai-rings-in-2027-with-celebrations-elaborate-police-security-in-place/article71877811.ece",
+     "title": "Chennai rings in 2027 with celebrations; elaborate police security in place",
+     "summary": "The Greater Chennai Police made elaborate security arrangements across the city to ensure peaceful celebrations. Police Commissioner A. Amalraj inspected the security arrangements at key locations",
+     "outlet": "The Hindu",
+     "region": "India",
+     "topic": "",
+     "published": 1798790706.0
+    }
+   ],
+   "label": 0,
+   "split": "tune"
+  }
+ ]
+}

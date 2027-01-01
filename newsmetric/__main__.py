@@ -1,4 +1,4 @@
-"""Command line: serve, refresh, rank, evaluate, votes."""
+"""Command line: serve, refresh, rank, evaluate, votes, history, restore."""
 
 import argparse
 import logging
@@ -18,6 +18,9 @@ def main(argv=None) -> int:
     check = commands.add_parser("evaluate", help="check the ranking against labelled events")
     check.add_argument("--labels", help="your own labels file, same format as data/reference_events.json")
     commands.add_parser("votes", help="show what readers voted up and down")
+    commands.add_parser("history", help="show every version of the ranking and its evidence")
+    restore = commands.add_parser("restore", help="go back to an earlier version of the ranking")
+    restore.add_argument("version", type=int, help="1 is the ranking before it learned anything")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -49,17 +52,39 @@ def main(argv=None) -> int:
         print(ranked.drop_duplicates("Event")[["Score", "Topic", "Heading"]].head(10).to_string(index=False))
         print(f"\nSaved {len(ranked)} articles to {args.output}")
     elif args.command == "evaluate":
-        from .evaluate import evaluate
-        report = evaluate(args.labels)
-        for split in ("tune", "held_out"):
-            print(split)
-            for name, value in report[split].items():
-                print(f"  {name.replace('_', ' ')}: {value}")
+        from .evaluate import evaluate, evaluate_fields
+        reports = {"world ranking": evaluate(args.labels)}
+        if not args.labels:
+            reports["within topics"] = evaluate_fields()
+        for title, report in reports.items():
+            for split in ("tune", "held_out"):
+                print(f"{title}, {split}")
+                for name, value in report[split].items():
+                    print(f"  {name.replace('_', ' ')}: {value}")
     elif args.command == "votes":
         from .store import Store
         from .web import default_db
         for title, score, higher, lower in Store(default_db()).votes():
             print(f"higher {higher:3}  lower {lower:3}  score {score:5.1f}  {title}")
+    elif args.command in ("history", "restore"):
+        from .store import Store
+        from .web import default_db
+        store = Store(default_db())
+        if args.command == "restore":
+            try:
+                store.restore(args.version)
+            except ValueError as error:
+                print(error, file=sys.stderr)
+                return 1
+        history = store.history()
+        print(f"Live: version {history['active']['version']} ({history['active']['why']}). "
+              f"Learning from {history['examples']['events']} events.")
+        for attempt in history["attempts"]:
+            e = attempt["evidence"]
+            failed = [name for name, passed in attempt["gates"].items() if not passed]
+            print(f"  version {attempt['version']}: {'accepted' if attempt['accepted'] else 'rejected'}, newsroom accuracy "
+                  f"{e['newsroom_before']:.3f} to {e['newsroom_after']:.3f} on {e['test_events']} events"
+                  + (f"; failed: {', '.join(failed)}" if failed else ""))
     return 0
 
 

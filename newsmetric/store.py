@@ -1,4 +1,4 @@
-"""SQLite storage: recent articles, the current digest and readers' votes."""
+"""SQLite storage: recent articles, the current digest, what readers taught us and every version of the ranking."""
 
 import json
 import sqlite3
@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from .feeds import Article
+from .model import Model
 
 _COLUMNS = [f.name for f in fields(Article)]
 _SCHEMA = """
@@ -17,11 +18,33 @@ CREATE TABLE IF NOT EXISTS articles (
   id TEXT PRIMARY KEY, url TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, outlet TEXT NOT NULL,
   region TEXT NOT NULL, topic TEXT NOT NULL, published REAL NOT NULL, vector BLOB, story_id TEXT);
 CREATE INDEX IF NOT EXISTS articles_published ON articles (published);
+CREATE TABLE IF NOT EXISTS feeds (url TEXT PRIMARY KEY, memory TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS digest (id INTEGER PRIMARY KEY CHECK (id = 1), generated_at REAL NOT NULL, body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS votes (
   story_id TEXT NOT NULL, voter TEXT NOT NULL, direction INTEGER NOT NULL CHECK (direction IN (-1, 1)),
   title TEXT NOT NULL, score REAL NOT NULL, created_at REAL NOT NULL, PRIMARY KEY (story_id, voter));
+CREATE TABLE IF NOT EXISTS story_parts (
+  story_id TEXT PRIMARY KEY, topic TEXT NOT NULL, world TEXT NOT NULL, field TEXT NOT NULL, vector BLOB NOT NULL, updated REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS opens (
+  day TEXT NOT NULL, opened TEXT NOT NULL, skipped TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (day, opened, skipped));
+CREATE TABLE IF NOT EXISTS examples (
+  event TEXT NOT NULL, region TEXT NOT NULL, topic TEXT NOT NULL, newest REAL NOT NULL, picked_up INTEGER NOT NULL,
+  parts TEXT NOT NULL, vector BLOB NOT NULL, PRIMARY KEY (event, region));
+CREATE TABLE IF NOT EXISTS versions (
+  version INTEGER PRIMARY KEY, tried_at REAL NOT NULL, parent INTEGER NOT NULL, accepted INTEGER NOT NULL,
+  model TEXT NOT NULL, gates TEXT NOT NULL, evidence TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS active (id INTEGER PRIMARY KEY CHECK (id = 1), version INTEGER NOT NULL, since REAL NOT NULL, why TEXT NOT NULL);
 """
+KEEP_DAYS = 30  # for examples, opens and the parts behind them
+MAX_EXAMPLES = 60_000
+
+
+def _pack(vector) -> bytes:
+    return np.asarray(vector, dtype=np.float16).tobytes()
+
+
+def _unpack(blob: bytes) -> np.ndarray:
+    return np.frombuffer(blob, dtype=np.float16).astype(np.float32)
 
 
 class Store:
@@ -48,8 +71,18 @@ class Store:
             db.executemany(
                 f"INSERT INTO articles ({', '.join(_COLUMNS)}) VALUES ({marks}) ON CONFLICT (id) DO UPDATE SET "
                 "vector = CASE WHEN title = excluded.title AND summary = excluded.summary THEN vector END, "
-                "title = excluded.title, summary = excluded.summary",
+                "title = excluded.title, summary = excluded.summary, "
+                "topic = CASE WHEN excluded.topic <> '' THEN excluded.topic ELSE topic END",
                 [astuple(a) for a in articles])
+
+    def feed_memory(self) -> dict:
+        with self._db() as db:
+            return {url: json.loads(memory) for url, memory in db.execute("SELECT url, memory FROM feeds")}
+
+    def save_feed_memory(self, memory: dict) -> None:
+        with self._db() as db:
+            db.executemany("INSERT INTO feeds VALUES (?, ?) ON CONFLICT (url) DO UPDATE SET memory = excluded.memory",
+                           [(url, json.dumps(value)) for url, value in memory.items()])
 
     def recent(self, since: float) -> tuple[list[Article], list, list]:
         """Articles published after `since`, with their saved vectors and story ids (None when missing)."""
@@ -79,6 +112,11 @@ class Store:
             row = db.execute("SELECT body FROM digest WHERE id = 1").fetchone()
         return json.loads(row[0]) if row else None
 
+    def digest_stamp(self) -> float | None:
+        with self._db() as db:
+            row = db.execute("SELECT generated_at FROM digest WHERE id = 1").fetchone()
+        return row[0] if row else None
+
     def vote(self, story: dict, voter: str, direction: int) -> None:
         """direction: 1 should rank higher, -1 lower, 0 removes the vote."""
         with self._db() as db:
@@ -94,3 +132,105 @@ class Store:
         with self._db() as db:
             return db.execute("SELECT max(title), avg(score), sum(direction = 1), sum(direction = -1) FROM votes "
                               "GROUP BY story_id ORDER BY count(*) DESC").fetchall()
+
+    # --- what the ranking learns from ---
+
+    def save_story_parts(self, rows: list[tuple], now: float) -> None:
+        """(story id, topic, world parts, field parts, vector) for each story, so later votes and opens can be learned from."""
+        with self._db() as db:
+            db.executemany("INSERT OR REPLACE INTO story_parts VALUES (?, ?, ?, ?, ?, ?)",
+                           [(i, topic, json.dumps(world), json.dumps(field), _pack(v), now) for i, topic, world, field, v in rows])
+            db.execute("DELETE FROM story_parts WHERE updated < ?", (now - KEEP_DAYS * 86400,))
+
+    def add_opens(self, pairs: list[tuple[str, str]], now: float) -> int:
+        """Count that one story was opened and another, higher up in the same topic, was not. Nothing about the reader is kept."""
+        day = time.strftime("%Y-%m-%d", time.gmtime(now))
+        with self._db() as db:
+            known = {}
+            for story in {s for pair in pairs for s in pair}:
+                row = db.execute("SELECT topic FROM story_parts WHERE story_id = ?", (story,)).fetchone()
+                known[story] = row and row[0]
+            good = [(a, b) for a, b in pairs if a != b and known[a] and known[a] == known[b]]
+            db.executemany("INSERT INTO opens VALUES (?, ?, ?, 1) ON CONFLICT (day, opened, skipped) DO UPDATE SET count = count + 1",
+                           [(day, a, b) for a, b in good])
+            db.execute("DELETE FROM opens WHERE day < ?", (time.strftime("%Y-%m-%d", time.gmtime(now - KEEP_DAYS * 86400)),))
+        return len(good)
+
+    def open_pairs(self) -> list[dict]:
+        with self._db() as db:
+            rows = db.execute("SELECT a.topic, sum(o.count), a.field, a.vector, b.field, b.vector FROM opens o "
+                              "JOIN story_parts a ON a.story_id = o.opened JOIN story_parts b ON b.story_id = o.skipped "
+                              "GROUP BY o.opened, o.skipped").fetchall()
+        return [{"topic": topic, "count": count, "opened": {"parts": json.loads(p), "vector": _unpack(v)},
+                 "skipped": {"parts": json.loads(q), "vector": _unpack(w)}} for topic, count, p, v, q, w in rows]
+
+    def vote_examples(self) -> list[dict]:
+        with self._db() as db:
+            rows = db.execute("SELECT v.voter, v.direction, s.world, s.vector FROM votes v JOIN story_parts s USING (story_id)").fetchall()
+        return [{"voter": who, "direction": d, "parts": json.loads(p), "vector": _unpack(v)} for who, d, p, v in rows]
+
+    def add_examples(self, rows: list[dict], now: float) -> None:
+        with self._db() as db:
+            db.executemany("INSERT OR REPLACE INTO examples VALUES (?, ?, ?, ?, ?, ?, ?)",
+                           [(r["event"], r["region"], r["topic"], r["newest"], r["picked_up"], json.dumps(r["parts"]), _pack(r["vector"]))
+                            for r in rows])
+            db.execute("DELETE FROM examples WHERE newest < ?", (now - KEEP_DAYS * 86400,))
+
+    def examples(self) -> list[dict]:
+        with self._db() as db:
+            rows = db.execute("SELECT event, region, topic, newest, picked_up, parts, vector FROM examples "
+                              "ORDER BY newest DESC, event, region LIMIT ?", (MAX_EXAMPLES,)).fetchall()
+        return [{"event": e, "region": r, "topic": t, "newest": n, "picked_up": y, "parts": json.loads(p), "vector": _unpack(v)}
+                for e, r, t, n, y, p, v in rows]
+
+
+    # --- versions of the ranking ---
+
+    def model(self) -> Model:
+        with self._db() as db:
+            row = db.execute("SELECT model FROM versions JOIN active USING (version)").fetchone()
+        return Model.from_dict(json.loads(row[0])) if row else Model(created_at=0)
+
+    def next_version(self) -> int:
+        with self._db() as db:
+            return max(1, db.execute("SELECT coalesce(max(version), 1) FROM versions").fetchone()[0]) + 1
+
+    def record_attempt(self, now: float, current: Model, candidate: Model, verdict: dict) -> None:
+        with self._db() as db:
+            db.execute("INSERT INTO versions VALUES (?, ?, ?, ?, ?, ?, ?)",
+                       (candidate.version, now, current.version, int(verdict["accepted"]), json.dumps(candidate.to_dict()),
+                        json.dumps(verdict["gates"]), json.dumps(verdict["evidence"])))
+            if verdict["accepted"]:
+                self._activate(db, candidate.version, now, "Passed every test")
+
+    @staticmethod
+    def _activate(db, version: int, now: float, why: str) -> None:
+        db.execute("INSERT INTO active VALUES (1, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET version = excluded.version, "
+                   "since = excluded.since, why = excluded.why", (version, now, why))
+
+    def restore(self, version: int) -> None:
+        """Go back to any version that was live before. Version 1 is the ranking before it learned anything."""
+        with self._db() as db:
+            if version == 1:
+                db.execute("DELETE FROM active")
+                return
+            if not db.execute("SELECT 1 FROM versions WHERE version = ? AND accepted = 1", (version,)).fetchone():
+                raise ValueError(f"Version {version} was never live.")
+            self._activate(db, version, time.time(), "Restored by hand")
+
+    def last_attempt_at(self) -> float:
+        with self._db() as db:
+            return db.execute("SELECT coalesce(max(tried_at), 0) FROM versions").fetchone()[0]
+
+    def history(self, limit: int = 60) -> dict:
+        """Every attempt, newest first, with its evidence. Learned story meanings are left out: they are not readable."""
+        with self._db() as db:
+            rows = db.execute("SELECT version, tried_at, parent, accepted, model, gates, evidence FROM versions "
+                              "ORDER BY version DESC LIMIT ?", (limit,)).fetchall()
+            active = db.execute("SELECT version, since, why FROM active").fetchone()
+            examples = db.execute("SELECT count(DISTINCT event), count(*) FROM examples").fetchone()
+        return {"active": {"version": active[0], "since": active[1], "why": active[2]} if active else {"version": 1, "since": None, "why": "Starting point"},
+                "examples": {"events": examples[0], "checks": examples[1]},
+                "starting_weights": Model().weights,
+                "attempts": [{"version": v, "tried_at": t, "parent": p, "accepted": bool(a), "weights": json.loads(m)["weights"],
+                              "gates": json.loads(g), "evidence": json.loads(e)} for v, t, p, a, m, g, e in rows]}
