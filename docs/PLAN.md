@@ -34,6 +34,8 @@ Two honest questions instead of one blurred feed: *what matters to the world?* a
 | 8 | Taste is learned in the browser, is shown to the reader and can be deleted | Readers value a profile they can read and change (Harambam et al., 2019) |
 | 9 | A new version goes live only after passing fixed gates | Recommenders that retrain on their own output drift (Mansoury et al., 2020) |
 | 10 | One story in ten tries an interest the reader has not shown yet | Added during testing: learning could not find what it never showed |
+| 11 | Coverage counts separate reports, not outlets | Four papers printing one agency text are one source |
+| 12 | Headlines and first scores are kept for 400 days | To judge the ranking later by which stories turned out to matter, not only by what editors chose |
 
 The owner decided: anonymous clicks may be collected, changes that pass the gates go live by themselves, the target is a public site, and the MIND click dataset is not used for now.
 
@@ -53,3 +55,28 @@ Every attempt is recorded, including rejected ones. Any version can be restored.
 - A reader who wants more of a topic gets under 3 of 10 stories from it on a normal day.
 - Field scores do not beat simply counting outlets.
 - Random votes or clicks get a new version accepted more than 5% of the time.
+
+# Second plan: hindsight, memory, blind spots and other languages
+
+Written on 1 January 2027, before the code.
+
+| # | Decision | Why |
+| --- | --- | --- |
+| 13 | Foreign headlines are translated to English on this computer, then treated like any other | The scoring rules read English. Matching stories across languages without translating would group a report but could not tell how serious it is |
+| 14 | A translated headline leads a story only when no English one fits, and is marked as translated | Machine translation makes mistakes, and the reader should know |
+| 15 | A story's death toll is the figure several outlets agree on, with newer reports counting first | One story said "6 deaths" under a headline about 23 |
+| 16 | Each change in a story is saved with the time the app learned it | "Since your last visit" has to mean what this reader could not have seen |
+| 17 | Under-reported means: many killed or a major emergency, old enough to have been picked up, and few separate reports | Three checks that can be explained to a reader. The page also names the parts of the world that have not reported it |
+| 18 | A story "lasted" if two or more outlets still published on it 3 to 7 days later | One number, fixed in advance, that anyone can check |
+| 19 | Days when the app was not running are not judged | A laptop that was asleep would otherwise look like a world that lost interest |
+| 20 | With enough judged stories, hindsight becomes the main teacher. A new version must be clearly better at predicting lasting stories or hidden newsrooms, and not worse at the other | Lasting importance over hype, without forgetting what already works |
+| 21 | The track record is public, good or bad, next to a simple rival: the stories with the most outlets | A score nobody can check is only a claim |
+
+Added during testing: Hindi was dropped because its translations invented facts, and war stories show no toll changes because separate attacks were compared.
+
+## What would show this failed
+
+- Fewer than 9 in 10 translated headlines keep their meaning, or a death toll changes in translation.
+- The toll shown is wrong for more than 1 story in 10.
+- More than 1 in 4 stories flagged as under-reported are not serious events.
+- Random outcomes get a new version accepted more than 5% of the time.

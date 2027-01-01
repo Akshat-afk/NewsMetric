@@ -29,12 +29,27 @@ function attempt(record, parent, live, topics) {
     el("h2", {}, `Version ${record.version} ${record.accepted ? "went live" : "was rejected"}${live ? " and is in use now" : ""}`),
     el("p", { className: "note" }, day(record.tried_at)),
     el("p", {}, `Shown one story that a hidden newsroom ran and one that it did not, it ranked the right one higher ${percent(e.newsroom_after)} of the time. The version before it managed ${percent(e.newsroom_before)}. Guessing gives 50%. `
-      + `Tested on ${e.test_events} events it had not learned from.`),
+      + `Tested on ${e.test_events} events it had not learned from.`
+      + (e.lasting ? ` At telling stories that last from stories that fade, it went from ${percent(e.lasting.before)} to ${percent(e.lasting.after)}.` : "")),
     el("ul", { className: "gates" }, ...Object.entries(record.gates).map(([name, passed]) =>
       el("li", { "data-passed": passed }, el("b", {}, passed ? "Passed:" : "Failed:"), ` ${name}`))),
     el("details", {}, el("summary", {}, "What changed"),
       el("p", {}, "It relearned which kinds of story newsrooms pick up."),
       moved.length ? el("ul", {}, ...moved.map((line) => el("li", {}, line))) : el("p", {}, "No weights moved.")));
+}
+
+const date = (seconds) => new Intl.DateTimeFormat(undefined, { day: "numeric", month: "long" }).format(new Date(seconds * 1000));
+
+function drawTrack(track) {
+  const rule = "A story lasted if two or more outlets still published on it 3 to 7 days later.";
+  $("track-now").textContent = track.judged
+    ? `${rule} Over ${track.judged} ${track.judged === 1 ? "day" : "days"}, ${track.top} of our top 10 lasted on average. Simply picking the 10 with the most outlets gives ${track.most_outlets}. Any 10 stories give ${track.all}.`
+    : `${rule} The first answer comes on ${date(track.next)}, if the app keeps running until then.`;
+  $("track").replaceChildren(...track.days.slice(0, 14).map((d) => el("li", { className: "attempt" },
+    el("h3", {}, `${date(Date.parse(d.day) / 1000)}: ${d.top} of 10 lasted`),
+    el("p", { className: "note" }, `The 10 with the most outlets: ${d.most_outlets}. Any 10: ${d.all}.${d.missed ? ` The biggest lasting story we left out of the top 10: ${d.missed}` : ""}`),
+    el("details", {}, el("summary", {}, "See the ten stories"),
+      el("ul", { className: "gates" }, ...d.top_stories.map((s) => el("li", { "data-passed": s.lasted }, el("b", {}, s.lasted ? "Lasted:" : "Faded:"), ` ${s.title}`)))))));
 }
 
 export async function drawEvolution(topics) {
@@ -44,6 +59,7 @@ export async function drawEvolution(topics) {
     const response = await fetch("/api/evolution");
     if (!response.ok) throw new Error(response.status);
     const history = await response.json();
+    drawTrack(history.track);
     const weights = { 1: history.starting_weights, ...Object.fromEntries(history.attempts.map((a) => [a.version, a.weights])) };
     $("evolution-now").textContent = `Version ${history.active.version} is in use. It learns from ${history.examples.events.toLocaleString()} recent events and tries to improve once a day.`;
     box.replaceChildren(...history.attempts.map((a) => attempt(a, weights[a.parent], a.version === history.active.version, topics)),

@@ -150,3 +150,50 @@ def test_security_headers(site):
     headers = site[0].get("/").headers
     assert "script-src 'self'" in headers["content-security-policy"]
     assert headers["x-content-type-options"] == "nosniff"
+
+
+def test_history_keeps_what_is_needed_to_judge_a_ranking_later(site, monkeypatch):
+    _, store, feeds = site
+    first = pipeline.refresh(store, [{}])["stories"][0]
+    feeds["articles"] = [*news(), make(9, "Turkey earthquake kills 200, rescuers search rubble", "NPR", age_hours=3)]
+    pipeline.refresh(store, [{}])
+    with store._db() as db:
+        rows = db.execute("SELECT score, outlets FROM story_days WHERE story_id = ?", (first["id"],)).fetchall()
+        assert rows == [(first["score"], 2)]  # the first score of the day, not the better informed later one
+    later = time.time() + 10 * 86400
+    monkeypatch.setattr(pipeline.time, "time", lambda: later)
+    feeds["articles"] = []
+    pipeline.refresh(store, [{}])
+    with store._db() as db:
+        assert db.execute("SELECT count(*) FROM articles").fetchone()[0] == 0
+        assert db.execute("SELECT count(*) FROM archive WHERE story_id = ?", (first["id"],)).fetchone()[0] == 3
+        assert "summary" not in [c[1] for c in db.execute("PRAGMA table_info(archive)")]
+
+
+def test_grave_news_few_reported_has_its_own_list_and_stays_out_of_the_ranking(site):
+    client, store, feeds = site
+    feeds["articles"] = [*news(), make(8, "Ebola outbreak passes 7,000 deaths in DR Congo", "UN News", age_hours=40)]
+    pipeline.refresh(store, [{}])
+    digest = client.get("/api/digest").json()
+    assert [s["title"] for s in digest["under_reported"]] == ["Ebola outbreak passes 7,000 deaths in DR Congo"]
+    assert all("Ebola" not in s["title"] for s in digest["stories"])  # older than a day
+    assert client.get(f"/api/stories/{digest['under_reported'][0]['id']}").status_code == 200
+
+
+def test_a_returning_reader_gets_the_new_toll(site):
+    client, store, feeds = site
+    flood = [make(20, "Floods in Peru kill 12 people", "BBC", age_hours=5), make(21, "12 people killed as floods hit Peru", "DW", age_hours=5)]
+    feeds["articles"] = flood
+    pipeline.refresh(store, [{}])
+    feeds["articles"] = [*flood, make(22, "Floods in Peru kill 30 people", "NPR", age_hours=1), make(23, "30 people killed as floods hit Peru", "CNA", age_hours=1)]
+    pipeline.refresh(store, [{}])
+    [story] = client.get("/api/digest").json()["stories"]
+    assert [c["value"] for c in story["changes"] if c["kind"] == "deaths"] == [12, 30]
+    assert "30" in story["title"]  # the headline keeps up with the toll
+
+
+def test_the_public_record_is_there_before_the_first_result(site):
+    client, store, _ = site
+    pipeline.refresh(store, [{}])
+    track = client.get("/api/evolution").json()["track"]
+    assert track["judged"] == 0 and track["next"] > time.time()

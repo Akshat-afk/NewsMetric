@@ -19,6 +19,7 @@ from .text import clean_text, shorten
 log = logging.getLogger(__name__)
 
 USER_AGENT = "Mozilla/5.0 (compatible; NewsMetric/0.1; RSS reader)"
+MAX_TRANSLATED = 40  # newest items taken from each feed in another language
 MAX_BYTES = 8_000_000
 MAX_AGE_HOURS = 72
 
@@ -27,12 +28,15 @@ _NOT_NEWS = re.compile(
     r"^(watch|video|listen|podcast|quiz|opinion|editorial|letters?|in pictures|photos?|review|"
     r"cartoon|horoscope|from the archives?|on this day|crossword)\b\s*[:|\-–—]"
     r"|\b(horoscope|quiz of the|crossword|wordle|podcast|newsletter|photo gallery|in pictures|"
-    r"gold (and silver )?prices? today|petrol.*prices? today|lottery results?|how to watch|live stream|year in review|in review|looking ahead)\b"
+    r"gold (and silver )?prices? today|petrol.*prices? today|lottery results?|how to watch|live stream|year in review|in review|looking ahead|"
+    r"promo codes?|coupons?|coupon codes?|bonus bets|betting preview|odds, (?:picks?|predictions?|line)|"
+    r"(?:price of (?:gasoline|petrol|the dollar|diesel)|(?:dollar|euro|gasoline|petrol) (?:price|exchange rate)?) ?today|(?:gasoline|petrol|dollar) price in .*(?:today|this \w+ \d+\w*)|weather forecast (?:in|for)|"
+    r"top headlines in|today in \w+ history)\b"
     r"|^preview\b",
     re.I,
 )
 _NOT_NEWS_PATH = re.compile(
-    r"/(opinions?|editorials?|comment|commentisfree|videos?|podcasts?|horoscopes?|astrology|"
+    r"/(opini[oó]n(?:es)?|columnistas|tribunes?|hor[oó]scopo|opinions?|editorials?|comment|commentisfree|videos?|podcasts?|horoscopes?|astrology|"
     r"crosswords?|quiz(zes)?|in-pictures|gallery|photos?|lifestyle/shopping|deals)(/|$)", re.I
 )
 
@@ -47,6 +51,7 @@ class Article:
     region: str
     topic: str  # the feed's own section, or "" when the feed is general
     published: float  # unix seconds, UTC
+    lang: str = "en"  # what the outlet wrote in; title and summary are English once stored
 
 
 def load_sources(path=None) -> list[dict]:
@@ -76,7 +81,7 @@ def parse_feed(content: bytes, source: dict, now: float | None = None) -> list[A
         title = clean_text(entry.get("title"))
         if not url or len(title) < 12:
             continue
-        if _NOT_NEWS.search(title) or _NOT_NEWS_PATH.search(urlsplit(url).path):
+        if not is_news(title) or _NOT_NEWS_PATH.search(urlsplit(url).path):
             continue
         stamp = entry.get("published_parsed") or entry.get("updated_parsed")
         published = min(calendar.timegm(stamp), now) if stamp else now
@@ -91,8 +96,16 @@ def parse_feed(content: bytes, source: dict, now: float | None = None) -> list[A
             region=source["region"],
             topic=source.get("topic", ""),
             published=float(published),
+            lang=source.get("lang", "en"),
         ))
+    if source.get("lang", "en") != "en":  # translating takes time, and some feeds hold 300 items
+        articles = sorted(articles, key=lambda a: -a.published)[:MAX_TRANSLATED]
     return articles
+
+
+def is_news(title: str) -> bool:
+    """Promotions, schedules and betting tips are not. Reads English, so translated titles are checked again."""
+    return not _NOT_NEWS.search(title)
 
 
 def _retry_after(value: str | None, now: float) -> float:

@@ -83,6 +83,9 @@ select { background: var(--raised); border: 1.5px solid var(--line); border-radi
 .part small { grid-column: 2; font-size: .9375rem; color: var(--soft); }
 .sources time { color: var(--soft); font-size: .9375rem; white-space: nowrap; }
 .related { margin-top: 1.25rem; }
+.changed { margin: .6rem 0 0; max-width: 40em; }
+.changed ul { margin: .15rem 0 0; padding-left: 1.1rem; }
+#track { margin-bottom: 2.5rem; }
 .vote { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
 .vote p { margin: 0 .25rem 0 0; font-weight: 600; }
 .vote button, #more, .message button, .mine button, .actions button, .followed button, .add button, .leave button { background: none; border: 1.5px solid var(--line); border-radius: 99px; padding: .35rem 1rem; min-height: 2.5rem; }

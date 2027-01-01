@@ -1,4 +1,4 @@
-"""Command line: serve, refresh, rank, evaluate, votes, history, restore."""
+"""Command line: serve, refresh, rank, evaluate, votes, history, track, restore."""
 
 import argparse
 import logging
@@ -19,6 +19,7 @@ def main(argv=None) -> int:
     check.add_argument("--labels", help="your own labels file, same format as data/reference_events.json")
     commands.add_parser("votes", help="show what readers voted up and down")
     commands.add_parser("history", help="show every version of the ranking and its evidence")
+    commands.add_parser("track", help="show how many top stories still mattered a week later")
     restore = commands.add_parser("restore", help="go back to an earlier version of the ranking")
     restore.add_argument("version", type=int, help="1 is the ranking before it learned anything")
     args = parser.parse_args(argv)
@@ -66,6 +67,18 @@ def main(argv=None) -> int:
         from .web import default_db
         for title, score, higher, lower in Store(default_db()).votes():
             print(f"higher {higher:3}  lower {lower:3}  score {score:5.1f}  {title}")
+    elif args.command == "track":
+        from .hindsight import track_record
+        from .store import Store
+        from .web import default_db
+        record = track_record(Store(default_db()).judged_scores())
+        if not record["days"]:
+            print("No day has been judged yet. That takes 8 days, with the app running on most of them.")
+        else:
+            print(f"Over {record['judged']} days, {record['top']} of our top 10 lasted. Top 10 by outlets: {record['most_outlets']}. Any 10: {record['all']}.")
+        for day in record["days"]:
+            print(f"  {day['day']}: ours {day['top']}, by outlets {day['most_outlets']}, any 10 {day['all']}"
+                  + (f"; missed: {day['missed']}" if day["missed"] else ""))
     elif args.command in ("history", "restore"):
         from .store import Store
         from .web import default_db

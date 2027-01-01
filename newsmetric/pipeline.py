@@ -4,25 +4,33 @@ import logging
 import re
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 
 import numpy as np
 
+from .blindspots import FEW_REPORTS, blind_spot, drop_side_stories, grave
+from .copies import count_reports
 from .embed import embed
-from .events import WINDOW_HOURS, group_events, group_stories
-from .feeds import fetch_all, load_sources
-from .fields import score_field
+from .events import WINDOW_HOURS, group_events, group_stories, story_closeness
+from .feeds import fetch_all, is_news, load_sources
+from .fields import FIELD_TOPICS, score_field
+from .hindsight import judge_days
 from .interests import CATALOGUE, interests_in
 from .learn import build_examples, evolve
+from .memory import KEEP_PER_STORY, observe, update
 from .model import Model
 from .places import COUNTRY_NAMES, countries_in
-from .scoring import NAMES, TOPIC_FACTOR, contributions, headline_strength, score_event
+from .scoring import NAMES, TOPIC_FACTOR, agreed_toll, contributions, death_toll, headline_strength, score_event
 from .store import Store
 from .topics import TOPICS, classify, learn_sections
+from .translate import LANGUAGES, enabled, translate_articles
 
 log = logging.getLogger(__name__)
 FRESH_HOURS = 24
 HEADLINE_BONUS = 0.04  # larger values let one side's claim lead a story
 MAX_STORIES = 80
+MAX_UNDER_REPORTED = 12
 EXTRA_PER_TOPIC, EXTRA_PER_INTEREST, EXTRA_PER_COUNTRY = 40, 8, 6
 LEARN_EVERY = 24 * 3600
 SETTLED = 6 * 3600   # an event this old has been picked up by most outlets that will
@@ -34,16 +42,19 @@ def article_text(article) -> str:
     return f"{article.title}. {article.summary[:200]}"
 
 
-def pick_lead(members: list[int], articles: list, vectors: np.ndarray, now: float) -> int:
-    """The most typical headline that works alone: not a question, live blog or quote.
+def pick_lead(members: list[int], articles: list, vectors: np.ndarray, now: float, toll: int = 0) -> int:
+    """The most typical headline that works alone: not a question, live blog or quote, and not a translation if it can be helped.
 
-    Age is only a tie-breaker. On day two of a big story the fresh headlines are mostly reactions to it.
+    A headline with another death toll than `toll` steps back: it is out of date or about something else. Age is only a tie-breaker. On day two of a big story the fresh headlines are mostly reactions to it.
     """
     block = vectors[members]
     closeness = block @ block.mean(axis=0)
-    penalty = np.array([0.15 * bool(_WEAK_LEAD.search(articles[i].title)) + 0.05 * (not articles[i].summary)
+    penalty = np.array([0.5 * (articles[i].lang != "en") + 0.15 * bool(_WEAK_LEAD.search(articles[i].title)) + 0.05 * (not articles[i].summary)
                         + 0.06 * (articles[i].published < now - FRESH_HOURS * 3600)
                         for i in members])
+    if toll:
+        tolls = [death_toll(articles[i].title)[0] for i in members]
+        penalty = penalty + np.array([0.12 * (n > 0 and abs(n - toll) > max(1, 0.1 * toll)) for n in tolls])
     plain = np.array([HEADLINE_BONUS * headline_strength(articles[i].title) for i in members])
     return members[int(np.argmax(closeness - penalty + plain))]
 
@@ -74,10 +85,10 @@ def build_digest(articles: list, vectors: np.ndarray, old_story_ids: list, statu
         "outlets": outlets_ok,
         "outlets_failed": sorted({s["outlet"] for s in statuses if not s["ok"]} - set(outlets_ok)),
         "topics": {key: label for key, (label, _) in TOPICS.items()},
-        "places": COUNTRY_NAMES, "interests": CATALOGUE, "world_count": 0, "version": model.version,
+        "places": COUNTRY_NAMES, "interests": CATALOGUE, "world_count": 0, "under_reported": [], "version": model.version,
     }
     if not articles:
-        return digest, {}, {"events": [], "topics": [], "parts": []}
+        return digest, {}, {"events": [], "topics": [], "parts": [], "stories": [], "learnt_from": {}, "observed": {}}
 
     texts = [article_text(a) for a in articles]
     events = group_events(texts, vectors, np.array([a.published for a in articles]))
@@ -91,17 +102,23 @@ def build_digest(articles: list, vectors: np.ndarray, old_story_ids: list, statu
     places = [set().union(*(countries_in(texts[i]) for i in members)) for members in events]
     fresh = [max(a.published for a in group) >= now - FRESH_HOURS * 3600 for group in groups]
     order = sorted((i for i in range(len(events)) if fresh[i]), key=lambda i: -scores[i].total)
+    # Grave news that few noticed stays available for the whole window, because nobody will repeat it.
+    order += [i for i in range(len(events)) if not fresh[i] and len({a.outlet for a in groups[i]}) <= FEW_REPORTS
+              and grave(groups[i][0].title, groups[i])]
 
     story_ids, used = {}, set()
-    stories, story_parts = [], []
-    for story in group_stories(centres, places, order):
+    stories, story_parts, observed = [], [], {}
+    known = {a.id: old for a, old in zip(articles, old_story_ids)}
+    event_texts = [" ".join(texts[i] for i in members[:12]) for members in events]
+    mains = []
+    for story in group_stories(centres, event_texts, places, order):
         main = story[0]
-        others = {a.outlet for i in story[1:] for a in groups[i]}
+        others = [a for i in story[1:] for a in groups[i]]
         topic = topics[main]
-        score = score_event(groups[main], topic, story_outlets=others, pickup=pickups[main], weights=weights)
+        score = score_event(groups[main], topic, related=others, pickup=pickups[main], weights=weights)
         field = score_field(groups[main], topic, score, TOPIC_FACTOR.get(topic, 1), model.weights.get(topic), others, pickups[main], weights)
         # The headline comes from the whole story, so a side event cannot stand in for it.
-        lead = articles[pick_lead([m for i in story for m in events[i]], articles, vectors, now)]
+        lead = articles[pick_lead([m for i in story for m in events[i]], articles, vectors, now, agreed_toll(groups[main])[0])]
 
         # Keep the id a story already had, so votes and open panels survive a refresh.
         previous = Counter(old_story_ids[m] for i in story for m in events[i] if old_story_ids[m])
@@ -113,17 +130,26 @@ def build_digest(articles: list, vectors: np.ndarray, old_story_ids: list, statu
         used.add(story_id)
         story_ids.update({a.id: story_id for i in story for a in groups[i]})
 
+        def source(a):
+            return {"outlet": a.outlet, "title": a.title, "url": a.url, "published": a.published,
+                    **({"language": LANGUAGES[a.lang]} if a.lang != "en" else {})}
+
         sources, seen = [], set()
         for a in [lead, *sorted(groups[main], key=lambda a: -a.published)]:
             if a.outlet not in seen:
                 seen.add(a.outlet)
-                sources.append({"outlet": a.outlet, "title": a.title, "url": a.url, "published": a.published})
-        related = []
+                sources.append(source(a))
+        related, joined = [], []
         for i in story[1:6]:
             a = articles[pick_lead(events[i], articles, vectors, now)]
+            joined.append((groups[i], a))
             if a.id == lead.id:
                 continue
-            related.append({"outlet": a.outlet, "title": a.title, "url": a.url})
+            related.append(source(a))
+        reports = count_reports([*groups[main], *others])
+        mains.append(main)
+        outlet_count = len(seen | {a.outlet for a in others})
+        observed[story_id] = observe(groups[main], joined, outlet_count, story_id, known, lead.title)
         points = contributions(score.parts, topic, weights)
         plain = {k: v for k, v in score.parts.items() if k != "pickup"}
         in_topic = {p["key"]: p["level"] for p in field["parts"] if p["key"] != "pickup"}
@@ -134,16 +160,36 @@ def build_digest(articles: list, vectors: np.ndarray, old_story_ids: list, statu
             "topic": topic, "interests": interests_in(topic, groups[main]), "score": score.total, "field": field,
             "parts": [{"key": k, "name": NAMES[k], "level": score.parts[k], "points": points[k],
                        "reason": score.reasons[k]} for k in NAMES if k in score.parts],
-            "countries": score.countries, "touches": score.touches, "outlet_count": len(seen | others),
+            "countries": score.countries, "touches": score.touches, "outlet_count": outlet_count,
+            "report_count": reports, "blind_spot": blind_spot(lead.title, groups[main], others, reports, now),
             "sources": sources[:MAX_SOURCES], "related": related,
             "regions": len({a.region for a in groups[main]}),
             "first": min(a.published for a in groups[main]), "updated": max(a.published for a in groups[main]),
         })
-    stories.sort(key=lambda s: -s["score"])
+    drop_side_stories(stories, story_closeness(centres, event_texts)[np.ix_(mains, mains)])
+    flagged = [s for s in stories if s["blind_spot"]]
+    old = {s["id"] for s, main in zip(stories, mains) if not fresh[main]}
+    stories = sorted((s for s in stories if s["id"] not in old), key=lambda s: -s["score"])
     digest["stories"] = trim(stories)
     digest["world_count"] = min(len(stories), MAX_STORIES)
-    kept = {s["id"] for s in digest["stories"]}
-    return digest, story_ids, {"events": events, "topics": topics, "parts": [p for p in story_parts if p[0] in kept]}
+    severity = {s["id"]: next(p["level"] for p in s["parts"] if p["key"] == "severity") for s in flagged}
+    digest["under_reported"] = sorted(flagged, key=lambda s: (-severity[s["id"]], s["report_count"], s["id"]))[:MAX_UNDER_REPORTED]
+    kept = {s["id"] for s in [*digest["stories"], *digest["under_reported"]]}
+    return digest, story_ids, {"events": events, "topics": topics, "parts": [p for p in story_parts if p[0] in kept],
+                               "learnt_from": {i: (inside if topic in FIELD_TOPICS else plain, v) for i, topic, plain, inside, v in story_parts},
+                               "stories": stories, "observed": observed}
+
+
+def remember(store: Store, digest: dict, observed: dict, now: float) -> None:
+    """Add what changed to each story's history, and put the newest lines in the digest."""
+    past, rows = store.developments(), []
+    for story, seen in observed.items():
+        new = update(past.get(story, []), seen, now)
+        rows += [(story, line) for line in new]
+        past.setdefault(story, []).extend(new)
+    store.add_developments(rows, now)
+    for story in [*digest["stories"], *digest["under_reported"]]:
+        story["developments"] = past[story["id"]][-KEEP_PER_STORY:]
 
 
 def learn(store: Store, articles: list, vectors: np.ndarray, notes: dict, now: float) -> bool:
@@ -159,15 +205,58 @@ def learn(store: Store, articles: list, vectors: np.ndarray, notes: dict, now: f
         return False
 
 
+def in_english(store: Store, found: list, now: float) -> tuple[list, set]:
+    """Foreign articles with English titles, and the languages that failed. Only new articles are translated."""
+    known, ready, waiting, failed = store.translations(), [], {}, set()
+    for a in found:
+        if a.id in known and known[a.id][0] == a.title:
+            if known[a.id][1]:
+                ready.append(replace(a, title=known[a.id][1], summary=known[a.id][2]))
+        else:
+            waiting.setdefault(a.lang, []).append(a)
+
+    def work(item):
+        language, articles = item
+        try:
+            return translate_articles(articles, language)
+        except Exception:  # noqa: BLE001 - no connection for the download, or a broken file
+            log.exception("%s could not be translated. Its outlets are left out this time.", LANGUAGES[language])
+            failed.add(language)
+            return []
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for (language, articles), done in zip(waiting.items(), pool.map(work, waiting.items())):
+            rows = [(a, title if title and is_news(title) else "", summary) for a, (title, summary) in zip(articles, done)]
+            store.save_translations([(a.id, a.title, title, summary) for a, title, summary in rows], now)
+            ready += [replace(a, title=title, summary=summary) for a, title, summary in rows if title]
+            if rows:
+                log.info("%s: kept %d of %d new headlines", LANGUAGES[language], sum(bool(t) for _, t, _ in rows), len(rows))
+    return ready, failed
+
+
 def refresh(store: Store, sources: list[dict] | None = None) -> dict:
-    """Fetch, group, score and save. Keeps the last digest if every feed fails."""
+    """Fetch, translate, group, score and save. Keeps the last digest if every feed fails."""
     started = time.time()
-    memory = store.feed_memory()
-    found, statuses = fetch_all(sources or load_sources(), memory)
+    memory, on = store.feed_memory(), enabled()
+    sources = [s for s in sources or load_sources() if s.get("lang", "en") in {"en", *on}]
+    found, statuses = fetch_all(sources, memory)
     if not any(s["ok"] for s in statuses):
         raise RuntimeError("No feed could be reached. The previous digest was kept.")
+    store.add_articles([a for a in found if a.lang == "en"])
+    foreign = [a for a in found if a.lang != "en"]
+    if foreign:
+        if store.digest_stamp() is None:  # a first visitor should not wait for the translations
+            _rank(store, statuses, started)
+        ready, failed = in_english(store, foreign, time.time())
+        store.add_articles(ready)
+        for source in sources:
+            if source.get("lang") in failed:
+                memory.pop(source["url"], None)  # or the feed would say "nothing new" next time
     store.save_feed_memory(memory)
-    store.add_articles(found)
+    return _rank(store, statuses, started)
+
+
+def _rank(store: Store, statuses: list[dict], started: float) -> dict:
     now = time.time()
     articles, vectors, old_ids = store.recent(now - WINDOW_HOURS * 3600)
     missing = [i for i, v in enumerate(vectors) if v is None]
@@ -180,7 +269,11 @@ def refresh(store: Store, sources: list[dict] | None = None) -> dict:
     digest, story_ids, notes = build_digest(articles, matrix, old_ids, statuses, now, store.model())
     if now - store.last_attempt_at() >= LEARN_EVERY and learn(store, articles, matrix, notes, now):
         digest, story_ids, notes = build_digest(articles, matrix, old_ids, statuses, now, store.model())
+    remember(store, digest, notes["observed"], now)
     store.save_digest(digest, story_ids, drop_before=now - 2 * WINDOW_HOURS * 3600)
     store.save_story_parts(notes["parts"], now)
+    store.save_story_day(notes["stories"], notes["learnt_from"], digest["version"], now)
+    if judged := judge_days(store, now):
+        log.info("Looked back at %d day(s) to see which stories lasted", judged)
     log.info("Ranked %d stories from %d articles in %.1fs", len(digest["stories"]), len(articles), time.time() - started)
     return digest

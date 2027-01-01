@@ -21,6 +21,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from .hindsight import DAY, start_of, track_record, window
 from .pipeline import refresh
 from .store import Store
 
@@ -76,8 +77,10 @@ def card(story: dict) -> dict:
     reasons += [part["scope"]["reason"]] + [part[k]["reason"] for k in ("novelty", "persistence") if part[k]["level"] >= 2]
     return {
         **{k: story[k] for k in ("id", "title", "summary", "topic", "interests", "score", "countries", "touches",
-                                 "outlet_count", "regions", "first", "updated")},
+                                 "outlet_count", "report_count", "regions", "first", "updated")},
         "field": story["field"]["score"], "severity": part["severity"]["level"], "url": story["sources"][0]["url"],
+        "blind_spot": story["blind_spot"], "language": story["sources"][0].get("language"),
+        "changes": [{k: d[k] for k in ("at", "kind", "value", "text") if k in d} for d in story["developments"]],
         "bar": bar(story["parts"]), "field_bar": bar(story["field"]["parts"]), "why": reasons[:3],
     }
 
@@ -96,12 +99,12 @@ class Digests:
         with self.lock:
             if stamp != self.stamp:
                 digest = self.store.digest()
-                self.stories = {s["id"]: s for s in digest["stories"]}
+                self.stories = {s["id"]: s for s in [*digest["stories"], *digest.get("under_reported", [])]}
                 try:
-                    cards = [card(s) for s in digest["stories"]]
+                    cards, hidden = ([card(s) for s in digest[name]] for name in ("stories", "under_reported"))
                 except (KeyError, IndexError):  # written by an older version; the next refresh replaces it
                     return False
-                self.body = json.dumps({**digest, "stories": cards}, ensure_ascii=False, separators=(",", ":")).encode()
+                self.body = json.dumps({**digest, "stories": cards, "under_reported": hidden}, ensure_ascii=False, separators=(",", ":")).encode()
                 self.packed = gzip.compress(self.body, 6)
                 self.stamp = stamp
         return True
@@ -119,6 +122,7 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
     digests = Digests(store)
     votes, opens = Limit(200, 3600), Limit(600, 3600)
     stop = threading.Event()
+    track = {"stamp": None, "body": None}
 
     def keep_fresh():
         while not stop.is_set():
@@ -175,7 +179,7 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
     @app.get("/api/stories/{story_id}")
     def details(story_id: str):
         story = story_or_404(story_id)
-        return {k: story[k] for k in ("id", "parts", "field", "sources", "related")}
+        return {k: story[k] for k in ("id", "parts", "field", "sources", "related", "developments")}
 
     @app.post("/api/votes", status_code=204)
     def vote(body: Vote, request: Request):
@@ -189,7 +193,13 @@ def create_app(db_path: str | None = None, refresh_minutes: float | None = None)
 
     @app.get("/api/evolution")
     def evolution():
-        return store.history()
+        digests.load()
+        if track["stamp"] != digests.stamp or not track["body"]:  # changes only with a refresh
+            days = store.unjudged_days()
+            track.update(stamp=digests.stamp, body={**track_record(store.judged_scores()),
+                                                    "since": start_of(days[0]) if days else None,
+                                                    "next": window(days[0])[1] if days else time.time() + 8 * DAY})
+        return {**store.history(), "track": track["body"]}
 
     @app.get("/healthz")
     def health():

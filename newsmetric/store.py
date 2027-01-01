@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS articles (
   id TEXT PRIMARY KEY, url TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, outlet TEXT NOT NULL,
   region TEXT NOT NULL, topic TEXT NOT NULL, published REAL NOT NULL, vector BLOB, story_id TEXT);
 CREATE INDEX IF NOT EXISTS articles_published ON articles (published);
+CREATE TABLE IF NOT EXISTS translations (
+  id TEXT PRIMARY KEY, source TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, made REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS feeds (url TEXT PRIMARY KEY, memory TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS digest (id INTEGER PRIMARY KEY CHECK (id = 1), generated_at REAL NOT NULL, body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS votes (
@@ -33,8 +35,24 @@ CREATE TABLE IF NOT EXISTS examples (
 CREATE TABLE IF NOT EXISTS versions (
   version INTEGER PRIMARY KEY, tried_at REAL NOT NULL, parent INTEGER NOT NULL, accepted INTEGER NOT NULL,
   model TEXT NOT NULL, gates TEXT NOT NULL, evidence TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS archive (
+  id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL, outlet TEXT NOT NULL, region TEXT NOT NULL,
+  topic TEXT NOT NULL, published REAL NOT NULL, story_id TEXT);
+CREATE INDEX IF NOT EXISTS archive_published ON archive (published);
+CREATE INDEX IF NOT EXISTS archive_story ON archive (story_id);
+CREATE TABLE IF NOT EXISTS developments (
+  story_id TEXT NOT NULL, at REAL NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL, noted REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS developments_story ON developments (story_id);
+CREATE TABLE IF NOT EXISTS story_days (
+  day TEXT NOT NULL, story_id TEXT NOT NULL, title TEXT NOT NULL, topic TEXT NOT NULL, score REAL NOT NULL, field REAL NOT NULL,
+  parts TEXT NOT NULL, outlets INTEGER NOT NULL, reports INTEGER NOT NULL, regions INTEGER NOT NULL, version INTEGER NOT NULL,
+  vector BLOB, judged INTEGER NOT NULL DEFAULT 0, later INTEGER,
+  PRIMARY KEY (day, story_id));
 CREATE TABLE IF NOT EXISTS active (id INTEGER PRIMARY KEY CHECK (id = 1), version INTEGER NOT NULL, since REAL NOT NULL, why TEXT NOT NULL);
 """
+_ADDED = [("articles", "lang", "TEXT NOT NULL DEFAULT 'en'")]
+KEEP_HISTORY_DAYS = 400  # headlines and scores only, to learn later which stories turned out to matter
+LEARN_DAYS = 60  # how far back hindsight learns
 KEEP_DAYS = 30  # for examples, opens and the parts behind them
 MAX_EXAMPLES = 60_000
 
@@ -54,6 +72,9 @@ class Store:
         with self._db() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(_SCHEMA)
+            for table, column, kind in _ADDED:  # databases made by an earlier version
+                if column not in [row[1] for row in db.execute(f"PRAGMA table_info({table})")]:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
 
     @contextmanager
     def _db(self):
@@ -74,6 +95,16 @@ class Store:
                 "title = excluded.title, summary = excluded.summary, "
                 "topic = CASE WHEN excluded.topic <> '' THEN excluded.topic ELSE topic END",
                 [astuple(a) for a in articles])
+
+    def translations(self) -> dict:
+        """{article id: (source title, title, summary)}. An empty title means it could not be translated well enough."""
+        with self._db() as db:
+            return {i: rest for i, *rest in db.execute("SELECT id, source, title, summary FROM translations")}
+
+    def save_translations(self, rows: list[tuple], now: float) -> None:
+        with self._db() as db:
+            db.executemany("INSERT OR REPLACE INTO translations VALUES (?, ?, ?, ?, ?)", [(*r, now) for r in rows])
+            db.execute("DELETE FROM translations WHERE made < ?", (now - 14 * 86400,))
 
     def feed_memory(self) -> dict:
         with self._db() as db:
@@ -102,7 +133,11 @@ class Store:
     def save_digest(self, digest: dict, story_ids: dict, drop_before: float) -> None:
         with self._db() as db:
             db.executemany("UPDATE articles SET story_id = ? WHERE id = ?", [(s, a) for a, s in story_ids.items()])
+            # No summaries: the archive needs to know what was covered, not what was said.
+            db.execute("INSERT OR REPLACE INTO archive SELECT id, title, url, outlet, region, topic, published, story_id "
+                       "FROM articles WHERE published < ?", (drop_before,))
             db.execute("DELETE FROM articles WHERE published < ?", (drop_before,))
+            db.execute("DELETE FROM archive WHERE published < ?", (digest["generated_at"] - KEEP_HISTORY_DAYS * 86400,))
             db.execute("INSERT INTO digest VALUES (1, ?, ?) ON CONFLICT (id) DO UPDATE SET "
                        "generated_at = excluded.generated_at, body = excluded.body",
                        (digest["generated_at"], json.dumps(digest, ensure_ascii=False)))
@@ -132,6 +167,72 @@ class Store:
         with self._db() as db:
             return db.execute("SELECT max(title), avg(score), sum(direction = 1), sum(direction = -1) FROM votes "
                               "GROUP BY story_id ORDER BY count(*) DESC").fetchall()
+
+    def save_story_day(self, stories: list[dict], learnt_from: dict, version: int, now: float) -> None:
+        """The first score a story gets each day. Later scores know more, so they would be no test of foresight.
+
+        `learnt_from` maps a story to (parts, vector), in the form the learning loop reads.
+        """
+        day = time.strftime("%Y-%m-%d", time.gmtime(now))
+        with self._db() as db:
+            db.executemany("INSERT OR IGNORE INTO story_days VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, NULL)", [
+                (day, s["id"], s["title"], s["topic"], s["score"], s["field"]["score"], json.dumps(learnt_from[s["id"]][0]),
+                 s["outlet_count"], s["report_count"], s["regions"], version, _pack(learnt_from[s["id"]][1])) for s in stories])
+            db.execute("UPDATE story_days SET vector = NULL WHERE vector IS NOT NULL AND day < ?",
+                       (time.strftime("%Y-%m-%d", time.gmtime(now - (LEARN_DAYS + 10) * 86400)),))
+            db.execute("DELETE FROM story_days WHERE day < ?", (time.strftime("%Y-%m-%d", time.gmtime(now - KEEP_HISTORY_DAYS * 86400)),))
+
+    def days_saved(self) -> list[str]:
+        """Days on which the app was running, oldest first."""
+        with self._db() as db:
+            return [d for d, in db.execute("SELECT DISTINCT day FROM story_days ORDER BY day")]
+
+    def unjudged_days(self) -> list[str]:
+        with self._db() as db:
+            return [d for d, in db.execute("SELECT DISTINCT day FROM story_days WHERE judged = 0 ORDER BY day")]
+
+    def judge_day(self, day: str, begin: float, end: float | None) -> None:
+        """Count the outlets that still published on each story of `day` between `begin` and `end`. None: it cannot be judged."""
+        with self._db() as db:
+            later: dict[str, set] = {}
+            if end is not None:
+                for story, outlet in db.execute(
+                        "SELECT story_id, outlet FROM articles WHERE published >= ? AND published < ? UNION "
+                        "SELECT story_id, outlet FROM archive WHERE published >= ? AND published < ?", (begin, end, begin, end)):
+                    later.setdefault(story, set()).add(outlet)
+            stories = [s for s, in db.execute("SELECT story_id FROM story_days WHERE day = ?", (day,))]
+            db.executemany("UPDATE story_days SET judged = 1, later = ? WHERE day = ? AND story_id = ?",
+                           [(None if end is None else len(later.get(s, ())), day, s) for s in stories])
+
+    def judged_scores(self, limit: int = 60) -> list[tuple]:
+        """(day, title, score, outlets, later outlets) for every story of the newest judged days."""
+        with self._db() as db:
+            return db.execute("SELECT day, title, score, outlets, later FROM story_days WHERE later IS NOT NULL AND day IN "
+                              "(SELECT DISTINCT day FROM story_days WHERE later IS NOT NULL ORDER BY day DESC LIMIT ?)", (limit,)).fetchall()
+
+    def judged_stories(self, now: float) -> list[dict]:
+        since = time.strftime("%Y-%m-%d", time.gmtime(now - (LEARN_DAYS + 8) * 86400))
+        with self._db() as db:
+            rows = db.execute("SELECT day, story_id, topic, parts, vector, later FROM story_days "
+                              "WHERE later IS NOT NULL AND vector IS NOT NULL AND day >= ? ORDER BY day, story_id", (since,)).fetchall()
+        return [{"day": d, "story": s, "topic": t, "parts": json.loads(p), "vector": _unpack(v), "later": n} for d, s, t, p, v, n in rows]
+
+    def developments(self) -> dict:
+        """{story id: [change, ...]}, oldest first."""
+        found: dict[str, list] = {}
+        with self._db() as db:
+            for story, at, kind, body in db.execute("SELECT story_id, at, kind, body FROM developments ORDER BY at, rowid"):
+                found.setdefault(story, []).append({"at": at, "kind": kind, **json.loads(body)})
+        return found
+
+    def add_developments(self, rows: list[tuple[str, dict]], now: float) -> None:
+        with self._db() as db:
+            db.executemany("INSERT INTO developments VALUES (?, ?, ?, ?, ?)", [
+                (story, h["at"], h["kind"], json.dumps({k: v for k, v in h.items() if k not in ("at", "kind")}, ensure_ascii=False), now)
+                for story, h in rows])
+            # A story is forgotten 30 days after its last change.
+            db.execute("DELETE FROM developments WHERE story_id IN (SELECT story_id FROM developments GROUP BY story_id "
+                       "HAVING max(noted) < ?)", (now - KEEP_DAYS * 86400,))
 
     # --- what the ranking learns from ---
 

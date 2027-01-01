@@ -1,3 +1,4 @@
+import { historyLine, visitStart, whatChanged } from "./changes.js";
 import { $, el } from "./dom.js";
 import { drawEvolution } from "./evolution.js";
 import { describe, normalise, personalise } from "./personal.js";
@@ -27,7 +28,7 @@ const state = {
   open: new Set(),
   taste: normaliseTaste(saved.get("taste", null)),
   presses: saved.get("presses", {}),
-  lastVisit: saved.get("lastVisit", 0),
+  lastVisit: visitStart(saved.get("visit", { last: saved.get("lastVisit", 0) }), Date.now() / 1000),
   ranked: [],
   seenNow: new Set(),
   openedNow: new Set(),
@@ -53,11 +54,24 @@ function ago(seconds) {
   return hours < 48 ? `${hours} hr ago` : `${Math.round(hours / 24)} days ago`;
 }
 
-const covered = (story) => `Covered by ${story.outlet_count} ${story.outlet_count === 1 ? "outlet" : "outlets"}`;
+const covered = (story) => {
+  const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const copied = story.report_count < story.outlet_count ? `, ${count(story.report_count, "separate report")}` : "";
+  return `Covered by ${count(story.outlet_count, "outlet")}${copied}`;
+};
 const why = (story) => `${[...story.why, covered(story)].join(". ")}.`;
+
+/** Few outlets have it: how few, and where nobody does. */
+function blindSpot(story) {
+  const { reason, missing } = story.blind_spot;
+  const outlets = new Set(state.digest.outlets).size;
+  const where = missing.length ? ` We found it at no outlet in ${new Intl.ListFormat("en", { type: "disjunction" }).format(missing.map((r) => (r.startsWith("Middle") ? `the ${r.replace("&", "and")}` : r)))}.` : "";
+  return `${reason}. Reported by ${story.outlet_count} of the ${outlets} outlets we read.${where}`;
+}
 
 function rankedStories() {
   const { stories, world_count: count } = state.digest;
+  if (state.view === "missed") return state.digest.under_reported;
   return state.view === "world" ? stories.slice(0, count) : personalise(state.digest, state.profile, state.tasteAtLoad);
 }
 
@@ -181,7 +195,12 @@ function panel(story, more, mine) {
     el("section", { className: "sources" },
       el("h3", {}, "Read it at"),
       el("ul", {}, ...more.sources.map((s) => el("li", {},
-        el("b", {}, s.outlet), " ", link(s.title, s.url, () => opened(story)), " ", el("time", {}, ago(s.published))))),
+        el("b", {}, s.outlet), " ", link(s.title, s.url, () => opened(story)), " ",
+        el("time", {}, `${s.language ? `translated from ${s.language}, ` : ""}${ago(s.published)}`)))),
+      more.developments.length > 1 ? el("div", { className: "related" },
+        el("h3", {}, "How it developed"),
+        el("ul", {}, ...more.developments.map((d) => el("li", {}, el("time", {}, ago(d.at)), " ",
+          historyLine(d) ?? link(d.text, d.url, () => opened(story)))))) : null,
       more.related.length ? el("div", { className: "related" },
         el("h3", {}, "Part of the same story"),
         el("ul", {}, ...more.related.map((s) => el("li", {}, el("b", {}, s.outlet), " ", link(s.title, s.url, () => opened(story)))))) : null),
@@ -190,6 +209,7 @@ function panel(story, more, mine) {
 
 function storyItem(story) {
   const mine = state.view === "mine";
+  const changed = whatChanged(story, state.lastVisit);
   const score = mine ? story.field : story.score;
   const size = Math.min(1, Math.max(0, mine ? (score - 30) / 55 : (score - 47) / 27));
   const bar = mine ? story.field_bar : story.bar;
@@ -227,7 +247,10 @@ function storyItem(story) {
       isNew ? el("span", { className: "new" }, "New since your last visit") : null),
     el("h2", {}, link(story.title, story.url, () => opened(story))),
     story.summary ? el("p", { className: "summary" }, story.summary) : null,
-    el("p", { className: "why" }, mine ? `${covered(story)}${story.regions > 1 ? ` in ${story.regions} regions` : ""}. Updated ${ago(story.updated)}.` : why(story)),
+    story.language ? el("p", { className: "because" }, `Translated from ${story.language} by this app. The original may say it better.`) : null,
+    changed.length ? el("div", { className: "changed" }, el("b", {}, "Since your last visit"),
+      el("ul", {}, ...changed.map((line) => el("li", {}, line)))) : null,
+    el("p", { className: "why" }, state.view === "missed" ? blindSpot(story) : mine ? `${covered(story)}${story.regions > 1 && story.report_count === story.outlet_count ? ` in ${story.regions} regions` : ""}. Updated ${ago(story.updated)}.` : why(story)),
     story.note || story.because?.length
       ? el("p", { className: "because" }, `${story.note ?? `Here because of ${list.format(story.because)}`}.`) : null,
     details);
@@ -264,11 +287,14 @@ function render() {
   renderStatus();
   renderControls();
   const stories = rankedStories();
-  $("lede").textContent = state.view === "world"
+  $("lede").textContent = state.view === "missed"
+    ? "Serious news from the last three days that few outlets reported. With so few sources, read it with extra care."
+    : state.view === "world"
     ? "The ten stories that mattered most in the last 24 hours. The bigger the headline, the more it matters."
     : "The biggest stories in what you follow, and some the whole world is watching. Headline size shows how big each one is in its own topic.";
   if (!stories.length) {
-    if (state.view === "mine") message("Nothing fits your answers right now", "Allow more topics to see more stories.", "Change your answers", () => { location.hash = SETUP; });
+    if (state.view === "missed") message("Nothing found right now", "Every serious story we know of has been widely reported.");
+    else if (state.view === "mine") message("Nothing fits your answers right now", "Allow more topics to see more stories.", "Change your answers", () => { location.hash = SETUP; });
     else message("No stories in the last 24 hours", "The outlets have not published anything new. Try again later.", "Try again", load);
     return;
   }
@@ -279,7 +305,7 @@ function render() {
   $("stories").replaceChildren(...visible.map(storyItem));
   const left = stories.length - visible.length;
   $("end").hidden = false;
-  $("done").textContent = state.shown === firstPage() ? (state.view === "mine" ? "That’s your news for now. You’re done." : "That’s the news that mattered. You’re done.") : `${visible.length} stories shown.`;
+  $("done").textContent = state.shown === firstPage() ? (state.view === "missed" ? "That’s everything we found." : state.view === "mine" ? "That’s your news for now. You’re done." : "That’s the news that mattered. You’re done.") : `${visible.length} stories shown.`;
   $("more").hidden = left <= 0;
   $("more").textContent = `Show ${Math.min(PAGE, left)} more`;
 }
@@ -364,5 +390,5 @@ wireSetup({
 $("evolution-back").addEventListener("click", leaveScreen);
 addEventListener("hashchange", route);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); });
-addEventListener("pagehide", () => { leave(); saved.set("lastVisit", Date.now() / 1000); });
+addEventListener("pagehide", () => { leave(); saved.set("visit", { last: Date.now() / 1000, before: state.lastVisit }); });
 load();

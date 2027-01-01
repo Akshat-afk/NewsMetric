@@ -1,7 +1,7 @@
 import time
 from email.utils import formatdate
 
-from newsmetric.feeds import canonical_url, load_sources, parse_feed
+from newsmetric.feeds import is_news, canonical_url, load_sources, parse_feed
 from newsmetric.text import clean_text
 
 SOURCE = {"outlet": "Test", "region": "Europe"}
@@ -52,3 +52,11 @@ def test_clean_text_repairs_the_tags_in_articles_csv():
 def test_sources_are_complete():
     for source in load_sources():
         assert source["outlet"] and source["region"] and source["url"].startswith("https://")
+
+
+def test_daily_price_listings_are_not_news_but_price_changes_are():
+    for listing in ("Dollar Price in Mexico Today, Friday January 1, 2027", "Gasoline price in Nuevo León this January 1st",
+                    "What is the price of gasoline today Friday January 1st in Puebla?", "Weather forecast in Iquitos before leaving home"):
+        assert not is_news(listing), listing
+    for news in ("Petrol price in India hiked by 3 rupees", "The government raises the price of gasoline by 10.8%", "Dollar falls as oil prices jump"):
+        assert is_news(news), news

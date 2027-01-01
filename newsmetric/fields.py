@@ -8,7 +8,8 @@ World, politics, disaster and crime stories already fit the world rubric and kee
 import math
 import re
 
-from .scoring import _RARE, NAMES, Score, _common, _plural, contributions, pickup_reason
+from .copies import count_reports, coverage_reason
+from .scoring import _RARE, NAMES, Score, _common, contributions, pickup_reason
 
 FIELD_TOPICS = ("sport", "culture", "technology", "science", "business")
 FIELD_WEIGHTS = {"coverage": 0.24, "reach": 0.12, "stakes": 0.24, "substance": 0.12, "rarity": 0.08, "pickup": 0.20}
@@ -52,17 +53,17 @@ _STAKES = {
 _STAKES = {topic: tuple(re.compile(rf"\b(?:{pattern})\b", re.I) for pattern in pair) for topic, pair in _STAKES.items()}
 
 
-def field_parts(articles: list, topic: str, story_outlets: set | None = None,
+def field_parts(articles: list, topic: str, related: list | None = None,
                 pickup: float | None = None) -> tuple[dict, dict]:
     """The questions, each 0 to 3, with a reason in words. `articles` need title, summary, outlet and region."""
     titles = [a.title for a in articles]
     texts = [f"{a.title}. {a.summary}" for a in articles]
     parts, why = {}, {}
 
-    outlets = {a.outlet for a in articles} | (story_outlets or set())
+    outlets, reports = len({a.outlet for a in [*articles, *(related or [])]}), count_reports([*articles, *(related or [])])
     regions = {a.region for a in articles if a.region}
-    parts["coverage"] = min(3.0, 3 * math.log(max(1, len(outlets))) / math.log(8))
-    why["coverage"] = _plural(len(outlets), "outlet")
+    parts["coverage"] = min(3.0, 3 * math.log(max(1, reports)) / math.log(8))
+    why["coverage"] = coverage_reason(outlets, reports)
     parts["reach"] = {0: 0.0, 1: 0.0, 2: 1.2, 3: 2.2}.get(len(regions), 3.0)
     why["reach"] = f"Reported in {len(regions)} regions of the world" if len(regions) > 1 else "Reported in one region"
 
@@ -94,14 +95,14 @@ def field_total(parts: dict, weights: dict) -> float:
 
 
 def score_field(articles: list, topic: str, world: Score, factor: float, weights: dict | None = None,
-                story_outlets: set | None = None, pickup: float | None = None, world_weights: dict | None = None) -> dict:
+                related: list | None = None, pickup: float | None = None, world_weights: dict | None = None) -> dict:
     """{"score", "parts"} for the page; the points of the parts add up to the score.
 
     `factor` is what the world ranking multiplied this topic by. Topics that keep the world rubric lose that discount here.
     """
     if topic in FIELD_TOPICS:
         weights = weights or FIELD_WEIGHTS
-        parts, why = field_parts(articles, topic, story_outlets, pickup)
+        parts, why = field_parts(articles, topic, related, pickup)
         names, total = FIELD_NAMES, field_total(parts, weights)
         raw = {k: weights[k] * parts[k] for k in parts}
     else:

@@ -11,6 +11,7 @@ import math
 import re
 from dataclasses import dataclass
 
+from .copies import count_reports, coverage_reason
 from .places import GLOBAL_RE, countries_in
 
 WEIGHTS = {"severity": 0.28, "scope": 0.22, "coverage": 0.25, "novelty": 0.08, "persistence": 0.09, "cascading": 0.08,
@@ -26,7 +27,7 @@ _UNITS = {w: i for i, w in enumerate(
     "sixteen seventeen eighteen nineteen twenty".split())}
 _VAGUE = {"dozens": 24, "scores": 40, "hundreds": 200, "thousands": 2000}  # read cautiously
 _NUM = r"(?P<n>(?:two|three|four|five|six) dozen|\d{1,3}(?:,\d{3})+|\d{1,6}|" + "|".join([*list(_UNITS)[1:], *_VAGUE]) + r")"
-_DEAD = r"(?:dead|killed|dies?|died|deaths|bodies|drown(?:ed)?|martyred|lives|fatalities|people dead)"
+_DEAD = r"(?:dead|killed|dies?|died|deaths|bodies|drown(?:ed)?|martyred|beheaded|lives|fatalities|people dead)"
 _QUALIFIER = r"(?:(?:at least|more than|over|about|around|nearly|up to|as many as|some|another)\s+)?"
 _TOLL = [
     # "23 people killed", "30 dead", "nine civilians were killed"
@@ -34,13 +35,13 @@ _TOLL = [
                rf"(?:[\s-]+(?!(?:injured|wounded|after|when|where|who|as|in|and|but|while|missing|hurt|arrested|year)\b)[a-z'’-]+){{0,3}}?\s+"
                rf"(?:(?:have|has|had|were|was|are|feared|reported|been)\s+){{0,3}}{_DEAD}\b", re.I),
     # "kills at least 23", "killing 9", "claims 12 lives"
-    re.compile(rf"\b(?:kill(?:s|ed|ing)?|death toll[a-z ]{{0,25}}?|leav(?:es|ing))\s+{_QUALIFIER}{_NUM}"
-               rf"(?!\s*(?:%|per cent|percent|years?|days?|months?|hours?|million|billion|crore|lakh|injured|wounded|missing|hurt|homeless|attacks?))\b", re.I),
+    re.compile(rf"\b(?:kill(?:s|ed|ing)?|behead(?:s|ed|ings? of)?|massacre of|death toll[a-z ]{{0,25}}?)\s+{_QUALIFIER}{_NUM}"
+               rf"(?![\s-]*(?:%|per cent|percent|years?|days?|months?|hours?|million|billion|crore|lakh|injured|wounded|missing|hurt|homeless|attacks?))\b", re.I),
     re.compile(rf"\bclaim(?:s|ed|ing)\s+{_QUALIFIER}{_NUM}\s+lives\b", re.I),
 ]
-_PAST = re.compile(r"\b(?:since|anniversary|years? ago|a year on|one year on|(?:last|past|previous) year|each year|every year|annual(?:ly)?|(?:in|over) (?:the (?:last|past) )?\d+ years|in (?:19|20)\d\d|history|archives?|"
-                   r"memorials?|mourners|bereaved|remember(?:s|ed|ing)?|commemorat\w+|retrial)\b", re.I)
-_DEATH_WORD = re.compile(r"\b(?:killed|kills|killing|dead|deadly|deaths?|fatal(?:ly)?|dies|died|murder(?:ed)?|massacre)\b", re.I)
+_PAST = re.compile(r"\b(?:since|anniversary|years? ago|a year on|one year on|(?:last|past|previous) (?:year|winter|summer|season|decade)|each year|every year|annual(?:ly)?|(?:in|over) (?:the (?:last|past) )?\d+ years|in (?:19|20)\d\d|history|archives?|"
+                   r"trials?|sentenced|convicted|verdict|memorials?|mourners|bereaved|remember(?:s|ed|ing)?|commemorat\w+|retrial)\b", re.I)
+_DEATH_WORD = re.compile(r"\b(?:killed|kills|killing|behead\w*|dead|deadly|deaths?|fatal(?:ly)?|dies|died|murder(?:ed)?|massacre)\b", re.I)
 
 _CONFLICT = re.compile(r"\b(?:(?<!cold )(?<!trade )(?<!tariff )(?<!price )(?<!culture )(?<!star )wars?|air ?strikes?|(?:strikes?|attacks?) on|invasion|invade[sd]?|missiles?|nuclear|coup|genocide|"
                        r"terror(?:ist)? attack|hijack\w*|militants?|bombing|martial law|massacre|drone (?:attacks?|strikes?))\b", re.I)
@@ -109,10 +110,12 @@ def _number(text: str) -> int:
 def death_toll(text: str) -> tuple[int, str]:
     """Largest number of deaths the text ties to this event, with words for it. (0, "") if none.
 
+    An exact number beats "dozens", which in a summary is often dozens of something else.
+
     Only numbers next to a word for death count. The old score used the largest number
     anywhere, so years, cricket totals and ID strings all looked like disasters.
     """
-    found = (0, "")
+    exact, vague = (0, ""), (0, "")
     for sentence in re.split(r"(?<=[.!?;])\s+", text):
         if _PAST.search(sentence):
             continue
@@ -122,10 +125,33 @@ def death_toll(text: str) -> tuple[int, str]:
                 value = _number(raw)
                 if re.fullmatch(r"(?:19|20)\d\d", raw):  # a year
                     continue
-                words = (f"{raw.capitalize()} of deaths reported" if raw.lower() in _VAGUE
-                         else f"{_plural(value, 'death')} reported")
-                found = max(found, (value, words), key=lambda pair: pair[0])
-    return found
+                if raw.lower() in _VAGUE:
+                    vague = max(vague, (value, f"{raw.capitalize()} of deaths reported"))
+                else:
+                    exact = max(exact, (value, f"{_plural(value, 'death')} reported"))
+    return exact if exact[0] else vague
+
+
+def agreed_toll(articles: list) -> tuple[int, str, int]:
+    """The death toll of an event: (deaths, words for it, how many outlets support it).
+
+    Each outlet speaks once, with its newest figure, and its headline counts before its summary. The answer is the highest
+    figure that two outlets agree on within a tenth: tolls rise, and outlets that are behind should not hold it down. With
+    no agreement it is the newest exact figure.
+    """
+    says = {}
+    for a in sorted(articles, key=lambda a: a.published):
+        toll = death_toll(a.title)
+        toll = toll if toll[0] else death_toll(a.summary or "")
+        if toll[0]:
+            says[a.outlet] = (*toll, a.published, toll[1].split()[0].lower() not in _VAGUE)
+    if not says:
+        return 0, "", 0
+    claims = [c for c in says.values() if c[3]] or list(says.values())
+    support = {c[0]: sum(abs(o[0] - c[0]) <= max(1, 0.1 * c[0]) for o in claims) for c in claims}
+    agreed = [c for c in claims if support[c[0]] >= 2 and c[0] > 3] or [c for c in claims if support[c[0]] >= 2]
+    best = max(agreed, key=lambda c: c[0]) if agreed else max(claims, key=lambda c: c[2])
+    return best[0], best[1], support[best[0]]
 
 
 def headline_strength(title: str) -> int:
@@ -144,10 +170,11 @@ def _plural(count, word):
     return f"{count:,} {word}" + ("" if count == 1 else "s")
 
 
-def score_event(articles: list, topic: str, has_outlets: bool = True, story_outlets: set | None = None,
+def score_event(articles: list, topic: str, has_outlets: bool = True, related: list | None = None,
                 pickup: float | None = None, weights: dict | None = None) -> Score:
-    """`story_outlets` adds the outlets that covered related events of the same story. `articles` need title, summary, outlet, region and published. Set has_outlets=False for
-    data with no publisher column: coverage is then left out instead of guessed."""
+    """`articles` need title, summary, outlet, region and published. `related` holds articles on other events of the same
+    story: they count for coverage only. Set has_outlets=False for data with no publisher column: coverage is then
+    left out instead of guessed."""
     titles = [a.title for a in articles]
     texts = [f"{a.title}. {a.summary}" for a in articles]
     everything = " ".join(texts)
@@ -155,9 +182,7 @@ def score_event(articles: list, topic: str, has_outlets: bool = True, story_outl
     parts, reasons = {}, {}
 
     # Severity
-    tolls = sorted((t for t in map(death_toll, texts) if t[0]), reverse=True) if not past else []
-    # one odd figure cannot decide a widely covered event
-    toll = (tolls[1] if len(articles) >= 5 and len(tolls) >= 3 else tolls[0]) if tolls else (0, "")
+    toll = agreed_toll(articles)[:2] if not past else (0, "")
     soft = topic in ("sport", "culture")
     if toll[0] and not soft:
         value, why = min(3.0, 1.3 + 0.85 * math.log10(toll[0])), toll[1]
@@ -204,10 +229,9 @@ def score_event(articles: list, topic: str, has_outlets: bool = True, story_outl
         reasons["scope"] = f"Within {places[0]}" if places else "No wider reach found"
 
     # Coverage
-    outlets = {a.outlet for a in articles} | (story_outlets or set())
-    parts["coverage"] = min(3.0, 3 * math.log(max(1, len(outlets))) / math.log(12))
-    reasons["coverage"] = (f"{_plural(len(outlets), 'outlet')}" +
-                           (f" in {len(regions)} regions" if len(regions) > 1 else ""))
+    outlets, reports = len({a.outlet for a in [*articles, *(related or [])]}), count_reports([*articles, *(related or [])])
+    parts["coverage"] = min(3.0, 3 * math.log(max(1, reports)) / math.log(12))
+    reasons["coverage"] = coverage_reason(outlets, reports) + (f" in {len(regions)} regions" if len(regions) > 1 and reports >= outlets else "")
 
     # Novelty
     if _common(_RARE, texts, 0.2):

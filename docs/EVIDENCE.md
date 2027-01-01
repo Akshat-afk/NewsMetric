@@ -72,9 +72,77 @@ Simulated readers asked only for "More" of a topic but really loved one interest
 
 Learning kept about 4 topics in the top ten, even for readers who opened stories at random. The simulation was also used to design this feature, so it shows that the mechanism works, not how much real readers gain.
 
-## 5. Speed and safety
+## 5. Are stories put together correctly?
 
-- A refresh takes 5 to 35 seconds, depending on how many feeds are slow. One laptop sent about 4,300 digests a second to 8 connections on the same machine, which leaves out the network.
+Found after the first release: the 11th most important story in the world was "India Cricket Team Full Schedule 2027". It was 68 unrelated articles, chained together because each resembled one other article that mentioned India and the new year. It was credited with 16 outlets.
+
+An event now has to fit the story's main event and, on average, every event already in it. What the average story has in common is taken out first.
+
+Pairs of headlines were labelled "same story" or not by an AI, without seeing what the app had decided. Unclear pairs were left out.
+
+| | Old | New |
+| --- | --- | --- |
+| First sample: joins that were right | 15 of 83 | |
+| Fresh sample: wrong pairs that were joined | 54 of 58 | 15 of 58 |
+| Fresh sample: right pairs that were joined | 8 of 8 | 7 of 8 |
+| Both samples, after a stricter limit was chosen from them | | 10 of 15 joins right |
+| Place of the cricket schedule in the world ranking | 11 | 284 |
+
+The price is that one real story is more often split in two. About a third of joins may still be wrong, mostly neighbouring topics. The last limit was chosen on the same pairs it is reported on, so expect slightly worse on other days.
+
+## 6. Are four outlets four reports?
+
+Outlets that share a run of 10 words, or three quarters of a headline, now count as one report. 31 of 91 stories with three or more outlets contained such copies. Of 30 detected pairs checked by eye, about 25 were plainly the same text. The rest shared a stock phrase or a quoted ruling.
+
+Agencies could not be identified by name: only 32 of 3,682 feed items credited one. Rewritten agency copy is missed, so the count of separate reports is still too high.
+
+This did not make the ranking agree better with the rated events (0.893 on held-out events, from 0.895). It is kept because the count shown to readers should be true.
+
+## 7. Can other languages be trusted?
+
+25 feeds from 22 more outlets. Articles from Latin America went from under 2% to 12% of the total, and the Middle East and Africa from 4% to 8%. India fell from 35% to 29%.
+
+Headlines are translated on this computer by small Opus-MT models. An AI that reads the languages graded them: does the English keep the meaning?
+
+| | Unseen headlines that kept their meaning |
+| --- | --- |
+| Spanish | 36 of 39 |
+| French | 20 of 23 |
+| Arabic | 19 of 22 |
+| Hindi | Most failed. "Snowfall in Kashmir" became "the roof of 4 days that died in Ur of Egypt", so Hindi is left out |
+
+Together that is 75 of 84, or 89%. **This just misses the 9 in 10 set in the plan.** Spanish passes, French and Arabic do not. Typical mistakes: "Colonia" in Uruguay became Cologne, "cyberattacks in healthcare" became "Healthy Cyberattacks", and "a generation that will never buy cigarettes" became "Jill's never gonna buy cigarettes". No number or death toll was wrong. Translations are kept because each one is marked on the page, and an English headline leads the story when there is one.
+
+What helped most: comparing four candidate sentences, translating Arabic piece by piece, and dropping translations that are unsure, change a number or name a country the original does not. About 1 in 10 headlines is dropped. These checks caught "the Democratic Republic of the Congo" in a headline about Guinea-Bissau, and "the city of Beijing" in one about Chile. After grading, one more check was added: a translation that loses a well-known name ("Inganyahu" for Netanyahu) is dropped. It would have removed one of the three Arabic mistakes.
+
+## 8. Does it remember correctly?
+
+- **Death tolls.** The old rule was wrong for 5 or 6 of 26 stories: "kills 33-year-old" was read as 33 deaths. After fixing each cause it was right for 20 of 21 on the same day's news. No other day has been tested. One mine accident is still mixed with another.
+- **Rising tolls.** Replaying two days of news in steps, both "rises" it claimed were two separate attacks in a war. War stories no longer show toll changes. No true rise happened in the replay, so that case is only covered by made-up tests.
+
+## 9. Is the under-reported list right?
+
+Flagging by severity words gave 33 stories, and about half were nonsense, such as a feud over Christmas decorations. With plain facts instead (10 deaths or a named kind of catastrophe), 8 were flagged and 7 were grave. The eighth, a winter storm in Japan credited with a typhoon season's deaths, led to a fix. The list on 1 January 2027 opened with Ebola passing 7,000 deaths in DR Congo, found at 1 of 78 outlets.
+
+"We found it at no outlet in Europe" is about the feeds read here, not about every newsroom in Europe.
+
+## 10. Does the ranking see what will last?
+
+The real answer needs a week of waiting. Two checks were possible on the first day:
+
+| Stories known 24 or 36 hours earlier: which were still reported in the last 14 hours? | Score | Number of outlets |
+| --- | --- | --- |
+| 36 hours earlier (17 of 364 lasted), told apart correctly | 86% | 64% |
+| 24 hours earlier (35 of 519 lasted), told apart correctly | 75% | 68% |
+| Of the top 10 from 36 / 24 hours earlier, still reported | 3 / 8 | 4 / 6 |
+
+One day is not a week, and the numbers are small: the top 10 did not clearly beat counting outlets.
+
+In simulations, random outcomes got a new version accepted in 1 of 100 tries. When lasting stories did share a trait, its weight rose as it should, and 3 of 12 versions went live. The rest were stopped, mostly by the rule that a version must still agree with the rated events.
+
+## 11. Speed and safety
+
+- A refresh takes 5 to 35 seconds, depending on how many feeds are slow. The first one also translates about 700 articles, which takes two to three minutes in the background. One laptop sent about 4,300 digests a second to 8 connections on the same machine, which leaves out the network.
 - Vote and open floods from one address are cut off. A database from the previous version upgrades in place, checked on a copy.
 
 ## What did not work
@@ -104,3 +172,4 @@ Learning kept about 4 topics in the top ten, even for readers who opened stories
 1. Ratings by people. At least three raters for 200 events, from several days.
 2. Real readers. Show some the page with learning and some without, and compare how many come back after two weeks.
 3. The same tables after 30 days of news. `newsmetric history` shows every attempt.
+4. Hindsight. `newsmetric track` gives the first real answer 8 days after the app starts running, and the ranking starts to learn from it after about two weeks.

@@ -2,7 +2,8 @@
 
 Main teacher: newsrooms. Hide every outlet of one world region, score each event from the rest, and ask whether
 the score predicts what the hidden editors chose to cover. New examples arrive every day without any readers.
-Readers teach too. Votes are about importance. Opens are compared only with stories of the same topic that were
+Second teacher: hindsight. Did a story still get reported 3 to 7 days later? It starts once enough days have been judged,
+and then counts most. Readers teach too. Votes are about importance. Opens are compared only with stories of the same topic that were
 skipped higher up, and never touch the world weights.
 
 A new version replaces the current one only if it passes every gate in `judge`. See docs/PLAN.md.
@@ -21,6 +22,7 @@ import numpy as np
 from .embed import embed
 from .evaluate import pair_accuracy
 from .fields import FIELD_TOPICS, field_parts, field_total
+from .hindsight import examples as judged_examples
 from .model import Model, starting_weights
 from .scoring import score_event
 from .topics import classify
@@ -33,6 +35,8 @@ MAX_STEP, MIN_WEIGHT = 0.05, 0.02
 REFERENCE_SLACK = 0.01
 MIN_READER_PAIRS = 200
 READER_SHARE = 0.3                    # most that reader opens can count when weights are fitted
+HINDSIGHT_SHARE = 0.6                 # what lasting stories count for when weights are fitted, once there are enough
+MIN_JUDGED, MIN_LASTED, MIN_JUDGED_DAYS = 400, 80, 7
 LOCAL_SAMPLE = 3                      # regions checked for an event only one region covered
 NEWEST_SHARE = 0.3                    # newest events, kept aside for the test
 RESAMPLES = 300
@@ -223,7 +227,7 @@ def _fit_weights(keys: list[str], gaps: np.ndarray, importance: np.ndarray, star
     return {k: round(float(w), 4) for k, w in zip(keys, fit.x)} if fit.success else dict(start)
 
 
-def propose(rows: list[dict], current: Model, opens: list[dict], seed: int = 0) -> Model:
+def propose(rows: list[dict], current: Model, opens: list[dict], seed: int = 0, judged: list[dict] = ()) -> Model:
     """A candidate fitted on `rows`. Weights are fitted on events the instinct was not learned from."""
     rng = np.random.default_rng(seed)
     names = np.unique([r["event"] for r in rows])
@@ -231,20 +235,23 @@ def propose(rows: list[dict], current: Model, opens: list[dict], seed: int = 0) 
     instinct, scale = _learn_instinct([r for r in rows if r["event"] in half])
     draft = Model(weights=current.weights, instinct=instinct, scale=scale)
     rest = [r for r in rows if r["event"] not in half]
-    table = [_with_pickup(r["parts"], r["vector"], draft) for r in rest]
+    lessons = [*rest, *judged]  # a region never shares its name with a day, so the two are never compared with each other
+    table = [_with_pickup(r["parts"], r["vector"], draft) for r in lessons]
     beginning, weights = starting_weights(), {k: dict(v) for k, v in current.weights.items()}
     for group in weights:
-        mine = [i for i, r in enumerate(rest) if (r["topic"] == group if group != "world" else r["topic"] not in FIELD_TOPICS)]
+        mine = [i for i, r in enumerate(lessons) if (r["topic"] == group if group != "world" else r["topic"] not in FIELD_TOPICS)]
         keys = list(weights[group])
         levels = np.array([[table[i][k] for k in keys] for i in mine]) if mine else np.zeros((0, len(keys)))
-        gaps = []
-        for yes, no in _strata([rest[i] for i in mine]):
+        gaps, looked_back = [], []
+        for yes, no in _strata([lessons[i] for i in mine]):
             pick = rng.integers(len(no), size=(len(yes), min(len(no), 40)))
             gaps.append((levels[yes][:, None, :] - levels[no[pick]]).reshape(-1, len(keys)))
-        gaps = np.vstack(gaps) if gaps else np.zeros((0, len(keys)))
+            looked_back += [mine[yes[0]] >= len(rest)] * len(gaps[-1])
+        gaps, looked_back = np.vstack(gaps) if gaps else np.zeros((0, len(keys))), np.array(looked_back, dtype=bool)
         if len(gaps) < MIN_TOPIC_PAIRS:
             continue
-        importance = np.full(len(gaps), 1 / len(gaps))
+        share = 0 if looked_back.sum() < MIN_TOPIC_PAIRS else HINDSIGHT_SHARE if (~looked_back).any() else 1
+        importance = np.where(looked_back, share / max(looked_back.sum(), 1), (1 - share) / max((~looked_back).sum(), 1))
         mine = [p for p in opens if p["topic"] == group]  # never true for "world"
         count = sum(p["count"] for p in mine)
         if group != "world" and count >= MIN_READER_PAIRS:
@@ -257,7 +264,7 @@ def propose(rows: list[dict], current: Model, opens: list[dict], seed: int = 0) 
     return Model(version=current.version + 1, weights=weights, instinct=instinct, scale=scale)
 
 
-def judge(test: list[dict], current: Model, candidate: Model, votes: list[dict], opens: list[dict]) -> dict:
+def judge(test: list[dict], current: Model, candidate: Model, votes: list[dict], opens: list[dict], judged: list[dict] = ()) -> dict:
     """Evidence for and against the candidate, with one line for each gate."""
     gain, low, high = compare(test, current, candidate)
     first, before, after = (reference_accuracy(m) for m in (Model(), current, candidate))
@@ -267,6 +274,14 @@ def judge(test: list[dict], current: Model, candidate: Model, votes: list[dict],
                 "newsroom_after": round(newsroom_accuracy(test, candidate), 4),
                 "gain": round(gain, 4), "gain_low": round(low, 4), "gain_high": round(high, 4),
                 "test_events": len({r["event"] for r in test}), "reference_before": before, "reference_after": after}
+    if judged:
+        gain, lasting_low, high = compare(judged, current, candidate)
+        before, after = newsroom_accuracy(judged, current), newsroom_accuracy(judged, candidate)
+        del gates["Predicts hidden newsrooms better"]
+        gates["Clearly better at hidden newsrooms or at stories that last"] = low > 0 or lasting_low > 0
+        gates["No worse at either"] = after >= before - REFERENCE_SLACK and evidence["newsroom_after"] >= evidence["newsroom_before"] - REFERENCE_SLACK
+        evidence["lasting"] = {"stories": len(judged), "before": round(before, 4), "after": round(after, 4),
+                               "gain_low": round(lasting_low, 4), "gain_high": round(high, 4)}
     old, voices = vote_agreement(votes, current)
     if voices >= 30:
         new, _ = vote_agreement(votes, candidate)
@@ -287,6 +302,16 @@ def split_by_time(rows: list[dict]) -> tuple[list[dict], list[dict]]:
     return [r for r in rows if r["newest"] <= cut], [r for r in rows if r["newest"] > cut]
 
 
+def lasting_lessons(store, now: float) -> tuple[list[dict], list[dict]]:
+    """Judged stories to learn from and, from later days, to test on. Both empty until there are enough."""
+    rows = judged_examples(store.judged_stories(now))
+    if (len(rows) < MIN_JUDGED or sum(r["picked_up"] for r in rows) < MIN_LASTED
+            or len({r["region"] for r in rows}) < MIN_JUDGED_DAYS):
+        return [], []
+    train, test = split_by_time(rows)
+    return (train, test) if sum(r["picked_up"] for r in test) >= 15 else ([], [])
+
+
 def evolve(store, now: float | None = None) -> dict | None:
     """Try for a better version. Returns the record of the attempt, or None when there is too little to learn from."""
     now = now or time.time()
@@ -300,8 +325,9 @@ def evolve(store, now: float | None = None) -> dict | None:
         return None
     shuffled = [opens[i] for i in np.random.default_rng(int(now)).permutation(len(opens))]
     half = len(opens) // 2  # what readers opened is split too: nothing that shaped the candidate may judge it
-    candidate = propose(train, current, shuffled[:half], seed=int(now))
-    verdict = judge(test, current, candidate, store.vote_examples(), shuffled[half:])
+    judged_train, judged_test = lasting_lessons(store, now)
+    candidate = propose(train, current, shuffled[:half], int(now), judged_train)
+    verdict = judge(test, current, candidate, store.vote_examples(), shuffled[half:], judged_test)
     candidate.version, candidate.created_at = store.next_version(), now
     store.record_attempt(now, current, candidate, verdict)
     log.info("Version %d %s: newsroom accuracy %.3f, was %.3f", candidate.version,

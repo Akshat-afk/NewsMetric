@@ -28,6 +28,7 @@
       <div class="views" role="group" aria-label="Which ranking to show">
         <button type="button" data-view="world" aria-pressed="true">For the world</button>
         <button type="button" data-view="mine" aria-pressed="false">For you</button>
+        <button type="button" data-view="missed" aria-pressed="false">Under-reported</button>
       </div>
       <div class="mine" id="mine" hidden>
         <p id="answers"></p>
@@ -114,6 +115,12 @@
       <h1 tabindex="-1">How this ranking improves itself</h1>
       <p>Every day it hides one part of the world’s newsrooms, guesses what they covered, and checks. A new version goes live only if it guesses better and still agrees with a fixed set of rated events.</p>
     </div>
+    <section aria-labelledby="h-track">
+      <h2 id="h-track">Did the top stories still matter a week later?</h2>
+      <p id="track-now"></p>
+      <ol class="attempts" id="track"></ol>
+    </section>
+    <h2>Every change so far</h2>
     <p id="evolution-now"></p>
     <ol class="attempts" id="attempts"></ol>
     <p class="note">What readers open can adjust the order within a topic. It can never change the world ranking.</p>
@@ -127,13 +134,15 @@
         <p>NewsMetric reads headlines and short summaries from news outlets around the world, groups reports of the same event, and scores each event from 0 to 100 on these questions:</p>
         <dl>
           <dt>Severity</dt><dd>Are people killed, or is there conflict, an emergency or major disruption?</dd>
-          <dt>Coverage</dt><dd>How many different outlets report it?</dd>
+          <dt>Coverage</dt><dd>How many outlets report it in their own words? Outlets that print the same text count as one.</dd>
           <dt>Reach</dt><dd>How many countries does it involve?</dd>
           <dt>Lasting effect</dt><dd>Will it matter for a day, for months or for years?</dd>
           <dt>Rarity</dt><dd>Is it a first or a record, or is it routine?</dd>
           <dt>Knock-on effects</dt><dd>Does it touch the economy, energy, health, migration or security?</dd>
           <dt>Newsroom interest</dt><dd>Is it the kind of story that newsrooms in other regions pick up? The app learns this by itself.</dd>
         </dl>
+        <p>“Under-reported” lists events with at least 10 deaths, or a coup, famine, epidemic or mass abduction, that are at least six hours old and have three separate reports or fewer.</p>
+        <p>Headlines in Spanish, French and Arabic are translated on our own computer. A translation that changes a number, names a new country or looks unsure is thrown away.</p>
         <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. In “For you”, every topic is judged on its own scale instead. The ranking makes mistakes. Use the buttons under a story to say when it does.</p>
         <p><a href="#evolution">See every change the ranking has made to itself</a></p>
         <h3>Your privacy</h3>

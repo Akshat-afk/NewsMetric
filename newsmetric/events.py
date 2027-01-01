@@ -7,8 +7,6 @@ Places count too: a cholera outbreak in Mozambique is not the Ebola outbreak in 
 """
 
 import numpy as np
-from scipy.sparse import csr_matrix
-from scipy.sparse.csgraph import connected_components
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.feature_extraction.text import TfidfVectorizer
 
@@ -18,7 +16,8 @@ MEANING_WEIGHT = 0.7
 DISTANCE_THRESHOLD = 0.62  # lower = smaller, stricter events
 WINDOW_HOURS = 72
 DIFFERENT_PLACE_PENALTY = 0.12
-STORY_SIMILARITY = 0.57  # true links sat above 0.57 and false ones below 0.54 on live news
+STORY_LEAD, STORY_REST = 0.40, 0.30  # how close an event must be to a story's main event, and to the rest on average
+_YEARLESS = r"(?u)\b(?!20\d\d\b)\w\w+\b"  # "in 2027" links everything in January
 
 
 def group_events(texts: list[str], vectors: np.ndarray, times: np.ndarray,
@@ -58,22 +57,44 @@ def lead_article(members: list[int], vectors: np.ndarray) -> int:
     return members[int(np.argmax(block @ block.mean(axis=0)))]
 
 
-def group_stories(centres: np.ndarray, places: list[set], order: list[int]) -> list[list[int]]:
+def story_closeness(centres: np.ndarray, texts: list[str]) -> np.ndarray:
+    """How much two events have in common beyond what any two news stories do.
+
+    The average story is taken out of every event first. Without that, everything that mentions India and the new
+    year looks alike: one live "story" held 68 unrelated articles.
+    """
+    unit = centres / np.maximum(np.linalg.norm(centres, axis=1, keepdims=True), 1e-9)
+    own = unit - unit.mean(axis=0) * len(unit) / (len(unit) + 50)  # a handful of events says little about the average
+    own /= np.maximum(np.linalg.norm(own, axis=1, keepdims=True), 1e-9)
+    try:
+        words = TfidfVectorizer(stop_words="english", sublinear_tf=True, token_pattern=_YEARLESS).fit_transform(texts)
+        shared = (words @ words.T).toarray()
+    except ValueError:  # nothing but stop words
+        shared = np.zeros((len(texts), len(texts)))
+    return 0.5 * (own @ own.T) + 0.5 * shared
+
+
+def group_stories(centres: np.ndarray, texts: list[str], places: list[set], order: list[int]) -> list[list[int]]:
     """Link related events into stories, so one big story takes one slot.
 
-    Events join when they are similar and share a country. Linking to any member, not only to the
-    top one, keeps a story whole when scores shift between refreshes. `order` lists event positions,
-    most important first. Stories and their members come back in that order.
+    An event joins a story when both name the same country and it fits the story's main event and, on average,
+    all of its events. Being close to just one of them is not enough: that is how chains form.
+    `order` lists event positions, most important first. Stories and their members come back in that order.
     """
     if not order:
         return []
-    block = centres[order] / np.maximum(np.linalg.norm(centres[order], axis=1, keepdims=True), 1e-9)
-    similar = block @ block.T >= STORY_SIMILARITY
-    named = sorted(set().union(*(places[i] for i in order)))
-    mentions = np.array([[name in places[i] for name in named] for i in order], dtype=np.float32).reshape(len(order), -1)
-    linked = similar & (mentions @ mentions.T > 0)
-    _, labels = connected_components(csr_matrix(linked), directed=False)
-    stories: dict[int, list[int]] = {}
-    for position, label in zip(order, labels):
-        stories.setdefault(int(label), []).append(position)
-    return list(stories.values())
+    close = story_closeness(centres, texts)
+    stories: list[list[int]] = []
+    for event in order:
+        best, best_fit = None, 0.0
+        for story in stories:
+            if not places[event] & places[story[0]] or close[event, story[0]] < STORY_LEAD:
+                continue
+            rest = close[event, story].mean()
+            if rest >= STORY_REST and close[event, story[0]] + rest > best_fit:
+                best, best_fit = story, close[event, story[0]] + rest
+        if best is None:
+            stories.append([event])
+        else:
+            best.append(event)
+    return stories

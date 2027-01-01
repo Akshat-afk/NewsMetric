@@ -1,9 +1,12 @@
 # NewsMetric
 
-**The ten stories that mattered today, and why.** NewsMetric reads 99 news feeds of 57 outlets around the world, groups reports of the same event, and ranks the events by how much they matter. The bigger the headline, the more important the story.
+**The ten stories that mattered today, and why.** NewsMetric reads 124 news feeds of 79 outlets around the world, in English, Spanish, French and Arabic, groups reports of the same event, and ranks the events by how much they matter. The bigger the headline, the more important the story.
 
 - **For the world**: one ranking, the same for everyone.
 - **For you**: say which topics, interests, teams, people and countries you care about. Each choice reserves places on your page, and some places always go to the biggest stories in the world. Every story says why it is there.
+- **Under-reported**: grave news that three newsrooms or fewer reported, and the parts of the world where we found nobody who did.
+- **It remembers**: come back later and a story tells you what changed, such as "Deaths reported rose from 42 to 65".
+- **It checks itself**: a week later it looks up which of its top stories still mattered, and publishes the result, good or bad.
 - **It learns**: your browser learns from what you open. You can see, delete or switch off what it learned. The shared ranking tries to improve once a day and has to prove it first. Every attempt is public on the site.
 - **Every score is explained**: open a story to see its score, the reason for each part, and every outlet that covered it.
 
@@ -21,7 +24,7 @@ pip install -e .
 newsmetric serve
 ```
 
-Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90 MB language model is downloaded once. After that the news refreshes every 30 minutes.
+Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90 MB language model is downloaded once. Stories in other languages join a few minutes later: their translation models are another 350 MB, also downloaded once. After that the news refreshes every 30 minutes.
 
 | Command | What it does |
 | --- | --- |
@@ -31,12 +34,14 @@ Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90
 | `newsmetric evaluate` | Checks the ranking against labelled events |
 | `newsmetric votes` | Shows what readers voted up and down |
 | `newsmetric history` | Shows every version of the ranking and its test results |
+| `newsmetric track` | Shows how many top stories still mattered a week later. Needs 8 days of running |
 | `newsmetric restore 1` | Goes back to an earlier version. 1 is the ranking before it learned anything |
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `NEWSMETRIC_DB` | `var/newsmetric.db` | Where the SQLite database is kept |
 | `NEWSMETRIC_REFRESH_MINUTES` | `30` | Minutes between refreshes. `0` turns them off |
+| `NEWSMETRIC_LANGUAGES` | `es,fr,ar` | Languages to translate. Leave it empty for English only and no extra download |
 
 Run one `serve` process per database: each process refreshes by itself.
 
@@ -49,14 +54,15 @@ Run one `serve` process per database: each process refreshes by itself.
 
 ## How the ranking works
 
-1. **Fetch** (`feeds.py`): headline, short summary and link only. Full articles are never stored. Outlets are listed in `sources.json`.
-2. **Group** (`events.py`): articles are one event when they share meaning (MiniLM embeddings), words and place within 72 hours. Related events are then folded into one story.
-3. **Score** (`scoring.py`): each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be compared between days.
+1. **Fetch** (`feeds.py`): headline, short summary and link only. Full articles are never stored. Headlines, links and scores are kept for 400 days, without summaries, to check later which stories turned out to matter. Expect the database to grow by roughly 1.5 MB a day for the first ten weeks, and less after that. Outlets are listed in `sources.json`.
+2. **Translate** (`translate.py`): Spanish, French and Arabic headlines are turned into English on your computer with the Opus-MT models. Nothing is sent to a translation service. A translation that changes a number, names a new country or looks unsure is thrown away, and the page marks every headline that was translated.
+3. **Group** (`events.py`): articles are one event when they share meaning (MiniLM embeddings), words and place within 72 hours. Related events are then folded into one story when they fit all of it, not just one part.
+4. **Score** (`scoring.py`): each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be compared between days.
 
 | Part | Weight | Based on |
 | --- | --- | --- |
 | Severity | 28% | Deaths, conflict, emergencies, disruption |
-| Coverage | 25% | Number of different outlets |
+| Coverage | 25% | Number of separate reports. Outlets that print the same text count as one (`copies.py`) |
 | Reach | 22% | Countries involved, global bodies |
 | Lasting effect | 9% | Laws, wars, treaties, time in the news |
 | Rarity | 8% | Firsts and records, or routine |
@@ -65,8 +71,11 @@ Run one `serve` process per database: each process refreshes by itself.
 
 These are starting weights, scaled to add up to 100%. In the world ranking, sport counts for 45%, culture for 50% and crime for 85% of its score.
 
-4. **Score within the topic** (`fields.py`): sport, culture, technology, science and business also get a score on their own scale, such as what is at stake and whether something actually happened.
-5. **Improve** (`learn.py`): once a day the app hides one region's newsrooms and learns to predict what they ran. A new version goes live only if it does better on newer events and still agrees with the rated ones. What readers open can only adjust the order within a topic, never the world ranking.
+5. **Score within the topic** (`fields.py`): sport, culture, technology, science and business also get a score on their own scale, such as what is at stake and whether something actually happened.
+6. **Remember** (`memory.py`): death tolls and new events are saved with the time the app learned them. The toll is the highest figure that two outlets agree on.
+7. **Find blind spots** (`blindspots.py`): at least 10 deaths, or a coup, famine, epidemic or mass abduction in the headline, at least six hours old, with three separate reports or fewer.
+8. **Look back** (`hindsight.py`): a story lasted if two or more outlets still published on it 3 to 7 days later. Days when the app was mostly off are not judged.
+9. **Improve** (`learn.py`): once a day the app hides one region's newsrooms and learns to predict what they ran. A new version goes live only if it does better on newer events and still agrees with the rated ones. After about two weeks of judged days, hindsight becomes the main teacher. What readers open can only adjust the order within a topic, never the world ranking.
 
 **For you** (`static/personal.js`, `static/taste.js`) runs in the browser, so answers are never sent to the server. Places are shared out between your choices in proportion, the way some parliaments share out seats. The seventh story of every ten tries something you have not asked for.
 
@@ -77,13 +86,13 @@ These are starting weights, scaled to add up to 100%. In the world ranking, spor
 | | Pair accuracy | Counting outlets only |
 | --- | --- | --- |
 | Events used for tuning | 0.90 | 0.76 |
-| Held-out events | 0.90 | 0.77 |
+| Held-out events | 0.89 | 0.77 |
 
 Within topics, on 130 other events, it is 0.86 on events used for tuning and 0.73 on held-out events (counting outlets: 0.73 and 0.64).
 
 Read these numbers with care. The ratings were made by an AI from headlines, not by people, they cover one day, and the same author wrote the scoring rules. The held-out events were not used to tune the scores directly, but they also appeared in the live ranking that was looked at while fixing bugs. Replace them with your own: copy `newsmetric/data/reference_events.json`, change the labels and run `newsmetric evaluate --labels yours.json`.
 
-Known limits: English only, rules can misread unusual wording, big but under-reported events can rank too low, and about one story in four may be filed under the wrong topic.
+Known limits: about 1 translated headline in 9 is still misleading, Hindi and Portuguese are not read, rules can misread unusual wording, separate attacks in one war are sometimes mixed, and about one story in four may be filed under the wrong topic.
 
 ## Ranking your own CSV
 

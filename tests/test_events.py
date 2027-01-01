@@ -45,14 +45,28 @@ def test_empty_and_single():
     assert grouped(["Only one story here"]) == [[0]]
 
 
+def stories(headlines, places, order=None):
+    return group_stories(embed(headlines), headlines, places, list(order or range(len(headlines))))
+
+
+CUBA = ["World leaders condemn U.S. strike on Cuba", "US strike on Cuba kills 12, Cuban president says", "Cuba mourns after US strike on Havana"]
+
+
 def test_related_events_fold_under_the_higher_ranked_one():
-    centres = np.array([[1, 0, 0], [0.9, 0.3, 0], [0, 0, 1]], dtype=float)
-    assert group_stories(centres, [{"Cuba"}, {"Cuba"}, {"India"}], [1, 0, 2]) == [[1, 0], [2]]
-    assert group_stories(centres, [{"Cuba"}, {"Peru"}, {"India"}], [0, 1, 2]) == [[0], [1], [2]]
-    assert group_stories(centres, [set()] * 3, []) == []
+    headlines = [*CUBA, "Parliament in Spain passes housing law"]
+    where = [{"Cuba"}] * 3 + [{"Spain"}]
+    assert stories(headlines, where) == [[0, 1, 2], [3]]
+    assert stories(headlines, where, [1, 3, 0, 2]) == [[1, 0, 2], [3]]
 
 
-def test_a_story_stays_whole_whichever_event_ranks_first():
-    centres = np.array([[1, 0], [0.8, 0.6], [0.3, 0.95]], dtype=float)  # 0-1 and 1-2 are close, 0-2 are not
-    for order in ([0, 1, 2], [0, 2, 1], [2, 0, 1]):
-        assert len(group_stories(centres, [{"Cuba"}] * 3, order)) == 1
+def test_events_in_different_countries_are_never_one_story():
+    assert stories(CUBA[:2], [{"Cuba"}, {"Peru"}]) == [[0], [1]]
+    assert stories([], []) == []
+
+
+def test_the_same_country_and_year_do_not_make_a_story():
+    """One live "story" held 68 articles like these, and counted 16 outlets for a cricket schedule."""
+    headlines = ["India cricket team full schedule 2027", "2027: A new road ahead for India's car market",
+                 "India's space start-ups struggle to lift off in 2027", "Real king of 2026: minister hails India's exports",
+                 "From missiles to engines: What India's defence sector achieved in 2026"]
+    assert len(stories(headlines, [{"India"}] * 5)) == 5

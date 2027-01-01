@@ -27,7 +27,7 @@ def test_trim_keeps_the_world_ranking_and_the_best_of_quiet_topics():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
-@pytest.mark.parametrize("name", ["personal", "taste"])
+@pytest.mark.parametrize("name", ["personal", "changes", "taste"])
 def test_browser_side(name):
     run = subprocess.run(["node", "--test", str(Path(__file__).with_name(f"{name}.test.mjs"))],
                          capture_output=True, text=True, timeout=60)
