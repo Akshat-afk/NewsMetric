@@ -140,10 +140,12 @@ newsmetric rank Articles.csv -o ranked.csv
 ## How the ranking works
 
 ```mermaid
-flowchart LR
-  A["124 feeds"] --> B["Translate<br>to English"] --> C["Group reports<br>of one event"] --> D["Score on<br>seven questions"] --> E["Today"]
-  D --> F["For you,<br>in your browser"]
-  D --> G["Look back<br>a week later"] --> H["Improve, only<br>if proven better"] --> D
+flowchart TB
+  A["124 feeds"] --> B["Translate to English"] --> C["Group reports of one event"] --> D["Score on seven questions"]
+  D --> E["Today"]
+  D --> F["For you, in your browser"]
+  D --> G["Look back a week later"]
+  G -- "improve, only if proven better" --> D
 ```
 
 Each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be compared between days.
