@@ -37,9 +37,11 @@ if (native) document.documentElement.classList.add("native");
 const GLOW = 64; // the planet's glow runs on behind the first story (4rem in style.css)
 const globe = new Globe($("globe"), {
   // Beside the stories the planet rises from below the window; on a phone, and for choosing a country, all of it is there.
-  fit: (w, h) => (wide.matches ? { x: w * 0.415, y: h * 0.74, r: Math.min(w * 0.42, h * 0.43) }
-    : w >= 640 ? { x: w * 0.73, y: (h - GLOW) * 0.54, r: Math.min(w * 0.24, (h - GLOW) * 0.4) } : below(w, h - GLOW)),
+  // From close by it fills the room between the words above it and the stories.
+  fit: (w, h, dive = 0) => (wide.matches ? { x: w * 0.415, y: h * 0.74, r: Math.min(w * 0.42, h * 0.43), to: { x: w * 0.42, y: h * 0.58 }, fade: { top: under + (title - under) * dive, right: w * 0.24 } }
+    : { ...(w >= 640 ? { x: w * 0.73, y: (h - GLOW) * 0.54, r: Math.min(w * 0.24, (h - GLOW) * 0.4) } : below(w, h - GLOW)), to: { x: w / 2, y: (title + h - GLOW) / 2 + 8 }, fade: { top: under + (title - under) * dive, bottom: GLOW + 40 } }),
   tilt: -10,
+  onzoom: (zoom, most, dive) => { $("app").toggleAttribute("data-near", dive > 0.05); $("closer").disabled = zoom >= most; $("further").disabled = zoom <= 1; },
   onpick: (name) => { tick(); go(`#explore/${encodeURIComponent(name)}`); },
 });
 
@@ -118,14 +120,19 @@ function open(next, part) {
     scrollTo(0, same ? Math.min(scrollY, scrolls.get(`${next}-top`) ?? 0) : LISTS.includes(next) ? scrolls.get(next) ?? 0 : 0);
     if (!first) (PAGES.includes(next) ? $(next).querySelector("h1") : $("day")).focus({ preventScroll: true });
   };
-  if (screen && document.startViewTransition && !calm.matches) document.startViewTransition(draw);
+  if (screen && next !== screen && document.startViewTransition && !calm.matches) document.startViewTransition(draw);
   else draw();
 }
 
 /* ---------- The words above the planet */
 
 let under = 160; // where those words end
-const measure = () => { under = $("lede").getBoundingClientRect().bottom - $("globe").getBoundingClientRect().top; };
+let title = 120;
+const measure = () => {
+  const { top } = $("globe").getBoundingClientRect();
+  under = $("lede").getBoundingClientRect().bottom - top;
+  title = $("day").getBoundingClientRect().bottom - top;
+};
 
 /** On a phone the planet takes the room the words leave it. */
 function below(w, h) {
@@ -217,7 +224,7 @@ function drawList(part = place) {
 
   if (screen === "explore") {
     intro(part || "Explore",
-      part ? "Everything we have from here today." : "Turn the planet and tap a country.");
+      part ? (digest.stories.some((s) => s.countries.includes(part)) ? "Everything we have from here today." : "A quiet day here, as far as we can see.") : "Turn the planet, zoom in and tap a country.");
     drawExplore(globe, part);
     return;
   }
@@ -363,6 +370,8 @@ for (const id of ["story", "briefing"]) {
 wireBriefing(() => back());
 wireSheet(() => back());
 wireExplore(globe, go);
+$("closer").onclick = () => { tick(); globe.step(1.7); };
+$("further").onclick = () => { tick(); globe.step(1 / 1.7); };
 wireSettings(load);
 wireSetup({
   onSave(profile) {

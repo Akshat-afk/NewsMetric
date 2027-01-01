@@ -77,12 +77,22 @@ h1:focus, h2:focus, #stories:focus { outline: none; }
 .stage-text { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; padding: calc(var(--top) + .25rem) 1.25rem 0; pointer-events: none; }
 .stage-text > * { pointer-events: auto; max-width: 30rem; }
 #day { font-size: clamp(2rem, 8.6vw, 2.75rem); line-height: 1; font-weight: 800; font-stretch: 88%; letter-spacing: -.025em; }
-#lede { margin-top: .6rem; color: var(--soft); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+#lede { margin-top: .6rem; color: var(--soft); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; transition: opacity .25s; }
+[data-near] #lede { opacity: 0; } /* the planet needs its place */
 .stage .stage-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-bottom: 1.25rem; z-index: 2; pointer-events: none; } /* the planet beside the button can be turned */
 .stage-actions > * { pointer-events: auto; }
 .stage-actions .button { min-height: 3.1rem; padding-inline: 1.35rem; }
 .stage-actions .button:not(.primary) { background: color-mix(in srgb, var(--lifted) 88%, transparent); }
 .caption { display: none; }
+/* A plus and a minus in the corners the round planet leaves free */
+.zoom { position: absolute; z-index: 1; inset: auto 1.25rem .25rem; display: none; justify-content: space-between; pointer-events: none; }
+.app[data-screen=explore] .zoom { display: flex; }
+.zoom .round { pointer-events: auto; background: var(--lifted); }
+.zoom .round:hover { background: color-mix(in srgb, var(--lifted), var(--ink) 12%); }
+.zoom .round:disabled { color: color-mix(in srgb, var(--soft), var(--lifted) 55%); cursor: default; }
+.zoom .round:disabled:hover { background: var(--lifted); }
+.zoom .round:disabled:active { scale: none; }
+@media (min-width: 40rem) { .zoom { left: auto; flex-direction: column-reverse; gap: .5rem; } }
 
 /* ---------- Stories. The headline is the measurement: --size runs from 0 to 1 with the score. */
 #reading { position: relative; z-index: 1; padding: 0 max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left)); }
@@ -304,6 +314,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 2.5rem; back
   #day { font-size: clamp(2.75rem, 4.4vw, 4rem); }
   #lede { font-size: 1.125rem; max-width: 27rem; }
   .stage .stage-actions { margin-top: 1.25rem; }
+  .zoom, .app[data-screen=explore] .zoom { display: flex; inset: auto .5rem 1.75rem auto; }
   .caption { position: absolute; z-index: 1; left: 2rem; bottom: 1.75rem; display: grid; padding: .75rem 1.25rem .8rem; border-radius: 1.25rem; background: color-mix(in srgb, var(--raised) 88%, transparent); text-decoration: none; }
   .caption b { font-size: 1.5rem; line-height: 1.1; font-weight: 800; font-stretch: 88%; letter-spacing: -.02em; }
   .caption span { color: var(--soft); }

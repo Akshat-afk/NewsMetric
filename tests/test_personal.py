@@ -9,7 +9,8 @@ import pytest
 
 from newsmetric import web
 from newsmetric.pipeline import EXTRA_PER_COUNTRY, EXTRA_PER_TOPIC, MAX_STORIES, trim
-from newsmetric.places import COUNTRY_NAMES
+from newsmetric.places import COUNTRY_NAMES, countries_in
+from newsmetric.translate import _invented_place
 
 
 def story(name, topic, country, score, field=None, interests=()):
@@ -37,6 +38,49 @@ def test_browser_side(name):
     assert run.returncode == 0, run.stdout + run.stderr
 
 
-def test_every_country_the_ranking_knows_is_on_the_globe():
+def test_the_globe_and_the_ranking_know_the_same_places():
+    """A place on the globe that the ranking does not know cannot be tapped, as happened with Greenland."""
     world = json.loads((web.STATIC / "world.json").read_text())
-    assert set(COUNTRY_NAMES) <= {name for name, _, _ in world}
+    assert {name for name, _, _ in world if name} == set(COUNTRY_NAMES)
+    assert sum(not name for name, _, _ in world) == 2  # two groups of islands without inhabitants
+
+
+def _inside(x, y, ring):
+    points = list(zip(ring[::2], ring[1::2]))
+    return sum((b > y) != (d > y) and x < (c - a) * (y - b) / (d - b) + a for (a, b), (c, d) in zip(points, points[1:] + points[:1])) % 2 == 1
+
+
+def test_the_middle_of_a_country_lies_in_that_country():
+    """The globe turns to that point and rings it. Vietnam's used to lie in Laos."""
+    world = json.loads((web.STATIC / "world.json").read_text())
+    wrong = [name for name, (x, y), rings in world if name not in ("", "Antarctica", "Fiji") and rings and not any(_inside(x * 10, y * 10, r) for r in rings)]
+    assert wrong == []
+
+
+@pytest.mark.parametrize("headline, place", [
+    ("Greenlanders vote in early election", "Greenland"), ("Nuuk rejects offer", "Greenland"), ("Cypriot leaders meet", "Cyprus"),
+    ("Puerto Ricans lose power", "Puerto Rico"), ("Polisario says talks failed", "Western Sahara"), ("Antarctic ice at record low", "Antarctica"),
+    ("Falklands oil field approved", "Falkland Islands"), ("Danish minister resigns", "Denmark"),
+    ("Maltese voters decide", "Malta"), ("St Lucia braces for storm", "Saint Lucia"), ("Dominica rebuilds", "Dominica"), ("Dominican Republic closes border", "Dominican Republic"),
+    ("Mauritians vote", "Mauritius"), ("Grenadines hit by hurricane", "Saint Vincent and the Grenadines")])
+def test_small_places_are_recognised(headline, place):
+    assert countries_in(headline) == {place}
+
+
+def test_a_translated_story_about_greenland_is_kept():
+    assert not _invented_place("Le Groenland vote", "Greenland votes")
+    assert _invented_place("La Norvège vote", "Greenland votes")
+
+
+def test_the_globe_has_a_south_pole():
+    world = json.loads((web.STATIC / "world.json").read_text())
+    coasts = [ring for _, _, rings in world for ring in rings if max(ring[1::2]) < -600]
+    # The mainland goes all the way round. Its islands alone would leave an empty sea at the pole.
+    assert any(max(ring[::2]) - min(ring[::2]) > 3400 for ring in coasts)
+
+
+def test_the_detailed_coasts_belong_to_countries_on_the_globe():
+    names = {name for name, _, _ in json.loads((web.STATIC / "world.json").read_text())}
+    coasts = json.loads((web.STATIC / "coasts.json").read_text())
+    assert {name for name, _ in coasts} == names - {"", "Antarctica", "Tuvalu"}  # these three keep their simple shape
+    assert all(len(ring) >= 6 for _, rings in coasts for ring in rings)  # the tiniest have none and are drawn as a dot

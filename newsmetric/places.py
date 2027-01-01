@@ -18,7 +18,7 @@ _COUNTRIES = {
     "Czechia": r"Czech(?:ia)?", "Romania": r"Romanians?|Romania", "Bulgaria": r"Bulgarians?|Bulgaria",
     "Greece": r"Greece|Greek|Athens", "Serbia": r"Serbians?|Serbia", "Kosovo": r"Kosovo", "Croatia": r"Croatians?|Croatia",
     "Sweden": r"Sweden|Swedish", "Norway": r"Norway|Norwegian", "Finland": r"Finland|Finnish",
-    "Denmark": r"Denmark|Danish|Greenland", "Ireland": r"Ireland|Irish", "Iceland": r"Iceland",
+    "Denmark": r"Denmark|Danish", "Greenland": r"Greenland(?:ic|ers?)?|Nuuk", "Ireland": r"Ireland|Irish", "Iceland": r"Iceland",
     "Turkey": r"T[uü]rkiye|Turkey|Turkish|Ankara|Istanbul", "Georgia": r"Tbilisi|Georgians",
     "Armenia": r"Armenians?|Armenia", "Azerbaijan": r"Azerbaijan", "Kazakhstan": r"Kazakhstan",
     "Israel": r"Israelis?|Israel|Netanyahu|Jerusalem|IDF", "Palestinian territories": r"Palestin(?:e|ians?)|Gaza|West Bank|Hamas",
@@ -59,6 +59,17 @@ _COUNTRIES = {
     "Lithuania": r"Lithuanians?|Lithuania", "Latvia": r"Latvians?|Latvia", "Estonia": r"Estonians?|Estonia", "Mongolia": r"Mongolians?|Mongolia",
     "Laos": r"Laos|Laotians?", "Maldives": r"Maldiv(?:es|ians?)", "Bhutan": r"Bhutan(?:ese)?", "Uzbekistan": r"Uzbek(?:istan|s)?", "Kyrgyzstan": r"Kyrgyz(?:stan)?",
     "Tajikistan": r"Tajik(?:istan|s)?", "Turkmenistan": r"Turkmen(?:istan)?", "Fiji": r"Fiji(?:ans?)?",
+    "Cyprus": r"Cyprus|Cypriots?|Nicosia", "Belize": r"Belize(?:ans?)?", "Suriname": r"Surinam(?:e|ese)?", "Puerto Rico": r"Puerto Ric(?:o|ans?)",
+    "Brunei": r"Brunei(?:ans?)?", "Timor-Leste": r"Timor-Leste|East Timor(?:ese)?", "Solomon Islands": r"Solomon Island(?:s|ers?)|Honiara",
+    "New Caledonia": r"New Caledonia(?:ns?)?|Nouméa|Kanaks?", "Falkland Islands": r"Falklands?|Falkland Islanders?|Malvinas",
+    "Western Sahara": r"Western Sahara|Sahrawis?|Polisario", "Antarctica": r"Antarctica?",
+    "Luxembourg": r"Luxembourg(?:ers?|ish)?", "Malta": r"Malta|Maltese|Valletta", "Monaco": r"Monaco|Mon[eé]gasques?", "Andorra": r"Andorrans?|Andorra",
+    "Liechtenstein": r"Liechtenstein", "San Marino": r"San Marino", "Vatican City": r"Vatican|Holy See",
+    "Mauritius": r"Mauritius|Mauritians?", "Seychelles": r"Seychelles|Seychellois", "Cape Verde": r"Cape Verde(?:ans?)?|Cabo Verde", "Sao Tome and Principe": r"S[aã]o Tom[eé]",
+    "Bahamas": r"Bahamas|Bahamians?|Nassau(?! County)", "Barbados": r"Barbados|Barbadians?", "Grenada": r"Grenada|Grenadians?", "Saint Lucia": r"(?:Saint|St\.?) Lucians?|(?:Saint|St\.?) Lucia",
+    "Saint Vincent and the Grenadines": r"Grenadines|Vincentians?", "Saint Kitts and Nevis": r"(?:Saint|St\.?) Kitts", "Antigua and Barbuda": r"Antigua(?:ns?)?(?! Guatemala)|Barbuda", "Dominica": r"Dominica",
+    "Vanuatu": r"Vanuatu", "Samoa": r"(?<!American )Samoa(?:ns?)?", "Tonga": r"Tongans?|Tonga", "Palau": r"Palau(?:ans?)?", "Micronesia": r"Micronesians?|Micronesia",
+    "Marshall Islands": r"Marshall Islands|Marshallese", "Kiribati": r"Kiribati", "Nauru": r"Nauru(?:ans?)?", "Tuvalu": r"Tuvalu(?:ans?)?",
 }
 _COUNTRY_RE = {name: re.compile(rf"(?<![\w.])(?:{pattern})(?!\w)") for name, pattern in _COUNTRIES.items()}
 

@@ -71,7 +71,7 @@ function addWord() {
 }
 
 function drawPlaces() {
-  $("q-home").replaceChildren(...options("Choose a country", places()));
+  $("q-home").replaceChildren(...options("Choose a country", places().filter((name) => name !== "Antarctica")));
   $("q-home").value = draft.home;
   const free = places().filter((name) => name !== draft.home && !draft.follow.includes(name));
   $("q-follow").replaceChildren(...options("Add a country", free));

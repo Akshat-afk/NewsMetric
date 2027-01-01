@@ -57,8 +57,9 @@ export function drawExplore(globe, place = query.place) {
   $("more").onclick = () => { const first = shown; shown += MANY; again(); $("stories").children[first]?.querySelector("a")?.focus({ preventScroll: true }); };
   $("message").hidden = found.length > 0;
   if (!found.length) {
-    $("message").replaceChildren(el("h2", {}, missed ? "Nothing found right now" : "No story fits"), el("p", {}, missed ? "Every grave story we know of was widely reported, or we could not check it well enough to say."
-      : query.text ? `Nothing in today’s ${digest.stories.length} stories matches “${query.text}”${query.topic || query.place ? " with these filters" : ""}.` : "No stories here today."),
+    const quiet = query.place && !query.text && !query.topic;
+    $("message").replaceChildren(el("h2", {}, missed ? "Nothing found right now" : quiet ? `No news about ${query.place} today` : "No story fits"), el("p", {}, missed ? "Every grave story we know of was widely reported, or we could not check it well enough to say."
+      : query.text ? `Nothing in today’s ${digest.stories.length} stories matches “${query.text}”${query.topic || query.place ? " with these filters" : ""}.` : quiet ? `None of the ${digest.stories.length} stories we have right now is about it. Turn the planet to try another place.` : "No stories here today."),
     el("button", { type: "button", className: "button", onclick: () => { query.text = ""; query.topic = ""; $("search").value = ""; if (query.place) goTo(""); else again(); } }, "Show all stories"));
   }
   const top = query.place ? found.find((s) => s.countries[0] === query.place) : null;

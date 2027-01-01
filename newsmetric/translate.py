@@ -51,10 +51,15 @@ _PLACES = {
     "DR Congo": "congo|rdc|kinsh|كونغو", "Senegal": "s[eé]n[eé]gal|dakar|سنغال", "Mali": "mali|bamako|مالي", "Nigeria": "nig[eé]ri|نيجيري", "Morocco": "marr?[ou]|maroc|مغرب", "Algeria": "arg[eé]l|alg[eé]r|جزائر",
     "Tunisia": "t[uú]n[ei]|تونس", "Libya": "lib[iy]|ليبي|طرابلس", "Japan": "jap[oó]n|tok|يابان|طوكيو", "South Korea": "core|coré|seúl|séoul|كوري|سيول", "North Korea": "core|coré|kim|كوري|كيم", "Australia": "austral|أسترال|سيدني",
     "Ivory Coast": "ivoir|marfil|abidjan|ساحل العاج|كوت ديفوار", "Switzerland": "sui[sz]|سويسر", "Netherlands": "pa[ií]ses bajos|holand|pays-bas|holland|néerl|هولند", "Hungary": "h[uo]ngr|المجر",
-    "Greece": "grec|grèc|grieg|يونان", "Sweden": "suec|suèd|suéd|السويد", "Norway": "norue|norv|النرويج", "Denmark": "dinam|danem|dano|groenl|الدنمارك|غرينلاند", "Czechia": "chec|tch[eè]|التشيك",
+    "Greece": "grec|grèc|grieg|يونان", "Sweden": "suec|suèd|suéd|السويد", "Norway": "norue|norv|النرويج", "Denmark": "dinam|danem|dano|الدنمارك", "Greenland": "groenl|nuuk|غرينلاند|جرينلاند", "Czechia": "chec|tch[eè]|التشيك",
     "Thailand": "tail|thaï|تايلاند", "Philippines": "filip|phili|الفلبين", "Myanmar": "birman|myan|ميانمار", "New Zealand": "nueva zel|nouvelle[- ]zél|neoz|نيوزيلند", "Qatar": "[qc]at[aá]r|doha|قطر|الدوحة",
     "United Arab Emirates": "[eé]mirat|dub[aá]|uae|eau\\b|الإمارات|دبي", "Kuwait": "k[uo][wv]|koweï|الكويت", "Chad": "cha[dt]|tchad|تشاد", "Cameroon": "cam[eé]r|الكاميرون", "Central African Republic": "centr[eoa]|bangui|أفريقيا الوسطى",
     "Dominican Republic": "dominic|الدومينيك", "El Salvador": "salvad|bukele|السلفادور", "Republic of the Congo": "congo|brazza|كونغو", "Equatorial Guinea": "guin", "Papua New Guinea": "pap[uú]",
+    "Cyprus": "chipr|chypr|nicosi|قبرص", "Belize": "bel[ií][cz]|بليز", "Suriname": "surinam|سورينام", "Puerto Rico": "puerto ric|puertorr|porto[- ]?ric|بورتوريكو|بورتو ريكو",
+    "Brunei": "brun[eé]i|بروناي", "Timor-Leste": "timor|تيمور", "Solomon Islands": "salom[oó]n|سليمان", "New Caledonia": "caledoni|calédoni|kanak|كاليدونيا",
+    "Cape Verde": "cabo verde|cap[- ]vert|الرأس الأخضر", "Vatican City": "vatican|santa sede|saint[- ]si[eè]ge|فاتيكان", "San Marino": "san marin|saint[- ]marin|سان مارينو", "Sao Tome and Principe": "tom[eé]|ساو تومي",
+    "Grenada": "gr[ae]nad|غرينادا", "Saint Lucia": "luc[ií]|لوسيا", "Saint Vincent and the Grenadines": "vicente|vincent|سانت فنسنت", "Saint Kitts and Nevis": "crist[oó]bal|christophe|kitts|كيتس", "Mauritius": "mauric|موريشيوس",
+    "Falkland Islands": "malvin|malouin|falkland|فوكلاند|مالفيناس", "Western Sahara": "sahara|saharau|sahraoui|polisario|الصحراء|البوليساريو", "Antarctica": "ant[aá]rt|antarct|القطب الجنوبي|أنتاركتيكا",
 }
 _PLACES = {country: re.compile(pattern, re.I) for country, pattern in _PLACES.items()}
 _LARGE = re.compile(r"millon|million|milliard|billion|مليار|مليون|mil millones", re.I)

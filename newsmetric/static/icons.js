@@ -11,6 +11,8 @@ const SHAPES = {
   share: "M12 15V4M8 7.500 12 3.700l4 3.800M6.500 11H5v9h14v-9h-1.500",
   out: "M9 5.500H5v13.500h13.500v-4M13 4.500h6.500V11M19 5l-8 8",
   play: "M8 5.200v13.600L18.800 12Z",
+  closer: "M12 5.500v13M5.500 12h13",
+  further: "M5.500 12h13",
   check: "M5 12.500 10 17.500 19.500 7",
 };
 const SVG = "http://www.w3.org/2000/svg";
