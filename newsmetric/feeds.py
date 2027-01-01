@@ -19,7 +19,7 @@ from .text import clean_text, shorten
 
 log = logging.getLogger(__name__)
 
-USER_AGENT = "Mozilla/5.0 (compatible; NewsMetric/0.1; RSS reader)"
+USER_AGENT = "Mozilla/5.0 (compatible; NewsMetric/1.1; RSS reader)"
 MAX_TRANSLATED = 40  # newest items taken from each feed in another language
 MAX_BYTES = 8_000_000
 MAX_AGE_HOURS = 72

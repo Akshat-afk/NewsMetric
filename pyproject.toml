@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "newsmetric"
-version = "0.1.0"
+version = "1.1.0"
 description = "Ranks the day's news events by how much they matter, and shows why"
 requires-python = ">=3.10"
 dependencies = [
