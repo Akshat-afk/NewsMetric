@@ -135,7 +135,10 @@ newsmetric rank Articles.csv -o ranked.csv
 ## On your phone
 
 - **From the browser**: open the site and choose "Add to Home Screen" (iPhone) or "Install" (Android). It then opens like an app and shows the last news without a connection. Browsers allow this only over HTTPS or on `localhost`.
-- **As a real app** for iPhone and Android: you build it yourself and connect it to your own server. See [the phone app](docs/APP.md).
+- **As an Android app**: download the `.apk` from [the latest release](https://github.com/Akshat-afk/NewsMetric/releases/latest), open it on your phone and allow the installation. Needs Android 7 or newer.
+- **As an iPhone app**: the same page has an `.ipa` for iOS 15 or newer. It is not signed, so it only installs after you sign it with your own Apple account. On a Mac you can also [build it in Xcode](docs/APP.md), which signs it once you choose your account there.
+
+Both apps get the news from your own server. Start it with `newsmetric serve --host 0.0.0.0`, so that phones on your network can reach it, and enter your computer's address in the app, such as `192.168.1.5:8000`. To build the apps yourself, see [the phone app](docs/APP.md).
 
 ## How the ranking works
 
