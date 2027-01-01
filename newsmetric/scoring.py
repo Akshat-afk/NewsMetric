@@ -1,0 +1,233 @@
+"""Score an event on the project's six-part rubric (testing/image.png), each part 0 to 3.
+
+Every part has a fixed scale, so a score means the same thing today and tomorrow, and every
+part says in words what it was based on. The earlier version rescaled each batch and could
+not be compared between days.
+"""
+
+import math
+import re
+from dataclasses import dataclass
+
+from .places import GLOBAL_RE, countries_in
+
+WEIGHTS = {"severity": 0.28, "scope": 0.22, "coverage": 0.25, "novelty": 0.08, "persistence": 0.09, "cascading": 0.08}
+NAMES = {"severity": "Severity", "scope": "Reach", "coverage": "Coverage", "novelty": "Rarity",
+         "persistence": "Lasting effect", "cascading": "Knock-on effects"}
+
+# "Important to the world" is not the same as "popular", so these topics count for less.
+TOPIC_FACTOR = {"sport": 0.45, "culture": 0.5, "crime": 0.85}
+
+_UNITS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty".split())}
+_VAGUE = {"dozens": 24, "scores": 40, "hundreds": 200, "thousands": 2000}  # read cautiously
+_NUM = r"(?P<n>(?:two|three|four|five|six) dozen|\d{1,3}(?:,\d{3})+|\d{1,6}|" + "|".join([*list(_UNITS)[1:], *_VAGUE]) + r")"
+_DEAD = r"(?:dead|killed|dies?|died|deaths|bodies|drown(?:ed)?|martyred|lives|fatalities|people dead)"
+_QUALIFIER = r"(?:(?:at least|more than|over|about|around|nearly|up to|as many as|some|another)\s+)?"
+_TOLL = [
+    # "23 people killed", "30 dead", "nine civilians were killed"
+    re.compile(rf"\b{_NUM}(?!\s*(?:%|per cent|percent|years?|yrs?|days?|months?|hours?|-year|million|billion|crore|lakh))"
+               rf"(?:[\s-]+(?!(?:injured|wounded|after|when|where|who|as|in|and|but|while|missing|hurt|arrested|year)\b)[a-z'’-]+){{0,3}}?\s+"
+               rf"(?:(?:have|has|had|were|was|are|feared|reported|been)\s+){{0,3}}{_DEAD}\b", re.I),
+    # "kills at least 23", "killing 9", "claims 12 lives"
+    re.compile(rf"\b(?:kill(?:s|ed|ing)?|death toll[a-z ]{{0,25}}?|leav(?:es|ing))\s+{_QUALIFIER}{_NUM}"
+               rf"(?!\s*(?:%|per cent|percent|years?|days?|months?|hours?|million|billion|crore|lakh|injured|wounded|missing|hurt|homeless|attacks?))\b", re.I),
+    re.compile(rf"\bclaim(?:s|ed|ing)\s+{_QUALIFIER}{_NUM}\s+lives\b", re.I),
+]
+_PAST = re.compile(r"\b(?:since|anniversary|years? ago|a year on|one year on|(?:last|past|previous) year|each year|every year|annual(?:ly)?|(?:in|over) (?:the (?:last|past) )?\d+ years|in (?:19|20)\d\d|history|archives?|"
+                   r"memorials?|mourners|bereaved|remember(?:s|ed|ing)?|commemorat\w+|retrial)\b", re.I)
+_DEATH_WORD = re.compile(r"\b(?:killed|kills|killing|dead|deadly|deaths?|fatal(?:ly)?|dies|died|murder(?:ed)?|massacre)\b", re.I)
+
+_CONFLICT = re.compile(r"\b(?:(?<!cold )(?<!trade )(?<!tariff )(?<!price )(?<!culture )(?<!star )wars?|air ?strikes?|(?:strikes?|attacks?) on|invasion|invade[sd]?|missiles?|nuclear|coup|genocide|"
+                       r"terror(?:ist)? attack|hijack\w*|militants?|bombing|martial law|massacre|drone (?:attacks?|strikes?))\b", re.I)
+_EMERGENCY = re.compile(r"\b(?:famine|state of emergency|declares? (?:state of )?emergency|epidemic|pandemic|outbreak|earthquake|"
+                        r"tsunami|avalanche|landslides?|mudslides?|tornado|cyclone|hurricane|typhoon)\b", re.I)
+_DISRUPTIVE = re.compile(r"\b(?:tariffs?|sanctions?|bans?|banned|banning|evacuat\w+|floods?|storms?|tornado|wildfires?|outage|"
+                         r"cyber ?attacks?|hack(?:s|ed)?|data breach|layoffs?|recession|crisis|shutdown|protests?|ceasefire|"
+                         r"clashes|curfew|blackouts?|shortages?|collapse[sd]?|hostages?|refugees?|attack(?:s|ed)?|truce|"
+                         r"emergency|threat(?:s|ens?)?|plunge[sd]?|crash(?:es|ed)?|blasts?|explosion|trapped|rescue (?:teams?|ops|operations?)|stranded|buri(?:es|ed)|derail\w*|capsiz\w+)\b", re.I)
+_NATIONAL = re.compile(r"\b(?:parliament|president(?:ial)?|prime minister|chancellor|supreme court|congress|senate|nationwide|"
+                       r"national|country's|federal|central bank|cabinet|general election|PM|Lok Sabha|minister)\b", re.I)
+_RARE = re.compile(r"\b(?:unprecedented|first time|first[- ]ever|historic|landmark|groundbreaking|record[- ](?:high|low|breaking)|"
+                   r"breaks? records?|(?:worst|biggest|largest|deadliest|warmest|hottest|highest|lowest)\b.{0,30}\b(?:in|since|ever|on record)|"
+                   r"never before|coup|assassinat\w+|ousted|abdicat\w+|declares? war|invasion|invades?|emergency meeting)\b", re.I)
+_ROUTINE = re.compile(r"\b(?:annual|anniversary|weekly|daily|every year|new year(?:'s|’s)?|schedule|preview|year in review|"
+                      r"explained|explainer|what to know|what are the|why |how |who am i|things to|recap|best of|timetable|inaugurat\w+)\b", re.I)
+_LONG = re.compile(r"\b(?:(?:for|until|till|through)[a-z ]{0,20}(?:\d+ years|20[3-9]\d)|permanent(?:ly)?|generations?|constitution(?:al)?|treaty|"
+                   r"climate change|wars?|legislation|new law|signs? (?:bill|law|order)|signs? .{0,40}\b(?:bill|law|order|act|ban)\b|"
+                   r"act gets|annex\w*|independence)\b", re.I)
+_MEDIUM = re.compile(r"\b(?:months?|weeks?|ongoing|continu(?:es|ing)|tariffs?|sanctions?|ceasefire|truce|ban(?:s|ned)?|reform|deal|"
+                     r"escalat\w+|election|ruling|crisis|outbreak)\b", re.I)
+_SECTORS = {
+    "the economy": r"econom(?:y|ic)|markets?|stocks?|trade|tariffs?|inflation|jobs|investors?|recession|exports?|imports?",
+    "energy": r"oil|gas|energy|power grid|fuel|electricity|opec",
+    "security": r"military|army|troops|missiles?|war|strikes? on|defen[cs]e|militants?|terror\w*|nuclear|security",
+    "diplomacy": r"sanctions?|diplomat\w*|foreign minister|treaty|united nations|u\.?n\.?|nato|allies|ambassador|negotiat\w+",
+    "health": r"health|hospitals?|disease|virus|outbreak|cholera|vaccines?|medical",
+    "migration": r"refugees?|migrants?|displaced|asylum|stranded|fled|flee(?:ing)?",
+    "food and water": r"food|famine|crops?|farm\w*|drought|water supply",
+    "transport": r"flights?|airports?|airlines?|railways?|shipping|ports?|highways?|roads? closed",
+    "climate": r"climate|emissions|warming|el ni[nñ]o|record (?:heat|temperature)",
+    "law and rights": r"court|law|legislation|rights|constitution\w*|ban(?:s|ned)?",
+}
+_SECTORS = {name: re.compile(rf"\b(?:{pattern})\b", re.I) for name, pattern in _SECTORS.items()}
+
+
+@dataclass
+class Score:
+    total: float           # 0 to 100
+    parts: dict            # part -> 0..3
+    reasons: dict          # part -> plain sentence
+    countries: list
+
+
+def contributions(parts: dict, topic: str) -> dict:
+    """Points each part adds to the total. They sum to it, so the page can draw the score honestly."""
+    weights = {k: WEIGHTS[k] for k in parts}
+    factor = TOPIC_FACTOR.get(topic, 1.0) * 100 / (3 * sum(weights.values()))
+    return {k: round(weights[k] * parts[k] * factor, 1) for k in parts}
+
+
+def _number(text: str) -> int:
+    word = text.lower()
+    if word.endswith(" dozen"):
+        return 12 * _UNITS[word.split()[0]]
+    return _UNITS.get(word) or _VAGUE.get(word) or int(word.replace(",", ""))
+
+
+def death_toll(text: str) -> tuple[int, str]:
+    """Largest number of deaths the text ties to this event, with words for it. (0, "") if none.
+
+    Only numbers next to a word for death count. The old score used the largest number
+    anywhere, so years, cricket totals and ID strings all looked like disasters.
+    """
+    found = (0, "")
+    for sentence in re.split(r"(?<=[.!?;])\s+", text):
+        if _PAST.search(sentence):
+            continue
+        for pattern in _TOLL:
+            for match in pattern.finditer(sentence):
+                raw = match.group("n")
+                value = _number(raw)
+                if re.fullmatch(r"(?:19|20)\d\d", raw):  # a year
+                    continue
+                words = (f"{raw.capitalize()} of deaths reported" if raw.lower() in _VAGUE
+                         else f"{_plural(value, 'death')} reported")
+                found = max(found, (value, words), key=lambda pair: pair[0])
+    return found
+
+
+def headline_strength(title: str) -> int:
+    """2 when the headline itself gives a death toll, 1 when it names the conflict or emergency, else 0."""
+    if death_toll(title)[0]:
+        return 2
+    return int(bool(_CONFLICT.search(title) or _EMERGENCY.search(title)))
+
+
+def _common(pattern, texts, share=0.34) -> bool:
+    """True when the pattern appears in at least a third of the event's articles."""
+    return sum(bool(pattern.search(t)) for t in texts) >= max(1, share * len(texts))
+
+
+def _plural(count, word):
+    return f"{count:,} {word}" + ("" if count == 1 else "s")
+
+
+def score_event(articles: list, topic: str, has_outlets: bool = True, story_outlets: set | None = None) -> Score:
+    """`story_outlets` adds the outlets that covered related events of the same story. `articles` need title, summary, outlet, region and published. Set has_outlets=False for
+    data with no publisher column: coverage is then left out instead of guessed."""
+    titles = [a.title for a in articles]
+    texts = [f"{a.title}. {a.summary}" for a in articles]
+    everything = " ".join(texts)
+    past = _common(_PAST, titles, 0.5)
+    parts, reasons = {}, {}
+
+    # Severity
+    tolls = sorted((t for t in map(death_toll, texts) if t[0]), reverse=True) if not past else []
+    # one odd figure cannot decide a widely covered event
+    toll = (tolls[1] if len(articles) >= 5 and len(tolls) >= 3 else tolls[0]) if tolls else (0, "")
+    soft = topic in ("sport", "culture")
+    if toll[0] and not soft:
+        value, why = min(3.0, 1.3 + 0.85 * math.log10(toll[0])), toll[1]
+    elif not soft and not past and _common(_DEATH_WORD, texts):
+        value, why = 1.3, "Loss of life reported"
+    else:
+        value, why = 0.0, "Looks back at an earlier event" if past else "No deaths or major disruption reported"
+    if not soft:
+        if _common(_CONFLICT, titles) and not past:
+            floor, label = 2.0, "Involves armed conflict or a serious threat of it"
+        elif _common(_EMERGENCY, titles) and not past:
+            floor, label = 2.0, "A major emergency"
+        elif not past and (_common(_DISRUPTIVE, texts) or _common(_CONFLICT, texts) or _common(_EMERGENCY, texts)):
+            floor, label = 1.2, "Causes disruption beyond those directly involved"
+        else:
+            floor, label = 0.0, ""
+        if floor > value:
+            value, why = floor, label
+        elif floor == 2.0:
+            value = min(3.0, value + 0.4)
+    parts["severity"], reasons["severity"] = value, why
+
+    # Scope
+    per_text = [countries_in(t) for t in texts]
+    need = max(1, 0.25 * len(texts))
+    places = {c for found in per_text for c in found if sum(c in f for f in per_text) >= need}
+    places = sorted(places, key=lambda c: -sum(c in f for f in per_text))
+    regions = {a.region for a in articles if a.region}
+    value = {0: 0.4, 1: 0.9, 2: 1.8}.get(len(places), 2.2)
+    if len(places) <= 1 and _common(_NATIONAL, texts, 0.5):
+        value = max(value, 1.5)
+    if _common(GLOBAL_RE, texts, 0.3):
+        value += 0.5
+    if has_outlets and len(regions) >= 3:
+        value += 0.4
+    parts["scope"] = min(3.0, value)
+    if len(places) >= 2:
+        others = len(places) - 2
+        reasons["scope"] = f"Involves {' and '.join(places)}" if not others else (
+            f"Involves {places[0]}, {places[1]} and {others} other {'country' if others == 1 else 'countries'}")
+    elif parts["scope"] >= 1.5:
+        reasons["scope"] = f"National reach in {places[0]}" if places else "National or international reach"
+    else:
+        reasons["scope"] = f"Within {places[0]}" if places else "No wider reach found"
+
+    # Coverage
+    outlets = {a.outlet for a in articles} | (story_outlets or set())
+    parts["coverage"] = min(3.0, 3 * math.log(max(1, len(outlets))) / math.log(12))
+    reasons["coverage"] = (f"{_plural(len(outlets), 'outlet')}" +
+                           (f" in {len(regions)} regions" if len(regions) > 1 else ""))
+
+    # Novelty
+    if _common(_RARE, texts, 0.2):
+        parts["novelty"], reasons["novelty"] = 2.4, "Described as a first, a record or highly unusual"
+    elif past or _common(_ROUTINE, titles, 0.5):
+        parts["novelty"], reasons["novelty"] = 0.0, "Scheduled, recurring or looking back"
+    else:
+        parts["novelty"], reasons["novelty"] = 1.0, "Nothing marks it as unusual"
+
+    # Persistence
+    hours = (max(a.published for a in articles) - min(a.published for a in articles)) / 3600
+    if _common(_LONG, texts, 0.25):
+        value, why = 2.4, "Likely to matter for years"
+    elif _common(_MEDIUM, texts, 0.25):
+        value, why = 1.6, "Likely to run for weeks or months"
+    else:
+        value, why = 0.5, "Looks like a one-day story"
+    if hours >= 30 and len(articles) >= 4:
+        value = min(3.0, value + 0.5)
+        why = f"Already in the news for {round(hours)} hours" if why.startswith("Looks") else why
+    parts["persistence"], reasons["persistence"] = (0.3 if past or soft else value), (
+        "Looks like a one-day story" if past or soft else why)
+
+    # Cascading
+    hit = [name for name, pattern in _SECTORS.items() if _common(pattern, texts, 0.25)]
+    parts["cascading"] = 0.0 if soft else float(min(3, max(0, len(hit) - 1)))
+    reasons["cascading"] = ("Touches " + ", ".join(hit[:3]) if parts["cascading"] else "No knock-on effects found")
+
+    weights = {k: w for k, w in WEIGHTS.items() if has_outlets or k != "coverage"}
+    total = 100 * sum(weights[k] * parts[k] for k in weights) / (3 * sum(weights.values()))
+    total *= TOPIC_FACTOR.get(topic, 1.0)
+    if not has_outlets:
+        del parts["coverage"], reasons["coverage"]
+    return Score(round(total, 1), {k: round(v, 2) for k, v in parts.items()}, reasons, places)

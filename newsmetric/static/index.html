@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NewsMetric: the ten stories that mattered today</title>
+  <meta name="description" content="The day's news from around the world, ranked by how much it matters, with the reasons shown.">
+  <meta name="theme-color" content="#ECE9F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C0E26" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip" href="#stories">Skip to the stories</a>
+  <header class="top">
+    <p class="brand">NewsMetric</p>
+    <p class="status" id="status" role="status"></p>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1 id="day">Today</h1>
+      <p id="lede">The ten stories that mattered most in the last 24 hours. The bigger the headline, the more it matters.</p>
+    </div>
+
+    <div class="controls">
+      <div class="views" role="group" aria-label="Which ranking to show">
+        <button type="button" data-view="world" aria-pressed="true">For the world</button>
+        <button type="button" data-view="mine" aria-pressed="false">For you</button>
+      </div>
+      <form class="mix" id="mix" hidden>
+        <fieldset>
+          <legend>Topics you want</legend>
+          <div class="topics" id="topics"></div>
+        </fieldset>
+        <label class="country">Move up stories about
+          <select id="country"><option value="">no particular country</option></select>
+        </label>
+        <p class="note">Saved in this browser only. This never changes the world ranking.</p>
+      </form>
+    </div>
+
+    <ol class="stories" id="stories" tabindex="-1" aria-label="Stories, most important first"></ol>
+    <div class="end" id="end" hidden>
+      <p class="done" id="done"></p>
+      <button type="button" id="more">Show 10 more</button>
+    </div>
+    <div class="message" id="message" hidden></div>
+  </main>
+
+  <footer>
+    <details>
+      <summary>How the ranking works</summary>
+      <div class="how">
+        <p>NewsMetric reads headlines and short summaries from news outlets around the world, groups reports of the same event, and scores each event from 0 to 100 on six questions:</p>
+        <dl>
+          <dt>Severity</dt><dd>Are people killed, or is there conflict, an emergency or major disruption?</dd>
+          <dt>Coverage</dt><dd>How many different outlets report it?</dd>
+          <dt>Reach</dt><dd>How many countries does it involve?</dd>
+          <dt>Lasting effect</dt><dd>Will it matter for a day, for months or for years?</dd>
+          <dt>Rarity</dt><dd>Is it a first or a record, or is it routine?</dd>
+          <dt>Knock-on effects</dt><dd>Does it touch the economy, energy, health, migration or security?</dd>
+        </dl>
+        <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. The scoring follows fixed rules, not editors, and it makes mistakes. Use the buttons under a story to say when it does.</p>
+        <p id="outlets"></p>
+      </div>
+    </details>
+  </footer>
+  <noscript><p class="message">NewsMetric needs JavaScript to show the ranking.</p></noscript>
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
