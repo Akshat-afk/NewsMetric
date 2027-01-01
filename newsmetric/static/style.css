@@ -53,7 +53,7 @@ h1:focus, h2:focus, #stories:focus { outline: none; }
 /* ---------- Top and tabs */
 .top { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: 1rem; height: var(--top); padding: env(safe-area-inset-top) max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left)); pointer-events: none; }
 .top > * { pointer-events: auto; }
-.top::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(var(--page) 55%, transparent); }
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(var(--page) calc(100% - 1rem), transparent); } /* solid behind the logo, so text scrolling under it does not show through */
 .brand { display: flex; align-items: center; gap: .55rem; margin-right: auto; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; text-decoration: none; }
 .brand svg { width: 1.75rem; height: 1.75rem; }
 .tabs { position: fixed; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom) * .6 + .75rem); translate: -50%; display: flex; width: min(25rem, 100% - 2rem); padding: .3rem;
@@ -290,7 +290,9 @@ select { -webkit-appearance: none; appearance: none; padding-right: 2.5rem; back
 .toast:popover-open { display: flex; }
 .toast button { border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; padding: .4rem 0; white-space: nowrap; }
 
+@media (max-width: 30rem) { .topic[data-level="2"] .topic-name { font-size: 1.375rem; } } /* "Technology" has to fit beside its buttons */
 @media (max-width: 24rem) { .level { padding-inline: .7rem; } .topic-name { font-size: 1.0625rem; } }
+@media (max-width: 22rem) { .topic { flex-direction: column; align-items: flex-start; justify-content: center; gap: .5rem; padding-block: .75rem; } }
 
 /* ---------- With more room the planet stays beside the stories and turns as you read */
 @media (min-width: 64rem) {
