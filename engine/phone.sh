@@ -4,6 +4,8 @@
 set -eu
 cd "$(dirname "$0")"
 app=../mobile
+# Or the apps would hold the folder names, and with them the user name, of whoever builds them
+export RUSTFLAGS="--remap-path-prefix=$HOME=/build ${RUSTFLAGS:-}"
 [ -f phone/model.onnx ] || { echo "No model yet. docs/APP.md says how to make it" >&2; exit 1; }
 
 build() { # target, kind of library
