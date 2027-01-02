@@ -1,6 +1,6 @@
 # Running NewsMetric on a server
 
-These steps have not been tried on a real server yet. Nothing has been put online.
+These steps have not been tried on a real server yet, and the program has only run on a Mac so far. Nothing has been put online.
 
 ## Decide first
 
@@ -12,30 +12,32 @@ These steps have not been tried on a real server yet. Nothing has been put onlin
 
 | | |
 | --- | --- |
-| Memory | 2 GB should do. Not measured on a server |
+| Memory | 4 GB. On a Mac, a refresh that translated 650 headlines at once used 3 GB, and one with English only 0.7 GB |
 | Disk | 10 GB: about 450 MB of language models, a database that grows 1.5 MB a day, and about 100 MB for GDELT headlines |
 | Traffic | About 120 MB a day for GDELT, if it is on, plus the feeds |
-| System | Linux with Python 3.10 or newer, always on. The look back after a week fails if the app was off for long |
+| System | A recent 64-bit Linux, always on. Rust 1.92 or newer and a C compiler to build the program. The look back after a week fails if the app was off for long |
 
 ## Steps
 
-1. Make a user without special rights, and install the app in its own environment.
+1. Make a user without special rights, and build the program. `rustup` from [rustup.rs](https://rustup.rs) installs Rust for the user who runs it.
 
 ```bash
 sudo useradd --system --create-home --home-dir /srv/newsmetric newsmetric
 ```
 
 ```bash
-sudo -u newsmetric git clone https://github.com/Akshat-afk/NewsMetric.git /srv/newsmetric/app
+git clone https://github.com/Akshat-afk/NewsMetric.git && cd NewsMetric
 ```
 
 ```bash
-sudo -u newsmetric python3 -m venv /srv/newsmetric/env
+cargo build --release --manifest-path engine/Cargo.toml
 ```
 
 ```bash
-sudo -u newsmetric /srv/newsmetric/env/bin/pip install /srv/newsmetric/app
+sudo install engine/target/release/newsmetric /usr/local/bin/newsmetric
 ```
+
+The pages are inside the program, so this one file is all the server needs.
 
 2. Save this as `/etc/systemd/system/newsmetric.service`. Run only one of these per database.
 
@@ -49,11 +51,11 @@ Wants=network-online.target
 User=newsmetric
 WorkingDirectory=/srv/newsmetric
 Environment=NEWSMETRIC_DB=/srv/newsmetric/newsmetric.db
-Environment=FASTEMBED_CACHE_PATH=/srv/newsmetric/models
+Environment=NEWSMETRIC_MODELS=/srv/newsmetric/models
 Environment=NEWSMETRIC_PUBLIC=1
 Environment=NEWSMETRIC_GDELT=1
 Environment=NEWSMETRIC_CONTACT=https://your-site.example/contact
-ExecStart=/srv/newsmetric/env/bin/newsmetric serve --host 127.0.0.1 --port 8000
+ExecStart=/usr/local/bin/newsmetric serve --host 127.0.0.1 --port 8000
 Restart=always
 RestartSec=10
 NoNewPrivileges=true

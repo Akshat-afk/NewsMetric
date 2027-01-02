@@ -16,7 +16,7 @@ const INTEREST_CLAIM = 5; // inside the topic it belongs to, whose own places it
 const HABIT_CLAIM = 3;    // the same, for an interest the reader never chose but keeps opening
 const TRY_PLACE = 6;      // the seventh place of every ten tries out something the reader has not asked for
 
-// What the reader sees, and the sectors from scoring.py it stands for.
+// What the reader sees, and the sectors in engine/rules.json it stands for.
 export const TOUCHES = {
   money: ["Money and prices", ["the economy", "energy"]],
   health: ["Health", ["health"]],
@@ -39,7 +39,7 @@ export const MAX_WORDS = 20;
 // Points a match adds to a story's field score (0 to 100) when stories compete for the same place.
 const POINTS = { interest: 35, word: 35, home: 15, follow: 10, touch: 6, opened: -30 };
 const MAX_TOUCH = 12;
-// Severity above this means deaths, armed conflict or an emergency, not just disruption (scoring.py).
+// Severity above this means deaths, armed conflict or an emergency, not just disruption (engine/src/score.rs).
 const UPSETTING = 1.2;
 const MAJOR = 60;
 

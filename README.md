@@ -15,7 +15,7 @@
 
 </div>
 
-NewsMetric reads 124 news feeds of 79 outlets around the world, in English, Spanish, French and Arabic. It groups reports of the same event and ranks the events by how much they matter. The bigger the headline, the more important the story. It runs on your own computer, as a website and as an app for iPhone and Android.
+NewsMetric reads 124 news feeds of 79 outlets around the world, in English, Spanish, French and Arabic. It groups reports of the same event and ranks the events by how much they matter. The bigger the headline, the more important the story. It runs on your own computer as a website, and by itself in an app for iPhone and Android.
 
 ## What you get
 
@@ -57,21 +57,23 @@ Why it works this way: [the plan](docs/PLAN.md) and [the evidence](docs/EVIDENCE
 
 ## Run it
 
-Needs Python 3.10 or newer.
+Needs [Rust](https://rustup.rs) 1.92 or newer, and a compiler for C: on a Mac `xcode-select --install`, on Ubuntu `sudo apt install build-essential`.
 
 ```bash
 git clone https://github.com/Akshat-afk/NewsMetric.git && cd NewsMetric
 ```
 
 ```bash
-pip install -e .
+cargo install --path engine
 ```
 
 ```bash
 newsmetric serve
 ```
 
-Open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90 MB language model is downloaded once. Stories in other languages join a few minutes later: their translation models are another 350 MB, also downloaded once. After that the news refreshes every 30 minutes.
+Building takes a few minutes, once. Then open http://127.0.0.1:8000. The first ranking takes about a minute, because a 90 MB language model is downloaded once. Stories in other languages join a few minutes later: their translation models are another 350 MB, also downloaded once. After that the news refreshes every 30 minutes.
+
+It was built and tested on a Mac with Apple silicon. Linux and Windows should work, but nobody has tried them yet. There is no ready-made [ONNX Runtime](https://onnxruntime.ai) for Macs with an Intel processor, so there the build stops.
 
 <details>
 <summary><b>All commands</b></summary>
@@ -100,6 +102,7 @@ Set these as environment variables.
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `NEWSMETRIC_DB` | `var/newsmetric.db` | Where the SQLite database is kept |
+| `NEWSMETRIC_MODELS` | `~/.cache/newsmetric` | Where the language models are kept |
 | `NEWSMETRIC_REFRESH_MINUTES` | `30` | Minutes between refreshes. `0` turns them off |
 | `NEWSMETRIC_LANGUAGES` | `es,fr,ar` | Languages to translate. Leave it empty for English only and no extra download |
 | `NEWSMETRIC_CONTACT` | empty | An email address or web page that Wikipedia may see. It asks automated readers for one. Without it the daily comparison does not run |
@@ -138,7 +141,9 @@ newsmetric rank Articles.csv -o ranked.csv
 - **As an Android app**: download the `.apk` from [the latest release](https://github.com/Akshat-afk/NewsMetric/releases/latest), open it on your phone and allow the installation. Needs Android 7 or newer.
 - **As an iPhone app**: the same page has an `.ipa` for iOS 15 or newer. It is not signed, so it only installs after you sign it with your own Apple account. On a Mac you can also [build it in Xcode](docs/APP.md), which signs it once you choose your account there.
 
-Both apps get the news from your own server. Start it with `newsmetric serve --host 0.0.0.0`, so that phones on your network can reach it, and enter your computer's address in the app, such as `192.168.1.5:8000`. To build the apps yourself, see [the phone app](docs/APP.md).
+**The app needs no server.** From the next release on, it reads the English outlets and ranks the news on the phone, each time you open it and the last ranking is more than half an hour old. Your own server adds what a phone leaves out: outlets in Spanish, French and Arabic, and the comparison with Wikipedia. To use one, start it with `newsmetric serve --host 0.0.0.0` and enter your computer's address in the app's settings, such as `192.168.1.5:8000`.
+
+The apps in release 1.1.0 and older always need a server. To build the newest yourself, see [the phone app](docs/APP.md).
 
 ## How the ranking works
 
@@ -156,7 +161,7 @@ Each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be co
 | Part | Weight | Based on |
 | --- | --- | --- |
 | Severity | 28% | Deaths, conflict, emergencies, disruption, and decisions such as ending a treaty. Low for a story about one private person |
-| Coverage | 25% | Number of separate reports. Outlets that print the same text count as one (`copies.py`) |
+| Coverage | 25% | Number of separate reports. Outlets that print the same text count as one |
 | Reach | 22% | Countries involved, global bodies |
 | Lasting effect | 9% | Laws, wars, treaties, time in the news |
 | Rarity | 8% | Firsts and records, or routine |
@@ -165,20 +170,22 @@ Each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be co
 
 These are starting weights, scaled to add up to 100%. In the world ranking, sport counts for 45%, culture for 50% and crime for 85% of its score.
 
-**For you** (`static/personal.js`, `static/taste.js`) runs in the browser, so answers are never sent to the server. Places are shared out between your choices in proportion, the way some parliaments share out seats. The seventh story of every ten tries something you have not asked for.
+**For you** (`static/personal.js`, `static/taste.js`) runs on your own device, so answers are never sent to the server. Places are shared out between your choices in proportion, the way some parliaments share out seats. The seventh story of every ten tries something you have not asked for.
 
 <details>
 <summary><b>Every step in detail, with the file it is in</b></summary>
 
-1. **Fetch** (`feeds.py`): headline, short summary and link only. Full articles are never stored. Headlines, links and scores are kept for 400 days, without summaries, to check later which stories turned out to matter. Expect the database to grow by roughly 1.5 MB a day for the first ten weeks, and less after that. Outlets are listed in `sources.json`.
-2. **Translate** (`translate.py`): Spanish, French and Arabic headlines are turned into English on your computer with the Opus-MT models. Nothing is sent to a translation service. A translation that changes a number, names a new country or looks unsure is thrown away, and the page marks every headline that was translated.
-3. **Group** (`events.py`): articles are one event when they share meaning (MiniLM embeddings), words and place within 72 hours. Related events are then folded into one story when they fit all of it, not just one part.
-4. **Score** (`scoring.py`): each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be compared between days.
-5. **Score within the topic** (`fields.py`): sport, culture, technology, science and business also get a score on their own scale, such as what is at stake and whether something actually happened.
-6. **Remember** (`memory.py`): death tolls and new events are saved with the time the app learned them. The toll is the highest figure that two outlets agree on.
-7. **Check for under-reported news** (`blindspots.py`, `outside.py`, `claims.py`): hidden from readers for now. The first version made false claims. The new one looks through 14 days of our own headlines and GDELT's, and answers "widely reported", "few reports found" or "cannot tell". Readers will see it only after 30 claims from 5 days were checked by hand and 9 in 10 were right.
-8. **Look back** (`hindsight.py`, `exam.py`): a story lasted if two or more outlets still published on it 3 to 7 days later. Days when the app was mostly off are not judged. The exam counts how many of Wikipedia's events were in our top 20.
-9. **Improve** (`learn.py`): once a day the app hides one region's newsrooms and learns to predict what they ran. A new version goes live only if it does better on newer events and still agrees with the rated ones. After about two weeks of judged days, hindsight becomes the main teacher. What readers open can only adjust the order within a topic, never the world ranking.
+The files are in `engine/src`.
+
+1. **Fetch** (`feeds.rs`): headline, short summary and link only. Full articles are never stored. Headlines, links and scores are kept for 400 days, without summaries, to check later which stories turned out to matter. Expect the database to grow by roughly 1.5 MB a day for the first ten weeks, and less after that. Outlets are listed in `engine/sources.json`.
+2. **Translate** (`translate.rs`): Spanish, French and Arabic headlines are turned into English on your computer with the Opus-MT models. Nothing is sent to a translation service. A translation that changes a number, names a new country or looks unsure is thrown away, and the page marks every headline that was translated.
+3. **Group** (`events.rs`): articles are one event when they share meaning (MiniLM embeddings), words and place within 72 hours. Related events are then folded into one story when they fit all of it, not just one part.
+4. **Score** (`score.rs`, with its words and weights in `rules.json`): each event gets 0 to 3 on seven questions, on a fixed scale, so scores can be compared between days.
+5. **Score within the topic** (also `score.rs`): sport, culture, technology, science and business also get a score on their own scale, such as what is at stake and whether something actually happened.
+6. **Remember** (`digest.rs`, `toll.rs`): death tolls and new events are saved with the time the app learned them. The toll is the highest figure that two outlets agree on.
+7. **Check for under-reported news** (`outside.rs`, `claims.rs`): hidden from readers for now. The first version made false claims. The new one looks through 14 days of our own headlines and GDELT's, and answers "widely reported", "few reports found" or "cannot tell". Readers will see it only after 30 claims from 5 days were checked by hand and 9 in 10 were right.
+8. **Look back** (`hindsight.rs`, `exam.rs`): a story lasted if two or more outlets still published on it 3 to 7 days later. Days when the app was mostly off are not judged. The exam counts how many of Wikipedia's events were in our top 20.
+9. **Improve** (`learn.rs`): once a day the app hides one region's newsrooms and learns to predict what they ran. A new version goes live only if it does better on newer events and still agrees with the rated ones. After about two weeks of judged days, hindsight becomes the main teacher. What readers open can only adjust the order within a topic, never the world ranking.
 
 </details>
 
@@ -193,7 +200,7 @@ These are starting weights, scaled to add up to 100%. In the world ranking, spor
 
 Within topics, on 130 other events, it is 0.86 on events used for tuning and 0.73 on held-out events (counting outlets: 0.73 and 0.64).
 
-Read these numbers with care. The ratings were made by an AI from headlines, not by people, they cover one day, and the same author wrote the scoring rules. The held-out events were not used to tune the scores directly, but they also appeared in the live ranking that was looked at while fixing bugs. Replace them with your own: copy `newsmetric/data/reference_events.json`, change the labels and run `newsmetric evaluate --labels yours.json`.
+Read these numbers with care. The ratings were made by an AI from headlines, not by people, they cover one day, and the same author wrote the scoring rules. The held-out events were not used to tune the scores directly, but they also appeared in the live ranking that was looked at while fixing bugs. Replace them with your own: copy `engine/data/reference_events.json`, change the labels and run `newsmetric evaluate --labels yours.json`.
 
 On the events Wikipedia listed for 31 December and 1 January, our top 20 had 5 of 15 and Google's World page 2 of 15, by automatic matching. That is one day, and the rules were adjusted on it. A fair test needs ten days.
 
@@ -203,19 +210,24 @@ On the events Wikipedia listed for 31 December and 1 January, our top 20 had 5 o
 ## Development
 
 ```bash
-pip install -e '.[dev]' && pytest
+cargo test --release --manifest-path engine/Cargo.toml
 ```
 
-The "For you" page is tested with Node.js, and those tests are skipped if Node is not installed.
+The pages have their own tests, which need Node.js:
+
+```bash
+node --test tests/*.test.mjs
+```
 
 | Where | What |
 | --- | --- |
-| `newsmetric/` | The server, the ranking and the command line |
+| `engine/` | The ranking, the server and the command line, in Rust. [Start here](engine/README.md) |
 | `newsmetric/static/` | The pages: plain HTML, CSS and JavaScript modules, with no build step. Start reading at `app.js`; `globe.js` draws the planet |
-| `mobile/` | The iPhone and Android app, which carries a copy of those pages |
+| `mobile/` | The iPhone and Android app, which carries a copy of the pages and the engine |
+| `tests/` | The tests of the pages |
 | `docs/` | The plan, the evidence, and guides for servers, phones and testers |
-| `testing/`, `IND/` | The original experiments and their data. The package replaces them: the first ranker put 9 cricket articles in its top 10, because its "events" were whole topics |
+| `testing/`, `IND/` | The original experiments and their data. The engine replaces them: the first ranker put 9 cricket articles in its top 10, because its "events" were whole topics |
 
 ## Credits
 
-The Archivo typeface in `newsmetric/static/fonts` is under the SIL Open Font License. The country shapes in `world.json` and `coasts.json` are simplified from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. Headlines in the pictures belong to their outlets.
+The Archivo typeface in `newsmetric/static/fonts` is under the SIL Open Font License. The country shapes in `world.json` and `coasts.json` are simplified from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. The programs contain [ONNX Runtime](https://onnxruntime.ai) (MIT License), and the phone apps a shrunken copy of the [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) language model (Apache License 2.0). Headlines in the pictures belong to their outlets.

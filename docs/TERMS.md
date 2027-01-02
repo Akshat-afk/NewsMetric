@@ -17,7 +17,7 @@ read the pages, so have a person check every line that matters before the app go
 | Total | 79 | 124 |
 
 `NEWSMETRIC_PUBLIC=1` switches off the feeds marked "personal only" and "forbidden". `NEWSMETRIC_PUBLIC=strict` also switches off "unclear".
-Without the setting nothing changes: the app reads every feed, for one person on their own computer. The marks are in `newsmetric/sources.json`.
+Without the setting nothing changes: the app reads every feed, for one person on their own computer. The marks are in `engine/sources.json`.
 
 | Outlet | Status | What it says | Page |
 |---|---|---|---|

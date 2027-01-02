@@ -1,5 +1,6 @@
 /** Copies the site's own files into the app, so that there is only one version of every screen.
- * NEWSMETRIC_SERVER=https://news.example npm run sync   builds in the address the app asks for news. Readers can change it in Settings. */
+ * NEWSMETRIC_SERVER=https://news.example npm run sync   builds in the address of a server. Without it the app ranks the news
+ * itself. Readers can choose either in Settings. */
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,4 +18,4 @@ rmSync(join(to, "static", "sw.js")); // the app carries its files, it needs no o
 writeFileSync(join(to, "index.html"), readFileSync(join(from, "index.html")));
 rmSync(join(to, "static", "index.html"));
 writeFileSync(join(to, "static", "config.js"), `/** Written by scripts/copy-web.mjs. */\nexport const SERVER = ${JSON.stringify(server)};\n`);
-console.log(`Copied the site into www. ${server ? `News comes from ${server}` : "The app will ask for a server address."}`);
+console.log(`Copied the site into www. ${server ? `News comes from ${server}` : "The app ranks the news itself."}`);

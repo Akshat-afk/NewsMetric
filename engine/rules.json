@@ -1,0 +1,2388 @@
+{
+ "notes": {
+  "how to read this file": "Every pattern is a regular expression. (?i) ignores capitals. The engine reads this file when it is built, so build it again after a change, run the tests, and check with `newsmetric evaluate`.",
+  "topic_factor": "\"Important to the world\" is not the same as \"popular\", so these topics count for less.",
+  "vague": "Read cautiously: a summary's \"dozens\" is often dozens of something else.",
+  "toll": "In order: \"23 people killed\", \"30 dead\" or \"nine civilians were killed\"; \"kills at least 23\", \"killing 9\" or \"claims 12 lives\"; and the other ways to write it.",
+  "court": "A court ruling is today's news about deaths that are not. These words say nothing about the age of the story itself.",
+  "background": "A sentence of background: an event with an old date, or how long something had been true.",
+  "one_person": "One private person. Sad, but it does not touch the world, unless the person leads a country. \"National\", \"student\" and \"driver\" also describe grids, protests and strikes, so those words count only right before what happened to that person.",
+  "section_trust": "How much a publisher's own section counts. Business pages carry a lot of general news.",
+  "law, party, trouble": "What a headline says outright. A law about smoking is politics, not health, and so is a president in court.",
+  "not_news": "Items that are not reports of an event: clips, quizzes, columns, listings, and pages made anew every day such as \"Earthquake in Colombia today, Friday, January 1\".",
+  "grave, not_a_report": "Plain facts on purpose: words such as \"war\" or \"attack\" also flag feuds over Christmas lights.",
+  "stakes": "[high, some] for each topic.",
+  "arabic_names": "The Arabic model garbles names it does not know. It copies most Latin words as they are, so it is given those.",
+  "arabic_break": "The Arabic model stops at the first break in a headline, so each piece is translated by itself.",
+  "foreign_places": "Country names in Spanish, French and Arabic. A country that appears only in the English was made up.",
+  "specific_kinds, common_kinds": "What kind of event a headline is about, in four languages. A specific kind and a place name one event. A common kind needs more in common to be the same event."
+ },
+ "patterns": {
+  "past": "(?i)\\b(?:since|anniversary|years? ago|a year on|one year on|(?:last|past|previous) (?:year|winter|summer|season|decade)|each year|every year|annual(?:ly)?|(?:in|over) (?:the (?:last|past) )?\\d+ years|in (?:19|20)\\d\\d|history|archives?|memorials?|mourners|bereaved|remember(?:s|ed|ing)?|commemorat\\w+)\\b",
+  "court": "(?i)\\b(?:re-?trials?|trials?|sentenced|convicted|verdict)\\b",
+  "background": "(?i)\\b(?:9/11|(?:january|february|march|april|may|june|july|august|september|october|november|december) \\d{1,2},? (?P<year>(?:19|20)\\d\\d)|september 11(?:th)?(?: attacks)?|(?:from|between|since|back in) (?P<since>(?:19|20)\\d\\d)|for the (?:past|last) \\d+ years|years? ago|decades? ago)\\b",
+  "one_person": "(?i)\\b(?:man|woman|boy|girl|teenager|toddler|hiker|swimmer|actress|singer|rapper|influencer|comedian|footballer|cricketer|celebrity|husband|wife|actor(?! strike)|couple(?! of)|ex-minister|former (?:mp|minister|lawmaker|senator|mayor))\\b|\\b(?:\\w+(?:an|ese|ish|[iy]|ch) national|(?<!national )(?:student|driver|teacher|tourist|mother|father|son|daughter|baby))(?! (?:protest|strike|walkout|union|group|bod)\\w*)(?:['’]s (?:death|murder|body|killing|family)|(?: \\w+){0,2} (?:drowns?|drowned|dies|died|killed|dead|shot|stabbed|murdered|missing|arrested|detained|jailed|deported|rescued|injured|beaten|found|wins|won))\\b",
+  "high_office": "(?i)(?<!vice[- ])\\b(?:president(?! of the (?:club|board|university|company))|prime minister|\\bPM\\b|premier|chancellor|king|queen|pope|emperor|supreme leader|head of state)\\b",
+  "decision": "(?i)\\b(?:ends?|ended|scraps?|suspends?|terminat\\w+|cancels?|withdraws?|pull(?:s|ed)? out|quits?|leaves|exits?|removes?|expels?|exclu(?:des?|ded|sion)|signs?|ratif\\w+|revokes?)\\b.{0,60}\\b(?:treaty|trade (?:deal|agreement|pact)|accord|convention|alliance|peace (?:deal|agreement)|constitution)\\b|\\b(?:treaty|trade (?:deal|agreement|pact)|accord|convention|alliance|peace (?:deal|agreement)|constitution)\\b.{0,25}\\b(?:ends|expires|scrapped|suspended|terminated|signed|ratified|enters? (?:into )?force|takes effect)\\b|\\b(?:government|coalition|parliament|cabinet|bank)\\b.{0,15}\\b(?:collapses?|dissolved?|falls|toppled|fails|nationali[sz]ed|shut down)\\b|\\b(?:dissolves?|topples?|nationali[sz]es?)\\b.{0,25}\\b(?:government|parliament|cabinet|bank)\\b|(?<!vice[- ])\\b(?:president(?! of the (?:club|board|university|company))|prime minister|\\bPM\\b|premier|chancellor|king|queen|pope|emperor|supreme leader|head of state)\\b.{0,40}\\b(?:ousted|impeached|sentenced|convicted|jailed|resigns|resigned|arrested|deposed|overthrown|removed from office)\\b",
+  "death_word": "(?i)\\b(?:killed|kills|killing|behead\\w*|dead|deadly|deaths?|fatal(?:ly)?|dies|died|murder(?:ed)?|massacre)\\b",
+  "conflict": "(?i)\\b(?:(?<!cold )(?<!trade )(?<!tariff )(?<!price )(?<!culture )(?<!star )wars?|air ?strikes?|(?:strikes?|attacks?) on|invasion|invade[sd]?|missiles?|nuclear|coup|genocide|terror(?:ist)? attack|hijack\\w*|militants?|bombing|martial law|massacre|drone (?:attacks?|strikes?))\\b",
+  "emergency": "(?i)\\b(?:famine|state of emergency|declares? (?:state of )?emergency|epidemic|pandemic|outbreak|earthquake|tsunami|avalanche|landslides?|mudslides?|tornado|cyclone|hurricane|typhoon)\\b",
+  "disruptive": "(?i)\\b(?:tariffs?|sanctions?|bans?|banned|banning|evacuat\\w+|floods?|storms?|tornado|wildfires?|outage|cyber ?attacks?|hack(?:s|ed)?|data breach|layoffs?|recession|crisis|shutdown|protests?|ceasefire|clashes|curfew|blackouts?|shortages?|collapse[sd]?|hostages?|refugees?|attack(?:s|ed)?|truce|emergency|threat(?:s|ens?)?|plunge[sd]?|crash(?:es|ed)?|blasts?|explosion|trapped|rescue (?:teams?|ops|operations?)|stranded|buri(?:es|ed)|derail\\w*|capsiz\\w+)\\b",
+  "national": "(?i)\\b(?:parliament|president(?:ial)?|prime minister|chancellor|supreme court|congress|senate|nationwide|national|country's|federal|central bank|cabinet|general election|PM|Lok Sabha|minister)\\b",
+  "rare": "(?i)\\b(?:unprecedented|first time|first[- ]ever|historic|landmark|groundbreaking|record[- ](?:high|low|breaking)|breaks? records?|(?:worst|biggest|largest|deadliest|warmest|hottest|highest|lowest)\\b.{0,30}\\b(?:in|since|ever|on record)|never before|coup|assassinat\\w+|ousted|abdicat\\w+|declares? war|invasion|invades?|emergency meeting)\\b",
+  "routine": "(?i)\\b(?:annual|anniversary|weekly|daily|every year|new year(?:'s|’s)?|schedule|preview|year in review|explained|explainer|what to know|what are the|why |how |who am i|things to|recap|best of|timetable|inaugurat\\w+)\\b",
+  "long": "(?i)\\b(?:(?:for|until|till|through)[a-z ]{0,20}(?:\\d+ years|20[3-9]\\d)|permanent(?:ly)?|generations?|constitution(?:al)?|treaty|climate change|wars?|legislation|new law|signs? (?:bill|law|order)|signs? .{0,40}\\b(?:bill|law|order|act|ban)\\b|act gets|annex\\w*|independence)\\b",
+  "medium": "(?i)\\b(?:months?|weeks?|ongoing|continu(?:es|ing)|tariffs?|sanctions?|ceasefire|truce|ban(?:s|ned)?|reform|deal|escalat\\w+|election|ruling|crisis|outbreak)\\b",
+  "global": "(?<!\\w)(?:UN|U\\.N\\.|United Nations|Security Council|NATO|Nato|G7|G20|OPEC\\+?|IMF|World Bank|WHO|WTO|European Union|EU|BRICS|COP\\d\\d)(?!\\w)|(?i:\\b(?:worldwide|global(?:ly)?|world leaders|international community|across the world|world (?:markets|economy|stocks))\\b)",
+  "filler": "(?i)\\?$|\\?\\s*[|–—-]|\\b(?:odds|picks|predictions?|promo code|bonus bets|best bets|prop bets|fantasy|how to|where to (?:watch|buy|eat|stay)|what to (?:know|watch|expect|read)|things (?:to|we)|quiz|most[- ]read|re-?imagined|resolutions?|gift guide|shop(?:ping)?|deals?\\s+(?:on|of the)|compared|review(?:ed)?|hands[- ]on|recipes?|horoscope|full schedule|timetable|photos|in pictures|explainer|explained|tips|rumou?rs?|what if|power rankings|trade grades|(?:best|biggest|greatest|top) .{3,40} (?:of|for|in) (?:20\\d\\d|the year)|the \\d+ best|ranked|and more$)\\b|^\\d+ (?:\\w+ ){0,3}(?:ways|things|reasons|books|films|movies|shows|songs|apps?|tips|settings|places|questions)\\b|^(?:why|how|who|what|when|where|inside|meet|opinion|analysis|column|comment)\\b(?!.*\\b(?:dies|killed|wins?)\\b)",
+  "talk": "(?i)\\b(?:says|said|hopes?|eyes?|could|may|might|expects?|plans?|set to|wants?|reveals?|insists?|believes?|urges?|denies|hints?|ready|looks?|aims?|ahead of|preview|reports?)\\b",
+  "law": "(?i)\\b(?:laws?|legislation|bill|act|ban)\\b.{0,60}\\b(?:(?:comes?|enters?|goes) into (?:force|effect)|enters force|takes effect|passed|signed|enacted)\\b|\\b(?:pass(?:es|ed)?|signs?|signed|enact(?:s|ed)?|approves?|adopts?|repeals?)\\b.{0,60}\\b(?:laws?|legislation|bill|act)\\b|(?<!vice[- ])\\b(?:president(?! of the (?:club|board|university|company))|prime minister|\\bPM\\b|premier|chancellor|king|queen|pope|emperor|supreme leader|head of state)\\b.{0,40}\\b(?:sentenced|convicted|jailed|impeached|acquitted|on trial)\\b",
+  "party": "(?i)\\b(?:new year(?:[’']s)?(?: eve| day)?|christmas|diwali|eid|carnival|hogmanay)\\b.{0,40}\\b(?:fireworks|celebrations?|festivit\\w+|parades?|revell?ers)\\b|\\b(?:fireworks|celebrations?|festivit\\w+|parades?|revell?ers)\\b.{0,40}\\b(?:new year(?:[’']s)?(?: eve| day)?|christmas|diwali|eid|carnival|hogmanay)\\b|\\b(?:welcomes?|ushers? in|rings? in|greets?)\\b.{0,20}\\b20\\d\\d\\b",
+  "trouble": "(?i)\\b(?:injur\\w+|wound\\w+|kill\\w*|dead|die[sd]?|attack\\w*|blast|explo\\w+|fire|arrest\\w*|stamped\\w+|crush|storms?|tornado|floods?|chaos|ban(?:s|ned)?|cancel\\w*)\\b",
+  "weak_lead": "(?i)\\?|\\blive\\b|\\blatest\\b|updates|what to know|what we know|explained|highlights|^why |^how |^here|^['\\\"‘“]",
+  "grave": "(?i)\\b(?:(?:attempted|failed|military) coup|coup (?:attempt|d['’]?[eé]tat)|famine|massacres?|ethnic cleansing|genocide|mass graves?|(?:cholera|ebola|measles|mpox|marburg|polio) (?:outbreak|epidemic|cases|spreads|kills)|(?:outbreak|epidemic) of|(?:abduct|kidnap)(?:s|ed|ped|pings?)? (?:of )?(?:at least |more than |over )?(?:dozens|hundreds|\\d{2,})|(?:\\d{1,3}(?:,\\d{3})+|thousands|tens of thousands|hundreds of thousands|millions?) (?:of )?(?:people |civilians |residents |families )?(?:\\w+ )?(?:displaced|flee|fled|forced to flee|evacuated|starv\\w+|face (?:hunger|famine|starvation)))\\b",
+  "not_a_report": "(?i)\\?|^(?:why|how|what|opinion|analysis|remembering|inside|summary)\\b|\\bin review\\b|\\b1[89]\\d\\d\\b|\\b(?:monument|museum|film|novel|documentary|anniversary|news in brief)\\b",
+  "comment": "(?i)\\?|^(?:why|how|what|opinion|analysis)\\b",
+  "not_news": "(?i)^(watch|video|listen|podcast|quiz|opinion|editorial|letters?|in pictures|photos?|review|cartoon|horoscope|from the archives?|on this day|crossword)\\b\\s*[:|\\-–—]|\\b(horoscope|quiz of the|crossword|wordle|podcast|newsletter|photo gallery|in pictures|gold (and silver )?prices? today|petrol.*prices? today|lottery results?|how to watch|live stream|year in review|in review|looking ahead|promo codes?|coupons?|coupon codes?|bonus bets|betting preview|odds, (?:picks?|predictions?|line)|(?:price of (?:gasoline|petrol|the dollar|diesel)|(?:dollar|euro|gasoline|petrol) (?:price|exchange rate)?) ?today|(?:gasoline|petrol|dollar) price in .*(?:today|this \\w+ \\d+\\w*)|weather forecast (?:in|for)|top headlines in|today in \\w+ history)\\b|^preview\\b|^(?=.*\\b(?:earthquakes?|tremors?|temblor|sismos?|seism\\w*|dollar|d[oó]lar|euro|bitcoin|ethereum|quot\\w+|prices?|precio|cotizaci[oó]n|games|partidos|weather|clima|dividend)\\b)(?=.*\\b(?:today|hoy)\\b)(?=.*(?:\\b(?:january|february|march|april|may|june|july|august|september|october|november|december) \\d|\\d(?:st|nd|rd|th)? (?:january|february|march|april|may|june|july|august|september|october|november|december)|\\d de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)))",
+  "not_news_path": "(?i)/(opini[oó]n(?:es)?|columnistas|tribunes?|hor[oó]scopo|opinions?|editorials?|comment|commentisfree|videos?|podcasts?|horoscopes?|astrology|crosswords?|quiz(zes)?|in-pictures|gallery|photos?|lifestyle/shopping|deals)(/|$)",
+  "broken_tag": "</?(?:strong|em|b|i|p|br|span|div)(?=[A-Z\\s\\\"'(]|$)|\\b(?:strong|em|span|div)>",
+  "trump": "ترامب|ترمب",
+  "not_trump": "\\b(?:Tr[aieu]mb?p?|Tromp|Tramb|Turmp|Rembrandt|TORmp|Trumb)\\b",
+  "large_number": "(?i)millon|million|milliard|billion|مليار|مليون|mil millones",
+  "number": "\\d+(?:[.,  ]\\d{3})*(?:[.,]\\d+)?",
+  "translation_tail": "\\s*[·|-]\\s*Global Voices.*$",
+  "site_tail": "\\s+[|–—-]\\s+[^|–—-]{2,40}$",
+  "name": "(?<![.!?:]\\s)(?<!^)\\b[A-Z][a-zà-ÿ]{3,}(?:-[A-Z]\\w+)?\\b",
+  "arabic_break": "\\s*(?:\\.{2,}|…|(?<=\\w{4})[\\\"»]?:\\s)\\s*"
+ },
+ "toll": [
+  "(?i)\\b(?P<n>(?:two|three|four|five|six) dozen|\\d{1,3}(?:,\\d{3})+|\\d{1,6}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|dozens|scores|hundreds|thousands)(?!\\s*(?:%|per cent|percent|years?|yrs?|days?|months?|hours?|-year|million|billion|crore|lakh))(?:[\\s-]+(?!(?:injured|wounded|after|when|where|who|as|in|and|but|while|missing|hurt|arrested|year)\\b)[a-z'’-]+){0,3}?\\s+(?:(?:have|has|had|were|was|are|feared|reported|been)\\s+){0,3}(?:dead|killed|dies?|died|deaths|bodies|drown(?:ed)?|martyred|beheaded|lives|fatalities|people dead)\\b",
+  "(?i)\\b(?:kill(?:s|ed|ing)?|behead(?:s|ed|ings? of)?|massacre of|death toll[a-z ]{0,25}?)\\s+(?:(?:at least|more than|over|about|around|nearly|up to|as many as|some|another)\\s+)?(?P<n>(?:two|three|four|five|six) dozen|\\d{1,3}(?:,\\d{3})+|\\d{1,6}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|dozens|scores|hundreds|thousands)(?![\\s-]*(?:%|per cent|percent|years?|days?|months?|hours?|million|billion|crore|lakh|injured|wounded|missing|hurt|homeless|attacks?))\\b",
+  "(?i)\\bclaim(?:s|ed|ing)\\s+(?:(?:at least|more than|over|about|around|nearly|up to|as many as|some|another)\\s+)?(?P<n>(?:two|three|four|five|six) dozen|\\d{1,3}(?:,\\d{3})+|\\d{1,6}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|dozens|scores|hundreds|thousands)\\s+lives\\b"
+ ],
+ "countries": [
+  [
+   "United States",
+   "(?<![\\w.])(?:California|Los Angeles|Florida|Texas|New York(?! Times)|Virginia|Chicago|U\\.S\\.|US|USA|United States|Americans?|Washington|White House|Pentagon)(?!\\w)"
+  ],
+  [
+   "United Kingdom",
+   "(?<![\\w.])(?:U\\.K\\.|UK|Britain|British|England|Scotland|Wales|Downing Street)(?!\\w)"
+  ],
+  [
+   "India",
+   "(?<![\\w.])(?:Indians?|India|New Delhi|Delhi|Mumbai|Kashmir|Kolkata|Chennai|Bengaluru|J&K|Lok Sabha|Kerala|Punjab|Bihar|Gujarat|Tamil Nadu|Uttar Pradesh|Maharashtra|Karnataka|Telangana)(?!\\w)"
+  ],
+  [
+   "Pakistan",
+   "(?<![\\w.])(?:Pakistanis?|Pakistan|Islamabad|Karachi|Lahore)(?!\\w)"
+  ],
+  [
+   "China",
+   "(?<![\\w.])(?:China|Chinese|Beijing|Shanghai)(?!\\w)"
+  ],
+  [
+   "Hong Kong",
+   "(?<![\\w.])(?:Hong Kong)(?!\\w)"
+  ],
+  [
+   "Taiwan",
+   "(?<![\\w.])(?:Taiwan(?:ese)?|Taipei)(?!\\w)"
+  ],
+  [
+   "Japan",
+   "(?<![\\w.])(?:Japan(?:ese)?|Tokyo)(?!\\w)"
+  ],
+  [
+   "South Korea",
+   "(?<![\\w.])(?:South Koreans?|South Korea|Seoul)(?!\\w)"
+  ],
+  [
+   "North Korea",
+   "(?<![\\w.])(?:North Koreans?|North Korea|Pyongyang|Kim Jong)(?!\\w)"
+  ],
+  [
+   "Russia",
+   "(?<![\\w.])(?:Russians?|Russia|Moscow|Kremlin|Putin)(?!\\w)"
+  ],
+  [
+   "Ukraine",
+   "(?<![\\w.])(?:Ukrain(?:e|ians?)|Kyiv|Kiev|Zelensky+)(?!\\w)"
+  ],
+  [
+   "Belarus",
+   "(?<![\\w.])(?:Belarus(?:ian)?)(?!\\w)"
+  ],
+  [
+   "Poland",
+   "(?<![\\w.])(?:Poland|Polish|Warsaw)(?!\\w)"
+  ],
+  [
+   "Germany",
+   "(?<![\\w.])(?:Germany?s?|Berlin)(?!\\w)"
+  ],
+  [
+   "France",
+   "(?<![\\w.])(?:France|French|Paris|Macron)(?!\\w)"
+  ],
+  [
+   "Italy",
+   "(?<![\\w.])(?:Italy|Italians?|Rome)(?!\\w)"
+  ],
+  [
+   "Spain",
+   "(?<![\\w.])(?:Spain|Spanish|Madrid)(?!\\w)"
+  ],
+  [
+   "Portugal",
+   "(?<![\\w.])(?:Portugal|Portuguese)(?!\\w)"
+  ],
+  [
+   "Netherlands",
+   "(?<![\\w.])(?:Netherlands|Dutch)(?!\\w)"
+  ],
+  [
+   "Belgium",
+   "(?<![\\w.])(?:Belgi(?:um|an))(?!\\w)"
+  ],
+  [
+   "Switzerland",
+   "(?<![\\w.])(?:Switzerland|Swiss)(?!\\w)"
+  ],
+  [
+   "Austria",
+   "(?<![\\w.])(?:Austrians?|Austria)(?!\\w)"
+  ],
+  [
+   "Hungary",
+   "(?<![\\w.])(?:Hungar(?:y|ian))(?!\\w)"
+  ],
+  [
+   "Czechia",
+   "(?<![\\w.])(?:Czech(?:ia)?)(?!\\w)"
+  ],
+  [
+   "Romania",
+   "(?<![\\w.])(?:Romanians?|Romania)(?!\\w)"
+  ],
+  [
+   "Bulgaria",
+   "(?<![\\w.])(?:Bulgarians?|Bulgaria)(?!\\w)"
+  ],
+  [
+   "Greece",
+   "(?<![\\w.])(?:Greece|Greek|Athens)(?!\\w)"
+  ],
+  [
+   "Serbia",
+   "(?<![\\w.])(?:Serbians?|Serbia)(?!\\w)"
+  ],
+  [
+   "Kosovo",
+   "(?<![\\w.])(?:Kosovo)(?!\\w)"
+  ],
+  [
+   "Croatia",
+   "(?<![\\w.])(?:Croatians?|Croatia)(?!\\w)"
+  ],
+  [
+   "Sweden",
+   "(?<![\\w.])(?:Sweden|Swedish)(?!\\w)"
+  ],
+  [
+   "Norway",
+   "(?<![\\w.])(?:Norway|Norwegian)(?!\\w)"
+  ],
+  [
+   "Finland",
+   "(?<![\\w.])(?:Finland|Finnish)(?!\\w)"
+  ],
+  [
+   "Denmark",
+   "(?<![\\w.])(?:Denmark|Danish)(?!\\w)"
+  ],
+  [
+   "Greenland",
+   "(?<![\\w.])(?:Greenland(?:ic|ers?)?|Nuuk)(?!\\w)"
+  ],
+  [
+   "Ireland",
+   "(?<![\\w.])(?:Ireland|Irish)(?!\\w)"
+  ],
+  [
+   "Iceland",
+   "(?<![\\w.])(?:Iceland)(?!\\w)"
+  ],
+  [
+   "Turkey",
+   "(?<![\\w.])(?:T[uü]rkiye|Turkey|Turkish|Ankara|Istanbul)(?!\\w)"
+  ],
+  [
+   "Georgia",
+   "(?<![\\w.])(?:Tbilisi|Georgians)(?!\\w)"
+  ],
+  [
+   "Armenia",
+   "(?<![\\w.])(?:Armenians?|Armenia)(?!\\w)"
+  ],
+  [
+   "Azerbaijan",
+   "(?<![\\w.])(?:Azerbaijan)(?!\\w)"
+  ],
+  [
+   "Kazakhstan",
+   "(?<![\\w.])(?:Kazakhstan)(?!\\w)"
+  ],
+  [
+   "Israel",
+   "(?<![\\w.])(?:Israelis?|Israel|Netanyahu|Jerusalem|IDF)(?!\\w)"
+  ],
+  [
+   "Palestinian territories",
+   "(?<![\\w.])(?:Palestin(?:e|ians?)|Gaza|West Bank|Hamas)(?!\\w)"
+  ],
+  [
+   "Lebanon",
+   "(?<![\\w.])(?:Leban(?:on|ese)|Beirut|Hezbollah)(?!\\w)"
+  ],
+  [
+   "Syria",
+   "(?<![\\w.])(?:Syrians?|Syria|Damascus)(?!\\w)"
+  ],
+  [
+   "Iraq",
+   "(?<![\\w.])(?:Iraqis?|Iraq|Baghdad)(?!\\w)"
+  ],
+  [
+   "Iran",
+   "(?<![\\w.])(?:Iranians?|Iran|Tehran)(?!\\w)"
+  ],
+  [
+   "Saudi Arabia",
+   "(?<![\\w.])(?:Saudis?|Saudi Arabia|Riyadh)(?!\\w)"
+  ],
+  [
+   "Yemen",
+   "(?<![\\w.])(?:Yemenis?|Yemen|Houthis?)(?!\\w)"
+  ],
+  [
+   "United Arab Emirates",
+   "(?<![\\w.])(?:UAE|U\\.A\\.E\\.|Emirat(?:es|i)|Dubai)(?!\\w)"
+  ],
+  [
+   "Qatar",
+   "(?<![\\w.])(?:Qataris?|Qatar|Doha)(?!\\w)"
+  ],
+  [
+   "Kuwait",
+   "(?<![\\w.])(?:Kuwait)(?!\\w)"
+  ],
+  [
+   "Oman",
+   "(?<![\\w.])(?:Oman)(?!\\w)"
+  ],
+  [
+   "Bahrain",
+   "(?<![\\w.])(?:Bahrain)(?!\\w)"
+  ],
+  [
+   "Jordan",
+   "(?<![\\w.])(?:Jordanians?|Amman)(?!\\w)"
+  ],
+  [
+   "Egypt",
+   "(?<![\\w.])(?:Egypt(?:ians?)?|Cairo)(?!\\w)"
+  ],
+  [
+   "Libya",
+   "(?<![\\w.])(?:Libyans?|Libya)(?!\\w)"
+  ],
+  [
+   "Tunisia",
+   "(?<![\\w.])(?:Tunisians?|Tunisia)(?!\\w)"
+  ],
+  [
+   "Algeria",
+   "(?<![\\w.])(?:Algerians?|Algeria)(?!\\w)"
+  ],
+  [
+   "Morocco",
+   "(?<![\\w.])(?:Morocc(?:o|ans?))(?!\\w)"
+  ],
+  [
+   "Sudan",
+   "(?<![\\w.])(?:(?<!South )Sudan(?:ese)?|Khartoum|Darfur)(?!\\w)"
+  ],
+  [
+   "South Sudan",
+   "(?<![\\w.])(?:South Sudan(?:ese)?)(?!\\w)"
+  ],
+  [
+   "Ethiopia",
+   "(?<![\\w.])(?:Ethiopians?|Ethiopia)(?!\\w)"
+  ],
+  [
+   "Eritrea",
+   "(?<![\\w.])(?:Eritrea)(?!\\w)"
+  ],
+  [
+   "Somalia",
+   "(?<![\\w.])(?:Somalis?|Somalia|Mogadishu|Somaliland)(?!\\w)"
+  ],
+  [
+   "Kenya",
+   "(?<![\\w.])(?:Kenyans?|Kenya|Nairobi)(?!\\w)"
+  ],
+  [
+   "Uganda",
+   "(?<![\\w.])(?:Ugandans?|Uganda)(?!\\w)"
+  ],
+  [
+   "Rwanda",
+   "(?<![\\w.])(?:Rwandans?|Rwanda)(?!\\w)"
+  ],
+  [
+   "DR Congo",
+   "(?<![\\w.])(?:(?<!Republic of the )Congo(?!-Brazzaville)(?:lese)?|Democratic Republic of (?:the )?Congo|DRC|Kinshasa)(?!\\w)"
+  ],
+  [
+   "Republic of the Congo",
+   "(?<![\\w.])(?:Congo-Brazzaville|Brazzaville)(?!\\w)"
+  ],
+  [
+   "Tanzania",
+   "(?<![\\w.])(?:Tanzanians?|Tanzania)(?!\\w)"
+  ],
+  [
+   "Mozambique",
+   "(?<![\\w.])(?:Mozambique)(?!\\w)"
+  ],
+  [
+   "Zimbabwe",
+   "(?<![\\w.])(?:Zimbabweans?|Zimbabwe)(?!\\w)"
+  ],
+  [
+   "Zambia",
+   "(?<![\\w.])(?:Zambians?|Zambia)(?!\\w)"
+  ],
+  [
+   "South Africa",
+   "(?<![\\w.])(?:South Africans?|South Africa)(?!\\w)"
+  ],
+  [
+   "Nigeria",
+   "(?<![\\w.])(?:Nigerians?|Nigeria|Abuja|Lagos)(?!\\w)"
+  ],
+  [
+   "Ghana",
+   "(?<![\\w.])(?:Ghana(?:ians?)?)(?!\\w)"
+  ],
+  [
+   "Mali",
+   "(?<![\\w.])(?:Malians?|Mali|Bamako)(?!\\w)"
+  ],
+  [
+   "Niger",
+   "(?<![\\w.])(?:Niger|Niamey)(?!\\w)"
+  ],
+  [
+   "Burkina Faso",
+   "(?<![\\w.])(?:Burkina Faso)(?!\\w)"
+  ],
+  [
+   "Senegal",
+   "(?<![\\w.])(?:Senegal(?:ese)?)(?!\\w)"
+  ],
+  [
+   "Cameroon",
+   "(?<![\\w.])(?:Cameroon)(?!\\w)"
+  ],
+  [
+   "Liberia",
+   "(?<![\\w.])(?:Liberians?|Liberia)(?!\\w)"
+  ],
+  [
+   "Afghanistan",
+   "(?<![\\w.])(?:Afghans?|Afghanistan|Kabul|Taliban)(?!\\w)"
+  ],
+  [
+   "Bangladesh",
+   "(?<![\\w.])(?:Bangladeshis?|Bangladesh|Dhaka)(?!\\w)"
+  ],
+  [
+   "Sri Lanka",
+   "(?<![\\w.])(?:Sri Lankans?|Sri Lanka|Colombo)(?!\\w)"
+  ],
+  [
+   "Nepal",
+   "(?<![\\w.])(?:Nepal(?:i|ese)?|Kathmandu)(?!\\w)"
+  ],
+  [
+   "Myanmar",
+   "(?<![\\w.])(?:Myanmar|Burmese|Rohingya)(?!\\w)"
+  ],
+  [
+   "Thailand",
+   "(?<![\\w.])(?:Thai(?:land)?|Bangkok)(?!\\w)"
+  ],
+  [
+   "Vietnam",
+   "(?<![\\w.])(?:Vietnam(?:ese)?|Hanoi)(?!\\w)"
+  ],
+  [
+   "Cambodia",
+   "(?<![\\w.])(?:Cambodians?|Cambodia)(?!\\w)"
+  ],
+  [
+   "Malaysia",
+   "(?<![\\w.])(?:Malaysians?|Malaysia)(?!\\w)"
+  ],
+  [
+   "Singapore",
+   "(?<![\\w.])(?:Singapore(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Indonesia",
+   "(?<![\\w.])(?:Indonesians?|Indonesia|Jakarta|Bali|Sulawesi|Sumatra)(?!\\w)"
+  ],
+  [
+   "Philippines",
+   "(?<![\\w.])(?:Philippines?|Filipinos?|Manila)(?!\\w)"
+  ],
+  [
+   "Australia",
+   "(?<![\\w.])(?:Australians?|Australia|Sydney|Canberra|Melbourne|Queensland)(?!\\w)"
+  ],
+  [
+   "New Zealand",
+   "(?<![\\w.])(?:New Zealand(?:ers?)?)(?!\\w)"
+  ],
+  [
+   "Canada",
+   "(?<![\\w.])(?:Canadians?|Canada|Ottawa|Toronto)(?!\\w)"
+  ],
+  [
+   "Mexico",
+   "(?<![\\w.])(?:Mexicans?|Mexico)(?!\\w)"
+  ],
+  [
+   "Cuba",
+   "(?<![\\w.])(?:Cubans?|Cuba|Havana)(?!\\w)"
+  ],
+  [
+   "Haiti",
+   "(?<![\\w.])(?:Haitians?|Haiti)(?!\\w)"
+  ],
+  [
+   "Venezuela",
+   "(?<![\\w.])(?:Venezuelans?|Venezuela|Caracas|Maduro)(?!\\w)"
+  ],
+  [
+   "Colombia",
+   "(?<![\\w.])(?:Colombians?|Colombia|Bogot[aá])(?!\\w)"
+  ],
+  [
+   "Brazil",
+   "(?<![\\w.])(?:Brazil(?:ians?)?)(?!\\w)"
+  ],
+  [
+   "Argentina",
+   "(?<![\\w.])(?:Argentin(?:a|es?|ians?)|Milei)(?!\\w)"
+  ],
+  [
+   "Chile",
+   "(?<![\\w.])(?:Chileans?|Chile)(?!\\w)"
+  ],
+  [
+   "Peru",
+   "(?<![\\w.])(?:Peruvians?|Peru)(?!\\w)"
+  ],
+  [
+   "Ecuador",
+   "(?<![\\w.])(?:Ecuador(?:ians?|eans?)?)(?!\\w)"
+  ],
+  [
+   "Bolivia",
+   "(?<![\\w.])(?:Bolivians?|Bolivia)(?!\\w)"
+  ],
+  [
+   "Panama",
+   "(?<![\\w.])(?:Panama)(?!\\w)"
+  ],
+  [
+   "Chad",
+   "(?<![\\w.])(?:Chadians?|Chad(?!\\s[A-Z][a-z]+(?:\\s|$))|N[’']Djamena)(?!\\w)"
+  ],
+  [
+   "Benin",
+   "(?<![\\w.])(?:Benin(?:ese)?|Cotonou)(?!\\w)"
+  ],
+  [
+   "Togo",
+   "(?<![\\w.])(?:Togo(?:lese)?)(?!\\w)"
+  ],
+  [
+   "Guinea",
+   "(?<![\\w.])(?:(?<!New )(?<!Equatorial )Guinea(?!-Bissau)(?:ans?)?|Conakry)(?!\\w)"
+  ],
+  [
+   "Guinea-Bissau",
+   "(?<![\\w.])(?:Guinea-Bissau)(?!\\w)"
+  ],
+  [
+   "Equatorial Guinea",
+   "(?<![\\w.])(?:Equatorial Guinea)(?!\\w)"
+  ],
+  [
+   "Papua New Guinea",
+   "(?<![\\w.])(?:Papua New Guinea)(?!\\w)"
+  ],
+  [
+   "Ivory Coast",
+   "(?<![\\w.])(?:Ivory Coast|Côte d[’', ]+Ivoire|Ivorians?|Abidjan)(?!\\w)"
+  ],
+  [
+   "Gabon",
+   "(?<![\\w.])(?:Gabon(?:ese)?)(?!\\w)"
+  ],
+  [
+   "Central African Republic",
+   "(?<![\\w.])(?:Central African Republic|Bangui)(?!\\w)"
+  ],
+  [
+   "Angola",
+   "(?<![\\w.])(?:Angolans?|Angola)(?!\\w)"
+  ],
+  [
+   "Namibia",
+   "(?<![\\w.])(?:Namibians?|Namibia)(?!\\w)"
+  ],
+  [
+   "Botswana",
+   "(?<![\\w.])(?:Botswana)(?!\\w)"
+  ],
+  [
+   "Malawi",
+   "(?<![\\w.])(?:Malawi(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Madagascar",
+   "(?<![\\w.])(?:Madagascar|Malagasy)(?!\\w)"
+  ],
+  [
+   "Burundi",
+   "(?<![\\w.])(?:Burundi(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Sierra Leone",
+   "(?<![\\w.])(?:Sierra Leone(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Gambia",
+   "(?<![\\w.])(?:Gambians?|Gambia)(?!\\w)"
+  ],
+  [
+   "Mauritania",
+   "(?<![\\w.])(?:Mauritanians?|Mauritania)(?!\\w)"
+  ],
+  [
+   "Djibouti",
+   "(?<![\\w.])(?:Djibouti)(?!\\w)"
+  ],
+  [
+   "Comoros",
+   "(?<![\\w.])(?:Comoros|Comorians?)(?!\\w)"
+  ],
+  [
+   "Lesotho",
+   "(?<![\\w.])(?:Lesotho)(?!\\w)"
+  ],
+  [
+   "Eswatini",
+   "(?<![\\w.])(?:Eswatini)(?!\\w)"
+  ],
+  [
+   "Uruguay",
+   "(?<![\\w.])(?:Uruguay(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Paraguay",
+   "(?<![\\w.])(?:Paraguay(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Guatemala",
+   "(?<![\\w.])(?:Guatemala(?:ns?)?)(?!\\w)"
+  ],
+  [
+   "Honduras",
+   "(?<![\\w.])(?:Hondura(?:s|ns?))(?!\\w)"
+  ],
+  [
+   "El Salvador",
+   "(?<![\\w.])(?:El Salvador|Salvadorans?|Bukele)(?!\\w)"
+  ],
+  [
+   "Nicaragua",
+   "(?<![\\w.])(?:Nicaragua(?:ns?)?)(?!\\w)"
+  ],
+  [
+   "Costa Rica",
+   "(?<![\\w.])(?:Costa Ricans?|Costa Rica)(?!\\w)"
+  ],
+  [
+   "Dominican Republic",
+   "(?<![\\w.])(?:Dominican Republic)(?!\\w)"
+  ],
+  [
+   "Jamaica",
+   "(?<![\\w.])(?:Jamaicans?|Jamaica)(?!\\w)"
+  ],
+  [
+   "Guyana",
+   "(?<![\\w.])(?:Guyan(?:a|ese))(?!\\w)"
+  ],
+  [
+   "Trinidad and Tobago",
+   "(?<![\\w.])(?:Trinidad)(?!\\w)"
+  ],
+  [
+   "Moldova",
+   "(?<![\\w.])(?:Moldovans?|Moldova)(?!\\w)"
+  ],
+  [
+   "Slovakia",
+   "(?<![\\w.])(?:Slovak(?:ia|s)?)(?!\\w)"
+  ],
+  [
+   "Slovenia",
+   "(?<![\\w.])(?:Sloveni(?:a|ans?))(?!\\w)"
+  ],
+  [
+   "Bosnia",
+   "(?<![\\w.])(?:Bosnia(?:ns?)?|Sarajevo)(?!\\w)"
+  ],
+  [
+   "Albania",
+   "(?<![\\w.])(?:Albanians?|Albania)(?!\\w)"
+  ],
+  [
+   "North Macedonia",
+   "(?<![\\w.])(?:Macedonians?|North Macedonia)(?!\\w)"
+  ],
+  [
+   "Montenegro",
+   "(?<![\\w.])(?:Montenegr(?:o|ins?))(?!\\w)"
+  ],
+  [
+   "Lithuania",
+   "(?<![\\w.])(?:Lithuanians?|Lithuania)(?!\\w)"
+  ],
+  [
+   "Latvia",
+   "(?<![\\w.])(?:Latvians?|Latvia)(?!\\w)"
+  ],
+  [
+   "Estonia",
+   "(?<![\\w.])(?:Estonians?|Estonia)(?!\\w)"
+  ],
+  [
+   "Mongolia",
+   "(?<![\\w.])(?:Mongolians?|Mongolia)(?!\\w)"
+  ],
+  [
+   "Laos",
+   "(?<![\\w.])(?:Laos|Laotians?)(?!\\w)"
+  ],
+  [
+   "Maldives",
+   "(?<![\\w.])(?:Maldiv(?:es|ians?))(?!\\w)"
+  ],
+  [
+   "Bhutan",
+   "(?<![\\w.])(?:Bhutan(?:ese)?)(?!\\w)"
+  ],
+  [
+   "Uzbekistan",
+   "(?<![\\w.])(?:Uzbek(?:istan|s)?)(?!\\w)"
+  ],
+  [
+   "Kyrgyzstan",
+   "(?<![\\w.])(?:Kyrgyz(?:stan)?)(?!\\w)"
+  ],
+  [
+   "Tajikistan",
+   "(?<![\\w.])(?:Tajik(?:istan|s)?)(?!\\w)"
+  ],
+  [
+   "Turkmenistan",
+   "(?<![\\w.])(?:Turkmen(?:istan)?)(?!\\w)"
+  ],
+  [
+   "Fiji",
+   "(?<![\\w.])(?:Fiji(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Cyprus",
+   "(?<![\\w.])(?:Cyprus|Cypriots?|Nicosia)(?!\\w)"
+  ],
+  [
+   "Belize",
+   "(?<![\\w.])(?:Belize(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Suriname",
+   "(?<![\\w.])(?:Surinam(?:e|ese)?)(?!\\w)"
+  ],
+  [
+   "Puerto Rico",
+   "(?<![\\w.])(?:Puerto Ric(?:o|ans?))(?!\\w)"
+  ],
+  [
+   "Brunei",
+   "(?<![\\w.])(?:Brunei(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Timor-Leste",
+   "(?<![\\w.])(?:Timor-Leste|East Timor(?:ese)?)(?!\\w)"
+  ],
+  [
+   "Solomon Islands",
+   "(?<![\\w.])(?:Solomon Island(?:s|ers?)|Honiara)(?!\\w)"
+  ],
+  [
+   "New Caledonia",
+   "(?<![\\w.])(?:New Caledonia(?:ns?)?|Nouméa|Kanaks?)(?!\\w)"
+  ],
+  [
+   "Falkland Islands",
+   "(?<![\\w.])(?:Falklands?|Falkland Islanders?|Malvinas)(?!\\w)"
+  ],
+  [
+   "Western Sahara",
+   "(?<![\\w.])(?:Western Sahara|Sahrawis?|Polisario)(?!\\w)"
+  ],
+  [
+   "Antarctica",
+   "(?<![\\w.])(?:Antarctica?)(?!\\w)"
+  ],
+  [
+   "Luxembourg",
+   "(?<![\\w.])(?:Luxembourg(?:ers?|ish)?)(?!\\w)"
+  ],
+  [
+   "Malta",
+   "(?<![\\w.])(?:Malta|Maltese|Valletta)(?!\\w)"
+  ],
+  [
+   "Monaco",
+   "(?<![\\w.])(?:Monaco|Mon[eé]gasques?)(?!\\w)"
+  ],
+  [
+   "Andorra",
+   "(?<![\\w.])(?:Andorrans?|Andorra)(?!\\w)"
+  ],
+  [
+   "Liechtenstein",
+   "(?<![\\w.])(?:Liechtenstein)(?!\\w)"
+  ],
+  [
+   "San Marino",
+   "(?<![\\w.])(?:San Marino)(?!\\w)"
+  ],
+  [
+   "Vatican City",
+   "(?<![\\w.])(?:Vatican|Holy See)(?!\\w)"
+  ],
+  [
+   "Mauritius",
+   "(?<![\\w.])(?:Mauritius|Mauritians?)(?!\\w)"
+  ],
+  [
+   "Seychelles",
+   "(?<![\\w.])(?:Seychelles|Seychellois)(?!\\w)"
+  ],
+  [
+   "Cape Verde",
+   "(?<![\\w.])(?:Cape Verde(?:ans?)?|Cabo Verde)(?!\\w)"
+  ],
+  [
+   "Sao Tome and Principe",
+   "(?<![\\w.])(?:S[aã]o Tom[eé])(?!\\w)"
+  ],
+  [
+   "Bahamas",
+   "(?<![\\w.])(?:Bahamas|Bahamians?|Nassau(?! County))(?!\\w)"
+  ],
+  [
+   "Barbados",
+   "(?<![\\w.])(?:Barbados|Barbadians?)(?!\\w)"
+  ],
+  [
+   "Grenada",
+   "(?<![\\w.])(?:Grenada|Grenadians?)(?!\\w)"
+  ],
+  [
+   "Saint Lucia",
+   "(?<![\\w.])(?:(?:Saint|St\\.?) Lucians?|(?:Saint|St\\.?) Lucia)(?!\\w)"
+  ],
+  [
+   "Saint Vincent and the Grenadines",
+   "(?<![\\w.])(?:Grenadines|Vincentians?)(?!\\w)"
+  ],
+  [
+   "Saint Kitts and Nevis",
+   "(?<![\\w.])(?:(?:Saint|St\\.?) Kitts)(?!\\w)"
+  ],
+  [
+   "Antigua and Barbuda",
+   "(?<![\\w.])(?:Antigua(?:ns?)?(?! Guatemala)|Barbuda)(?!\\w)"
+  ],
+  [
+   "Dominica",
+   "(?<![\\w.])(?:Dominica)(?!\\w)"
+  ],
+  [
+   "Vanuatu",
+   "(?<![\\w.])(?:Vanuatu)(?!\\w)"
+  ],
+  [
+   "Samoa",
+   "(?<![\\w.])(?:(?<!American )Samoa(?:ns?)?)(?!\\w)"
+  ],
+  [
+   "Tonga",
+   "(?<![\\w.])(?:Tongans?|Tonga)(?!\\w)"
+  ],
+  [
+   "Palau",
+   "(?<![\\w.])(?:Palau(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Micronesia",
+   "(?<![\\w.])(?:Micronesians?|Micronesia)(?!\\w)"
+  ],
+  [
+   "Marshall Islands",
+   "(?<![\\w.])(?:Marshall Islands|Marshallese)(?!\\w)"
+  ],
+  [
+   "Kiribati",
+   "(?<![\\w.])(?:Kiribati)(?!\\w)"
+  ],
+  [
+   "Nauru",
+   "(?<![\\w.])(?:Nauru(?:ans?)?)(?!\\w)"
+  ],
+  [
+   "Tuvalu",
+   "(?<![\\w.])(?:Tuvalu(?:ans?)?)(?!\\w)"
+  ]
+ ],
+ "sectors": [
+  [
+   "the economy",
+   "(?i)\\b(?:econom(?:y|ic)|markets?|stocks?|trade|tariffs?|inflation|jobs|investors?|recession|exports?|imports?)\\b"
+  ],
+  [
+   "energy",
+   "(?i)\\b(?:oil|gas|energy|power grid|fuel|electricity|opec)\\b"
+  ],
+  [
+   "security",
+   "(?i)\\b(?:military|army|troops|missiles?|war|strikes? on|defen[cs]e|militants?|terror\\w*|nuclear|security)\\b"
+  ],
+  [
+   "diplomacy",
+   "(?i)\\b(?:sanctions?|diplomat\\w*|foreign minister|treaty|united nations|u\\.?n\\.?|nato|allies|ambassador|negotiat\\w+)\\b"
+  ],
+  [
+   "health",
+   "(?i)\\b(?:health|hospitals?|disease|virus|outbreak|cholera|vaccines?|medical)\\b"
+  ],
+  [
+   "migration",
+   "(?i)\\b(?:refugees?|migrants?|displaced|asylum|stranded|fled|flee(?:ing)?)\\b"
+  ],
+  [
+   "food and water",
+   "(?i)\\b(?:food|famine|crops?|farm\\w*|drought|water supply)\\b"
+  ],
+  [
+   "transport",
+   "(?i)\\b(?:flights?|airports?|airlines?|railways?|shipping|ports?|highways?|roads? closed)\\b"
+  ],
+  [
+   "climate",
+   "(?i)\\b(?:climate|emissions|warming|el ni[nñ]o|record (?:heat|temperature))\\b"
+  ],
+  [
+   "law and rights",
+   "(?i)\\b(?:court|law|legislation|rights|constitution\\w*|ban(?:s|ned)?)\\b"
+  ]
+ ],
+ "stakes": {
+  "sport": [
+   "(?i)\\b(?:world cup|olympic\\w*|grand slam|champions? league|championships?|finals?|titles?|gold|silver|trophy|world record|retire[sd]?|retirement|sack(?:s|ed)|fired|trad(?:e|es|ed|ing)|blockbuster|doping|dies|dead|banned|suspend\\w*)\\b",
+   "(?i)\\b(?:win(?:s|ning)?|won|beats?|victory|defeat(?:s|ed)?|lead(?:s|ers?)?|injur\\w+|surgery|sign(?:s|ed|ing)?|transfer|appoint\\w*|replace[sd]?|draw|debut|record|coach|manager|captain|test|derby|qualif\\w+)\\b"
+  ],
+  "technology": [
+   "(?i)\\b(?:breach\\w*|hack\\w*|cyber ?attacks?|vulnerabilit\\w+|exploits?|antitrust|ban(?:s|ned)?|courts?|judge|law|congress|senate|outage|fine[ds]?|lawsuits?|sues?|sued|acqui\\w+|billions?|recalls?|regulat\\w+|investigat\\w+)\\b",
+   "(?i)\\b(?:launch\\w*|unveil\\w*|releas\\w+|chips?|models?|funding|raises|millions?|nvidia|openai|anthropic|google|apple|microsoft|meta|security|privacy|layoffs?|robots?)\\b"
+  ],
+  "science": [
+   "(?i)\\b(?:outbreak|pandemic|epidemic|approv\\w+|first evidence|discover\\w*|breakthrough|cure|vaccines?|record (?:heat|temperature)|kill(?:s|ed)|dead|deaths?|ban(?:s|ned)?|law|extinct\\w*|landing|storms?|floods?)\\b",
+   "(?i)\\b(?:study|found|find(?:s|ing)?|astronomers|researchers|scientists|species|trials?|emissions|climate|mission|nasa|isro|telescope|galaxy|evidence|reveal\\w*|treatment|drug|patients|hospitals?)\\b"
+  ],
+  "business": [
+   "(?i)\\b(?:tariffs?|interest rates?|central bank|rbi|fed|inflation|recession|bankrupt\\w*|merg\\w+|acqui\\w+|takeover|billions?|ban(?:s|ned)?|sanctions?|defaults?|layoffs?|crash\\w*|strikes?|stops? export\\w*|export (?:ban|curbs?)|trade war|antitrust)\\b",
+   "(?i)\\b(?:profits?|shares|stocks?|prices?|deals?|imports?|exports?|jobs|regulat\\w+|ipo|gdp|investors?|funds?|markets?|sales|growth|oil|gold)\\b"
+  ],
+  "culture": [
+   "(?i)\\b(?:dies|dead|died|death|oscars?|grammys?|emmys?|golden globes?|nobel|booker|pulitzer|charged|convicted|arrested|sues?|sued|banned|denies certification|censor\\w*|box office|honours list)\\b",
+   "(?i)\\b(?:albums?|announces?|premieres?|awards?|festival|releases?|hosts?|tour|cancel\\w*|exhibition|museum|sequel|stream\\w*|returns?)\\b"
+  ]
+ },
+ "paths": [
+  [
+   "sport",
+   "(?i)(?:^|/)(?:sports?|football|cricket|tennis|nfl|nba|soccer|college-football|f1|golf|rugby)(?:/|$)"
+  ],
+  [
+   "culture",
+   "(?i)(?:^|/)(?:entertainment|culture|arts?|lifestyle|life-style|trending|celebrity|movies|music|travel|food|fashion|viral)(?:/|$)"
+  ],
+  [
+   "business",
+   "(?i)(?:^|/)(?:business|economy|markets?|money|companies|industry)(?:/|$)"
+  ],
+  [
+   "technology",
+   "(?i)(?:^|/)(?:technology|tech|gadgets|ai)(?:/|$)"
+  ],
+  [
+   "science",
+   "(?i)(?:^|/)(?:science|health|environment|climate|wellness)(?:/|$)"
+  ]
+ ],
+ "interests": {
+  "sport": [
+   [
+    "football",
+    "Football (soccer)",
+    "(?<!\\w)(?:Premier League|La Liga|Serie A|Bundesliga|Ligue 1|Champions League|Europa League|FIFA|UEFA|AFCON|[Gg]oalkeeper|[Ss]triker|[Mm]idfielder|Arsenal|Liverpool|Chelsea|Tottenham|Everton|Man(?:chester)? (?:United|City|Utd)|Real Madrid|Barcelona|Bayern|Juventus|Lionel Messi|Ronaldo|ISL|Women's Super League|WSL)(?!\\w)",
+    "(?i)/(?:football|soccer)/"
+   ],
+   [
+    "cricket",
+    "Cricket",
+    "(?<!\\w)(?:[Cc]ricket\\w*|IPL|ODIs?|T20\\w*|BCCI|ICC|Ashes|[Ww]ickets?|[Bb]atter|[Bb]owler|Big Bash|Hazare|Ranji|Kohli|Bumrah|Stokes)(?!\\w)",
+    "(?i)/cricket/|espncricinfo"
+   ],
+   [
+    "tennis",
+    "Tennis",
+    "(?<!\\w)(?:[Tt]ennis|Australian Open|Wimbledon|Roland Garros|French Open|ATP|WTA|Djokovic|Alcaraz|Sinner|Swiatek|Sabalenka|Raducanu|Gauff|United Cup)(?!\\w)",
+    "(?i)/tennis/"
+   ],
+   [
+    "basketball",
+    "Basketball",
+    "(?<!\\w)(?:NBA|WNBA|[Bb]asketball|Lakers|Warriors|Knicks|Celtics|Spurs history|Wembanyama|LeBron)(?!\\w)",
+    "(?i)/(?:nba|wnba|basketball)/"
+   ],
+   [
+    "american-football",
+    "American football",
+    "(?<!\\w)(?:NFL|[Qq]uarterback|Super Bowl|touchdown|[Cc]ollege [Ff]ootball|CFP|Rose Bowl|Sugar Bowl)(?!\\w)",
+    "(?i)/(?:nfl|college-football)/"
+   ],
+   [
+    "motorsport",
+    "Motorsport",
+    "(?<!\\w)(?:Formula (?:1|One|E)|F1|Grand Prix|MotoGP|NASCAR|Dakar Rally|Verstappen|Hamilton's Ferrari|Norris)(?!\\w)",
+    "(?i)/(?:formula1|f1|motorsport|motogp)/"
+   ],
+   [
+    "rugby",
+    "Rugby",
+    "(?<!\\w)(?:[Rr]ugby|Six Nations|All Blacks|Springboks|British and Irish Lions)(?!\\w)",
+    "(?i)/rugby[\\w-]*/"
+   ],
+   [
+    "hockey",
+    "Ice hockey",
+    "(?<!\\w)(?:NHL|[Ii]ce hockey|Stanley Cup|World Juniors|Winter Classic)(?!\\w)",
+    "(?i)/nhl/|/hockey/nhl"
+   ],
+   [
+    "baseball",
+    "Baseball",
+    "(?<!\\w)(?:MLB|[Bb]aseball|World Series|Yankees|Dodgers|Mets)(?!\\w)",
+    "(?i)/mlb/"
+   ],
+   [
+    "golf",
+    "Golf",
+    "(?<!\\w)(?:[Gg]olf\\w*|PGA|Ryder Cup|LIV|the Masters|McIlroy|Scheffler)(?!\\w)",
+    "(?i)/golf/"
+   ],
+   [
+    "combat",
+    "Boxing and MMA",
+    "(?<!\\w)(?:[Bb]oxing|[Bb]oxer|UFC|MMA|[Hh]eavyweight)(?!\\w)",
+    "(?i)/(?:boxing|mma|ufc)/"
+   ],
+   [
+    "olympics",
+    "Athletics and Olympics",
+    "(?<!\\w)(?:Olympi\\w+|[Aa]thletics|[Mm]arathon|sprinter|Commonwealth Games|Asian Games|Paralympi\\w+)(?!\\w)",
+    "(?i)/(?:olympics|athletics)/"
+   ],
+   [
+    "chess",
+    "Chess",
+    "(?<!\\w)(?:[Cc]hess|[Gg]randmaster|FIDE|Carlsen|Gukesh)(?!\\w)",
+    "(?i)/chess/"
+   ]
+  ],
+  "technology": [
+   [
+    "ai",
+    "Artificial intelligence",
+    "(?<!\\w)(?:AI|A\\.I\\.|[Aa]rtificial intelligence|OpenAI|ChatGPT|Anthropic|Claude|Gemini|DeepSeek|Grok|[Cc]hatbots?|[Ll]anguage models?)(?!\\w)",
+    "(?i)/(?:ai|artificial-intelligence)/"
+   ],
+   [
+    "security",
+    "Hacking and privacy",
+    "(?<!\\w)(?:[Hh]ack\\w*|[Cc]yber\\w*|[Bb]reach\\w*|[Mm]alware|[Rr]ansomware|[Vv]ulnerabilit\\w+|[Pp]rivacy|[Ss]urveillance|[Pp]hishing)(?!\\w)",
+    "(?i)/security/"
+   ],
+   [
+    "gadgets",
+    "Phones and gadgets",
+    "(?<!\\w)(?:iPhones?|iPads?|Android|Pixel|Galaxy|[Ss]martphones?|[Ll]aptops?|[Ww]earables?|[Hh]eadphones|[Ss]mart ?glasses)(?!\\w)",
+    "(?i)/(?:gadgets|gear|reviews)/"
+   ],
+   [
+    "chips",
+    "Chips and computing",
+    "(?<!\\w)(?:[Cc]hips?|[Cc]hipmak\\w+|[Ss]emiconductors?|Nvidia|TSMC|Intel|AMD|[Dd]ata cent(?:er|re)s?|[Qq]uantum)(?!\\w)",
+    "(?i)/semiconductors?/"
+   ],
+   [
+    "social",
+    "Social media",
+    "(?<!\\w)(?:[Ss]ocial media|TikTok|Instagram|Facebook|Meta|YouTube|Snapchat|Reddit|WhatsApp|Bluesky)(?!\\w)",
+    "(?i)/social-media/"
+   ],
+   [
+    "gaming",
+    "Video games",
+    "(?<!\\w)(?:[Vv]ideo ?games?|[Gg]amers?|PlayStation|Xbox|Nintendo|Steam|GTA|[Ee]sports)(?!\\w)",
+    "(?i)/(?:gaming|games)/"
+   ],
+   [
+    "vehicles",
+    "Electric cars and robots",
+    "(?<!\\w)(?:EVs?|[Ee]lectric (?:cars?|vehicles?)|Tesla|BYD|[Rr]obotaxis?|Waymo|[Ss]elf-driving|[Rr]obots?|[Hh]umanoids?|[Dd]rones?)(?!\\w)",
+    "(?i)/(?:transportation|cars|robotics)/"
+   ]
+  ],
+  "science": [
+   [
+    "space",
+    "Space",
+    "(?<!\\w)(?:NASA|ISRO|SpaceX|[Ss]pace(?:craft|flight| station| telescope)?|[Aa]stronom\\w+|[Gg]alax(?:y|ies)|Mars|[Mm]oon|[Ll]unar|[Aa]steroids?|[Rr]ockets?|[Tt]elescope)(?!\\w)",
+    "(?i)/space[\\w-]*/"
+   ],
+   [
+    "health",
+    "Health and medicine",
+    "(?<!\\w)(?:[Hh]ealth\\w*|[Cc]ancer|[Vv]accin\\w+|[Dd]iseases?|[Dd]rugs?|[Pp]atients?|[Hh]ospitals?|[Oo]utbreak|[Vv]irus|[Mm]edic\\w+|[Dd]octors?|NHS|[Ss]moking)(?!\\w)",
+    "(?i)/(?:health|medicine|wellness)[\\w-]*/"
+   ],
+   [
+    "climate",
+    "Climate and weather",
+    "(?<!\\w)(?:[Cc]limate|[Ee]missions|[Ww]arming|[Hh]eatwaves?|[Rr]ecord heat|[Ss]torms?|[Rr]ainfall|[Cc]arbon|El Ni[nñ]o|[Gg]laciers?|[Rr]enewables?)(?!\\w)",
+    "(?i)/(?:climate|environment)[\\w-]*/"
+   ],
+   [
+    "wildlife",
+    "Animals and nature",
+    "(?<!\\w)(?:[Ss]pecies|[Ww]ildlife|[Aa]nimals?|[Bb]irds?|[Ww]hales?|[Ee]lephants?|[Tt]igers?|[Ff]orests?|[Cc]oral|[Cc]onservation\\w*|[Bb]iodiversity)(?!\\w)",
+    "(?i)/(?:wildlife|animals|plants-animals)/"
+   ],
+   [
+    "past",
+    "Fossils and ancient history",
+    "(?<!\\w)(?:[Ff]ossils?|[Dd]inosaurs?|[Aa]rchaeolog\\w+|[Aa]ncient|[Pp]rehistoric|[Nn]eanderthals?|[Tt]ombs?)(?!\\w)",
+    "(?i)/(?:archaeology|fossils)[\\w-]*/"
+   ],
+   [
+    "physics",
+    "Physics and chemistry",
+    "(?<!\\w)(?:[Pp]hysic\\w+|[Qq]uantum|[Pp]articles?|[Nn]eutrinos?|[Cc]hemi\\w+|[Ff]usion|[Mm]olecul\\w+|[Ss]upercond\\w+)(?!\\w)",
+    "(?i)/(?:physics|chemistry)[\\w-]*/"
+   ]
+  ],
+  "business": [
+   [
+    "markets",
+    "Markets and investing",
+    "(?<!\\w)(?:[Ss]tocks?|[Ss]hares|[Ii]nvestors?|Sensex|Nifty|Nasdaq|Dow|S&P|Wall Street|[Bb]onds?|IPOs?|[Gg]old|[Ff]unds?)(?!\\w)",
+    "(?i)/(?:markets?|investing|stocks?)/"
+   ],
+   [
+    "trade",
+    "Trade and tariffs",
+    "(?<!\\w)(?:[Tt]ariffs?|[Tt]rade (?:war|deal|pact|talks|tensions|agreement)|[Ee]xports?|[Ii]mports?|WTO|[Ss]anctions?)(?!\\w)",
+    "(?i)/trade/"
+   ],
+   [
+    "economy",
+    "Jobs, prices and rates",
+    "(?<!\\w)(?:[Ii]nflation|[Ii]nterest rates?|RBI|Fed|GDP|[Uu]nemployment|[Jj]obs?|[Ww]ages?|[Ee]conom(?:y|ic)|GST|[Tt]axe?s?|[Pp]rices?)(?!\\w)",
+    "(?i)/economy/"
+   ],
+   [
+    "energy",
+    "Energy",
+    "(?<!\\w)(?:[Oo]il|[Gg]as|OPEC|[Ss]olar|[Ww]ind power|[Ee]lectricity|[Ee]nergy|[Nn]uclear power|[Pp]etrol|[Cc]oal|[Ff]uel)(?!\\w)",
+    "(?i)/energy/"
+   ],
+   [
+    "crypto",
+    "Crypto",
+    "(?<!\\w)(?:[Cc]rypto\\w*|[Bb]itcoin|[Ee]thereum|[Ss]tablecoins?|[Bb]lockchain)(?!\\w)",
+    "(?i)/crypto\\w*/"
+   ],
+   [
+    "startups",
+    "Start-ups and companies",
+    "(?<!\\w)(?:[Ss]tart-?ups?|[Ff]unding|[Vv]enture capital|[Mm]erger|[Aa]cqui\\w+|CEO|[Tt]akeover|[Ll]ayoffs?)(?!\\w)",
+    "(?i)/(?:startups?|companies)/"
+   ]
+  ],
+  "culture": [
+   [
+    "film",
+    "Film",
+    "(?<!\\w)(?:[Ff]ilms?|[Mm]ovies?|[Cc]inema|Oscars?|Hollywood|Bollywood|[Bb]ox [Oo]ffice|[Aa]ctor|[Aa]ctress|[Dd]irector)(?!\\w)",
+    "(?i)/(?:movies?|film)/"
+   ],
+   [
+    "tv",
+    "TV and streaming",
+    "(?<!\\w)(?:TV|[Tt]elevision|Netflix|HBO|Disney|[Ss]eason \\d|[Ss]tream\\w+|BBC drama|[Ss]itcom|[Ss]eries)(?!\\w)",
+    "(?i)/(?:tv|television)/"
+   ],
+   [
+    "music",
+    "Music",
+    "(?<!\\w)(?:[Mm]usic\\w*|[Aa]lbums?|[Ss]ongs?|[Ss]ingers?|[Rr]apper|Grammys?|[Cc]oncert|[Tt]our|Taylor Swift|[Bb]and|K-pop|BTS)(?!\\w)",
+    "(?i)/music/|pitchfork|rollingstone\\.com/music"
+   ],
+   [
+    "books",
+    "Books",
+    "(?<!\\w)(?:[Bb]ooks?|[Nn]ovel\\w*|[Aa]uthors?|[Ww]riters?|Booker|Pulitzer|[Pp]oet\\w*|[Ll]iterary)(?!\\w)",
+    "(?i)/books?/"
+   ],
+   [
+    "art",
+    "Art and theatre",
+    "(?<!\\w)(?:[Mm]useums?|[Ee]xhibition|[Pp]aint\\w+|[Aa]rtists?|[Tt]heat(?:re|er)|Broadway|[Mm]usical|[Gg]aller(?:y|ies)|[Dd]ance)(?!\\w)",
+    "(?i)/(?:arts?|theat(?:re|er)|design|dance)/"
+   ],
+   [
+    "fashion",
+    "Fashion",
+    "(?<!\\w)(?:[Ff]ashion|Vogue|[Dd]esigners?|[Rr]unway|[Cc]outure|[Mm]odel(?:s|ling))(?!\\w)",
+    "(?i)/(?:fashion|style)/"
+   ]
+  ]
+ },
+ "topics": [
+  [
+   "world",
+   "World and conflict",
+   [
+    "military strikes, war and armed conflict between countries",
+    "ceasefire and peace talks, diplomacy and sanctions",
+    "president and foreign ministers talk with other countries, ambassador at the United Nations",
+    "militants attack soldiers, rebels and airstrikes"
+   ]
+  ],
+  [
+   "politics",
+   "Politics and public affairs",
+   [
+    "parliament passes a law, government and opposition parties",
+    "election campaign and candidates, vote counting",
+    "supreme court ruling on government policy",
+    "minister appointed or resigns, political party dispute",
+    "government scheme, local administration, hospitals, schools and railway services"
+   ]
+  ],
+  [
+   "business",
+   "Business and economy",
+   [
+    "stock markets, shares and investors",
+    "inflation, interest rates, jobs and economic growth",
+    "company profits, merger, chief executive",
+    "trade tariffs, imports, exports and oil prices"
+   ]
+  ],
+  [
+   "technology",
+   "Technology",
+   [
+    "artificial intelligence company launches a new model",
+    "smartphones, software, apps and social media platforms",
+    "cyberattack and data breach of computer systems",
+    "semiconductor chips and tech companies"
+   ]
+  ],
+  [
+   "science",
+   "Science, health and climate",
+   [
+    "scientists discover in a new study",
+    "disease outbreak, vaccines and public health",
+    "space telescope and NASA mission",
+    "climate change, record temperatures and the environment"
+   ]
+  ],
+  [
+   "disaster",
+   "Disasters and accidents",
+   [
+    "earthquake, flood, avalanche or storm kills people, rescuers search",
+    "plane, train or bus crash kills passengers",
+    "building collapse or fire leaves many dead and injured",
+    "severe weather warning and evacuation"
+   ]
+  ],
+  [
+   "crime",
+   "Crime and courts",
+   [
+    "police arrest a suspect over a murder",
+    "man sentenced to prison for fraud",
+    "shooting, stabbing, police investigate death",
+    "court trial of an accused killer"
+   ]
+  ],
+  [
+   "sport",
+   "Sport",
+   [
+    "football club signs player, match result and manager",
+    "cricket test match, batter scores century",
+    "NFL, NBA and college basketball game",
+    "tennis, Olympics, Formula 1 championship"
+   ]
+  ],
+  [
+   "culture",
+   "Culture and lifestyle",
+   [
+    "actor, film, music and celebrity news",
+    "travel, food, fashion and lifestyle advice",
+    "new year celebrations and fireworks",
+    "quirky human interest story about a hobby or pet"
+   ]
+  ]
+ ],
+ "sections": [
+  "sport",
+  "culture",
+  "technology",
+  "science",
+  "business",
+  "politics"
+ ],
+ "section_trust": {
+  "sport": 0.6,
+  "culture": 0.6,
+  "technology": 0.35,
+  "science": 0.35,
+  "politics": 0.35,
+  "business": 0.2
+ },
+ "units": {
+  "zero": 0,
+  "one": 1,
+  "two": 2,
+  "three": 3,
+  "four": 4,
+  "five": 5,
+  "six": 6,
+  "seven": 7,
+  "eight": 8,
+  "nine": 9,
+  "ten": 10,
+  "eleven": 11,
+  "twelve": 12,
+  "thirteen": 13,
+  "fourteen": 14,
+  "fifteen": 15,
+  "sixteen": 16,
+  "seventeen": 17,
+  "eighteen": 18,
+  "nineteen": 19,
+  "twenty": 20
+ },
+ "vague": {
+  "dozens": 24,
+  "scores": 40,
+  "hundreds": 200,
+  "thousands": 2000
+ },
+ "weights": {
+  "severity": 0.28,
+  "scope": 0.22,
+  "coverage": 0.25,
+  "novelty": 0.08,
+  "persistence": 0.09,
+  "cascading": 0.08,
+  "pickup": 0.11
+ },
+ "names": [
+  [
+   "severity",
+   "Severity"
+  ],
+  [
+   "scope",
+   "Reach"
+  ],
+  [
+   "coverage",
+   "Coverage"
+  ],
+  [
+   "novelty",
+   "Rarity"
+  ],
+  [
+   "persistence",
+   "Lasting effect"
+  ],
+  [
+   "cascading",
+   "Knock-on effects"
+  ],
+  [
+   "pickup",
+   "Newsroom interest"
+  ]
+ ],
+ "topic_factor": {
+  "sport": 0.45,
+  "culture": 0.5,
+  "crime": 0.85
+ },
+ "field_topics": [
+  "sport",
+  "culture",
+  "technology",
+  "science",
+  "business"
+ ],
+ "field_weights": {
+  "coverage": 0.24,
+  "reach": 0.12,
+  "stakes": 0.24,
+  "substance": 0.12,
+  "rarity": 0.08,
+  "pickup": 0.2
+ },
+ "field_names": [
+  [
+   "coverage",
+   "Coverage"
+  ],
+  [
+   "reach",
+   "Reach"
+  ],
+  [
+   "stakes",
+   "What is at stake"
+  ],
+  [
+   "substance",
+   "Something happened"
+  ],
+  [
+   "rarity",
+   "Rarity"
+  ],
+  [
+   "pickup",
+   "Newsroom interest"
+  ]
+ ],
+ "stop_words": [
+  "a",
+  "about",
+  "above",
+  "across",
+  "after",
+  "afterwards",
+  "again",
+  "against",
+  "all",
+  "almost",
+  "alone",
+  "along",
+  "already",
+  "also",
+  "although",
+  "always",
+  "am",
+  "among",
+  "amongst",
+  "amoungst",
+  "amount",
+  "an",
+  "and",
+  "another",
+  "any",
+  "anyhow",
+  "anyone",
+  "anything",
+  "anyway",
+  "anywhere",
+  "are",
+  "around",
+  "as",
+  "at",
+  "back",
+  "be",
+  "became",
+  "because",
+  "become",
+  "becomes",
+  "becoming",
+  "been",
+  "before",
+  "beforehand",
+  "behind",
+  "being",
+  "below",
+  "beside",
+  "besides",
+  "between",
+  "beyond",
+  "bill",
+  "both",
+  "bottom",
+  "but",
+  "by",
+  "call",
+  "can",
+  "cannot",
+  "cant",
+  "co",
+  "con",
+  "could",
+  "couldnt",
+  "cry",
+  "de",
+  "describe",
+  "detail",
+  "do",
+  "done",
+  "down",
+  "due",
+  "during",
+  "each",
+  "eg",
+  "eight",
+  "either",
+  "eleven",
+  "else",
+  "elsewhere",
+  "empty",
+  "enough",
+  "etc",
+  "even",
+  "ever",
+  "every",
+  "everyone",
+  "everything",
+  "everywhere",
+  "except",
+  "few",
+  "fifteen",
+  "fifty",
+  "fill",
+  "find",
+  "fire",
+  "first",
+  "five",
+  "for",
+  "former",
+  "formerly",
+  "forty",
+  "found",
+  "four",
+  "from",
+  "front",
+  "full",
+  "further",
+  "get",
+  "give",
+  "go",
+  "had",
+  "has",
+  "hasnt",
+  "have",
+  "he",
+  "hence",
+  "her",
+  "here",
+  "hereafter",
+  "hereby",
+  "herein",
+  "hereupon",
+  "hers",
+  "herself",
+  "him",
+  "himself",
+  "his",
+  "how",
+  "however",
+  "hundred",
+  "i",
+  "ie",
+  "if",
+  "in",
+  "inc",
+  "indeed",
+  "interest",
+  "into",
+  "is",
+  "it",
+  "its",
+  "itself",
+  "keep",
+  "last",
+  "latter",
+  "latterly",
+  "least",
+  "less",
+  "ltd",
+  "made",
+  "many",
+  "may",
+  "me",
+  "meanwhile",
+  "might",
+  "mill",
+  "mine",
+  "more",
+  "moreover",
+  "most",
+  "mostly",
+  "move",
+  "much",
+  "must",
+  "my",
+  "myself",
+  "name",
+  "namely",
+  "neither",
+  "never",
+  "nevertheless",
+  "next",
+  "nine",
+  "no",
+  "nobody",
+  "none",
+  "noone",
+  "nor",
+  "not",
+  "nothing",
+  "now",
+  "nowhere",
+  "of",
+  "off",
+  "often",
+  "on",
+  "once",
+  "one",
+  "only",
+  "onto",
+  "or",
+  "other",
+  "others",
+  "otherwise",
+  "our",
+  "ours",
+  "ourselves",
+  "out",
+  "over",
+  "own",
+  "part",
+  "per",
+  "perhaps",
+  "please",
+  "put",
+  "rather",
+  "re",
+  "same",
+  "see",
+  "seem",
+  "seemed",
+  "seeming",
+  "seems",
+  "serious",
+  "several",
+  "she",
+  "should",
+  "show",
+  "side",
+  "since",
+  "sincere",
+  "six",
+  "sixty",
+  "so",
+  "some",
+  "somehow",
+  "someone",
+  "something",
+  "sometime",
+  "sometimes",
+  "somewhere",
+  "still",
+  "such",
+  "system",
+  "take",
+  "ten",
+  "than",
+  "that",
+  "the",
+  "their",
+  "them",
+  "themselves",
+  "then",
+  "thence",
+  "there",
+  "thereafter",
+  "thereby",
+  "therefore",
+  "therein",
+  "thereupon",
+  "these",
+  "they",
+  "thick",
+  "thin",
+  "third",
+  "this",
+  "those",
+  "though",
+  "three",
+  "through",
+  "throughout",
+  "thru",
+  "thus",
+  "to",
+  "together",
+  "too",
+  "top",
+  "toward",
+  "towards",
+  "twelve",
+  "twenty",
+  "two",
+  "un",
+  "under",
+  "until",
+  "up",
+  "upon",
+  "us",
+  "very",
+  "via",
+  "was",
+  "we",
+  "well",
+  "were",
+  "what",
+  "whatever",
+  "when",
+  "whence",
+  "whenever",
+  "where",
+  "whereafter",
+  "whereas",
+  "whereby",
+  "wherein",
+  "whereupon",
+  "wherever",
+  "whether",
+  "which",
+  "while",
+  "whither",
+  "who",
+  "whoever",
+  "whole",
+  "whom",
+  "whose",
+  "why",
+  "will",
+  "with",
+  "within",
+  "without",
+  "would",
+  "yet",
+  "you",
+  "your",
+  "yours",
+  "yourself",
+  "yourselves"
+ ],
+ "languages": {
+  "es": "Spanish",
+  "ar": "Arabic",
+  "fr": "French"
+ },
+ "arabic_names": [
+  [
+   "(?<!\\w)([ولب]?)(?:نتنياهو)(?!\\w)",
+   "Netanyahu"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:بوتين)(?!\\w)",
+   "Putin"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:زيلينسكي)(?!\\w)",
+   "Zelensky"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:ماكرون)(?!\\w)",
+   "Macron"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:ستارمر)(?!\\w)",
+   "Starmer"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:ميلوني)(?!\\w)",
+   "Meloni"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:خامنئي)(?!\\w)",
+   "Khamenei"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:بزشكيان)(?!\\w)",
+   "Pezeshkian"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:عراقجي)(?!\\w)",
+   "Araghchi"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:أردوغان|إردوغان)(?!\\w)",
+   "Erdogan"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:مورينيو)(?!\\w)",
+   "Mourinho"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:رونالدو)(?!\\w)",
+   "Ronaldo"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:مبابي)(?!\\w)",
+   "Mbappe"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:آيفون)(?!\\w)",
+   "iPhone"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:إنفيديا)(?!\\w)",
+   "Nvidia"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:الفاشر)(?!\\w)",
+   "El-Fasher"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:الحوثيون|الحوثيين|الحوثي)(?!\\w)",
+   "Houthis"
+  ],
+  [
+   "(?<!\\w)([ولب]?)(?:بشار الأسد|الأسد)(?!\\w)",
+   "Assad"
+  ]
+ ],
+ "foreign_places": [
+  [
+   "United States",
+   "(?i)ee\\.? ?uu|estados unidos|états[- ]unis|etats[- ]unis|u\\.?s\\.?a?|estadounid|americ|améric|washington|trump|california|florida|texas|nueva york|new york|أمريك|أميرك|الولايات المتحدة|واشنطن|ترامب|ترمب|نيويورك|كاليفورنيا|الأبيض"
+  ],
+  [
+   "Cuba",
+   "(?i)cub|haban|havane|كوب|هافانا"
+  ],
+  [
+   "Iran",
+   "(?i)ir[aá]n|teher|téhér|إيران|ايران|طهران"
+  ],
+  [
+   "Israel",
+   "(?i)israel|israël|netanyahu|jerusal|jérusal|إسرائيل|اسرائيل|نتنياهو|القدس"
+  ],
+  [
+   "Palestinian territories",
+   "(?i)palestin|gaza|ham[aá]s|cisjord|فلسطين|غزة|حماس|الضفة"
+  ],
+  [
+   "Lebanon",
+   "(?i)l[ií]ban|beir|beyrouth|hezbol|لبنان|بيروت|حزب الله"
+  ],
+  [
+   "Syria",
+   "(?i)siri|syri|damas|سوري|دمشق"
+  ],
+  [
+   "Iraq",
+   "(?i)ira[kq]|bagd|عراق|بغداد"
+  ],
+  [
+   "Yemen",
+   "(?i)y[eé]men|hut[ií]|houthi|يمن|حوثي|صنعاء"
+  ],
+  [
+   "Saudi Arabia",
+   "(?i)saud|arabie|riad|riyad|سعودي|الرياض"
+  ],
+  [
+   "Egypt",
+   "(?i)egip|égypt|cair|مصر|القاهرة"
+  ],
+  [
+   "Russia",
+   "(?i)rus|mosc|krem|putin|poutin|روس|موسكو|بوتين|الكرملين"
+  ],
+  [
+   "Ukraine",
+   "(?i)u[ck]ra[nï]|kiev|kyiv|zelensk|أوكران|اوكران|كييف|زيلينسكي"
+  ],
+  [
+   "China",
+   "(?i)chin|pek[ií]n|beijing|صين|بكين"
+  ],
+  [
+   "India",
+   "(?i)indi|inde|delhi|cachemir|هند|دلهي|كشمير"
+  ],
+  [
+   "Pakistan",
+   "(?i)pa[kq]u?ist|باكستان"
+  ],
+  [
+   "Afghanistan",
+   "(?i)afgan|afghan|talib|أفغان|طالبان"
+  ],
+  [
+   "Turkey",
+   "(?i)turqu|erdog|ankar|estamb|istanb|ترك|أنقرة|إسطنبول|أردوغان"
+  ],
+  [
+   "France",
+   "(?i)franc|franç|par[ií]s|macron|فرنس|باريس|ماكرون|سان جيرمان"
+  ],
+  [
+   "Germany",
+   "(?i)aleman|allemag|berl[ií]n|ألمان|برلين"
+  ],
+  [
+   "United Kingdom",
+   "(?i)reino unido|brit[áa]n|ingl[ae]|angla|anglet|royaume|londr|escoc|بريطان|لندن|إنجل"
+  ],
+  [
+   "Spain",
+   "(?i)españ|espagn|madr|barcelon|إسبان|مدريد|برشلون"
+  ],
+  [
+   "Italy",
+   "(?i)ital|rom[ae]\\b|إيطال|روما"
+  ],
+  [
+   "Mexico",
+   "(?i)m[eé][xj]i[cq]|مكسيك"
+  ],
+  [
+   "Venezuela",
+   "(?i)v[eé]n[eé]z|maduro|carac|فنزويل|مادورو"
+  ],
+  [
+   "Colombia",
+   "(?i)colomb|bogot|كولومب"
+  ],
+  [
+   "Argentina",
+   "(?i)argent|milei|buenos aires|أرجنت"
+  ],
+  [
+   "Chile",
+   "(?i)chile|chili|santiago|تشيل"
+  ],
+  [
+   "Peru",
+   "(?i)per[uú]|pérou|lima|بيرو"
+  ],
+  [
+   "Brazil",
+   "(?i)br[aeé][sz]il|brés|lula|sao paulo|são paulo|برازيل"
+  ],
+  [
+   "Ecuador",
+   "(?i)ecuat|ecuad|équat|الإكوادور"
+  ],
+  [
+   "South Africa",
+   "(?i)sud[aá]fr|afrique du sud|جنوب أفريقيا|جنوب إفريقيا"
+  ],
+  [
+   "Sudan",
+   "(?i)sud[aá]n|soudan|jartum|khart|darf|سودان|الخرطوم|دارفور|الفاشر"
+  ],
+  [
+   "Ethiopia",
+   "(?i)etiop|éthiop|إثيوب|اثيوب"
+  ],
+  [
+   "Somalia",
+   "(?i)somal|صومال"
+  ],
+  [
+   "DR Congo",
+   "(?i)congo|rdc|kinsh|كونغو"
+  ],
+  [
+   "Senegal",
+   "(?i)s[eé]n[eé]gal|dakar|سنغال"
+  ],
+  [
+   "Mali",
+   "(?i)mali|bamako|مالي"
+  ],
+  [
+   "Nigeria",
+   "(?i)nig[eé]ri|نيجيري"
+  ],
+  [
+   "Morocco",
+   "(?i)marr?[ou]|maroc|مغرب"
+  ],
+  [
+   "Algeria",
+   "(?i)arg[eé]l|alg[eé]r|جزائر"
+  ],
+  [
+   "Tunisia",
+   "(?i)t[uú]n[ei]|تونس"
+  ],
+  [
+   "Libya",
+   "(?i)lib[iy]|ليبي|طرابلس"
+  ],
+  [
+   "Japan",
+   "(?i)jap[oó]n|tok|يابان|طوكيو"
+  ],
+  [
+   "South Korea",
+   "(?i)core|coré|seúl|séoul|كوري|سيول"
+  ],
+  [
+   "North Korea",
+   "(?i)core|coré|kim|كوري|كيم"
+  ],
+  [
+   "Australia",
+   "(?i)austral|أسترال|سيدني"
+  ],
+  [
+   "Ivory Coast",
+   "(?i)ivoir|marfil|abidjan|ساحل العاج|كوت ديفوار"
+  ],
+  [
+   "Switzerland",
+   "(?i)sui[sz]|سويسر"
+  ],
+  [
+   "Netherlands",
+   "(?i)pa[ií]ses bajos|holand|pays-bas|holland|néerl|هولند"
+  ],
+  [
+   "Hungary",
+   "(?i)h[uo]ngr|المجر"
+  ],
+  [
+   "Greece",
+   "(?i)grec|grèc|grieg|يونان"
+  ],
+  [
+   "Sweden",
+   "(?i)suec|suèd|suéd|السويد"
+  ],
+  [
+   "Norway",
+   "(?i)norue|norv|النرويج"
+  ],
+  [
+   "Denmark",
+   "(?i)dinam|danem|dano|الدنمارك"
+  ],
+  [
+   "Greenland",
+   "(?i)groenl|nuuk|غرينلاند|جرينلاند"
+  ],
+  [
+   "Czechia",
+   "(?i)chec|tch[eè]|التشيك"
+  ],
+  [
+   "Thailand",
+   "(?i)tail|thaï|تايلاند"
+  ],
+  [
+   "Philippines",
+   "(?i)filip|phili|الفلبين"
+  ],
+  [
+   "Myanmar",
+   "(?i)birman|myan|ميانمار"
+  ],
+  [
+   "New Zealand",
+   "(?i)nueva zel|nouvelle[- ]zél|neoz|نيوزيلند"
+  ],
+  [
+   "Qatar",
+   "(?i)[qc]at[aá]r|doha|قطر|الدوحة"
+  ],
+  [
+   "United Arab Emirates",
+   "(?i)[eé]mirat|dub[aá]|uae|eau\\b|الإمارات|دبي"
+  ],
+  [
+   "Kuwait",
+   "(?i)k[uo][wv]|koweï|الكويت"
+  ],
+  [
+   "Chad",
+   "(?i)cha[dt]|tchad|تشاد"
+  ],
+  [
+   "Cameroon",
+   "(?i)cam[eé]r|الكاميرون"
+  ],
+  [
+   "Central African Republic",
+   "(?i)centr[eoa]|bangui|أفريقيا الوسطى"
+  ],
+  [
+   "Dominican Republic",
+   "(?i)dominic|الدومينيك"
+  ],
+  [
+   "El Salvador",
+   "(?i)salvad|bukele|السلفادور"
+  ],
+  [
+   "Republic of the Congo",
+   "(?i)congo|brazza|كونغو"
+  ],
+  [
+   "Equatorial Guinea",
+   "(?i)guin"
+  ],
+  [
+   "Papua New Guinea",
+   "(?i)pap[uú]"
+  ],
+  [
+   "Cyprus",
+   "(?i)chipr|chypr|nicosi|قبرص"
+  ],
+  [
+   "Belize",
+   "(?i)bel[ií][cz]|بليز"
+  ],
+  [
+   "Suriname",
+   "(?i)surinam|سورينام"
+  ],
+  [
+   "Puerto Rico",
+   "(?i)puerto ric|puertorr|porto[- ]?ric|بورتوريكو|بورتو ريكو"
+  ],
+  [
+   "Brunei",
+   "(?i)brun[eé]i|بروناي"
+  ],
+  [
+   "Timor-Leste",
+   "(?i)timor|تيمور"
+  ],
+  [
+   "Solomon Islands",
+   "(?i)salom[oó]n|سليمان"
+  ],
+  [
+   "New Caledonia",
+   "(?i)caledoni|calédoni|kanak|كاليدونيا"
+  ],
+  [
+   "Cape Verde",
+   "(?i)cabo verde|cap[- ]vert|الرأس الأخضر"
+  ],
+  [
+   "Vatican City",
+   "(?i)vatican|santa sede|saint[- ]si[eè]ge|فاتيكان"
+  ],
+  [
+   "San Marino",
+   "(?i)san marin|saint[- ]marin|سان مارينو"
+  ],
+  [
+   "Sao Tome and Principe",
+   "(?i)tom[eé]|ساو تومي"
+  ],
+  [
+   "Grenada",
+   "(?i)gr[ae]nad|غرينادا"
+  ],
+  [
+   "Saint Lucia",
+   "(?i)luc[ií]|لوسيا"
+  ],
+  [
+   "Saint Vincent and the Grenadines",
+   "(?i)vicente|vincent|سانت فنسنت"
+  ],
+  [
+   "Saint Kitts and Nevis",
+   "(?i)crist[oó]bal|christophe|kitts|كيتس"
+  ],
+  [
+   "Mauritius",
+   "(?i)mauric|موريشيوس"
+  ],
+  [
+   "Falkland Islands",
+   "(?i)malvin|malouin|falkland|فوكلاند|مالفيناس"
+  ],
+  [
+   "Western Sahara",
+   "(?i)sahara|saharau|sahraoui|polisario|الصحراء|البوليساريو"
+  ],
+  [
+   "Antarctica",
+   "(?i)ant[aá]rt|antarct|القطب الجنوبي|أنتاركتيكا"
+  ]
+ ],
+ "specific_kinds": [
+  [
+   "ebola",
+   "(?i)[eé]bola|إيبولا"
+  ],
+  [
+   "cholera",
+   "(?i)cholera|c[oó]lera\\b|choléra|كوليرا"
+  ],
+  [
+   "measles",
+   "(?i)measles|sarampi[oó]n|rougeole|حصبة"
+  ],
+  [
+   "mpox",
+   "(?i)mpox|monkeypox|viruela"
+  ],
+  [
+   "marburg",
+   "(?i)marburg"
+  ],
+  [
+   "polio",
+   "(?i)\\bpolio"
+  ],
+  [
+   "influenza",
+   "(?i)influenza|\\bflu\\b|h1n1|h5n1|\\bgripe\\b|\\bgrippe|إنفلونزا"
+  ],
+  [
+   "dengue",
+   "(?i)dengue"
+  ],
+  [
+   "meningitis",
+   "(?i)m[eé]ningiti"
+  ],
+  [
+   "beheading",
+   "(?i)behead|decapit|décapit|قطع رؤوس|ذبح"
+  ],
+  [
+   "coup",
+   "(?i)\\bcoup\\b(?! d[e’\\'](?!\\W?[eé]tat))|golpe de estado|putsch|انقلاب"
+  ],
+  [
+   "stampede",
+   "(?i)stampede|crowd crush|crushed to death|estampida|avalancha humana|bousculade|تدافع"
+  ],
+  [
+   "avalanche",
+   "(?i)avalanche|avalancha|انهيار ثلجي"
+  ],
+  [
+   "landslide",
+   "(?i)landslide|mudslide|deslizamiento|deslave|glissement de terrain|انهيار أرضي"
+  ],
+  [
+   "earthquake",
+   "(?i)earthquake|\\bquake|terremoto|\\bsismo|s[eé]isme|زلزال"
+  ],
+  [
+   "famine",
+   "(?i)famine|starvation|hambruna|مجاعة"
+  ],
+  [
+   "abduction",
+   "(?i)abduct|kidnap|secuestr|enlèvement|enlevé|خطف|اختطاف"
+  ],
+  [
+   "mass grave",
+   "(?i)mass grave|fosa com[uú]n|charnier|مقبرة جماعية"
+  ]
+ ],
+ "common_kinds": [
+  [
+   "flood",
+   "(?i)flood|inundaci|inondation|فيضان|سيول"
+  ],
+  [
+   "storm",
+   "(?i)cyclone|hurricane|typhoon|\\bstorm|cicl[oó]n|hurac[aá]n|tif[oó]n|tormenta|tempête|ouragan|إعصار|عاصفة"
+  ],
+  [
+   "fire",
+   "(?i)\\bfires?\\b|blaze|wildfire|incendi|حريق"
+  ],
+  [
+   "explosion",
+   "(?i)\\bblasts?\\b|explo[ds]|explosi|انفجار"
+  ],
+  [
+   "crash",
+   "(?i)crash|collision|collid|derail|capsiz|shipwreck|boat sinks|ferry|accident|naufrag|descarril|déraill|حادث|غرق"
+  ],
+  [
+   "collapse",
+   "(?i)collaps|derrumb|effondr|انهيار"
+  ],
+  [
+   "attack",
+   "(?i)attack|air ?strike|\\bstrikes?\\b|missile|drone|shelling|bomb|gunmen|militant|\\braids?\\b|ambush|massacre|clash|shooting|ataque|bombarde|tiroteo|masacre|attaque|frappe|fusillade|هجوم|غارة|غارات|قصف|مجزرة|صاروخ"
+  ],
+  [
+   "outbreak",
+   "(?i)outbreak|epidemic|brote|epidemia|épidémie|تفشي|وباء"
+  ],
+  [
+   "displacement",
+   "(?i)displaced|\\bflee|\\bfled\\b|desplazad|déplacés|نزوح|نازح"
+  ],
+  [
+   "deaths",
+   "(?i)\\bkill(?:s|ed|ing)?\\b|\\bdead\\b|\\bdies?\\b|\\bdied\\b|death toll|\\bdeaths\\b|muertos|mueren|fallecid|\\bmorts?\\b|tués|مقتل|قتيل|قتلى|وفاة"
+  ]
+ ],
+ "not_a_name": [
+  "April",
+  "Army",
+  "Attack",
+  "Attacks",
+  "August",
+  "Behead",
+  "Bring",
+  "Campaign",
+  "Candidate",
+  "Capital",
+  "Cases",
+  "Catholics",
+  "Central",
+  "Christians",
+  "Christmas",
+  "Dead",
+  "Death",
+  "Deaths",
+  "December",
+  "Democratic",
+  "East",
+  "Eastern",
+  "Fear",
+  "February",
+  "Friday",
+  "Government",
+  "Governorship",
+  "Headline",
+  "Health",
+  "Home",
+  "Islamic",
+  "January",
+  "July",
+  "June",
+  "Killed",
+  "Least",
+  "March",
+  "Militants",
+  "Minister",
+  "Monday",
+  "Muslims",
+  "News",
+  "North",
+  "Northern",
+  "November",
+  "October",
+  "Officials",
+  "Outbreak",
+  "People",
+  "Police",
+  "President",
+  "Republic",
+  "Resolve",
+  "Saturday",
+  "September",
+  "South",
+  "Southern",
+  "Stampede",
+  "State",
+  "States",
+  "Stirring",
+  "Sunday",
+  "Suspends",
+  "Thursday",
+  "Tuesday",
+  "United",
+  "Wednesday",
+  "West",
+  "Western",
+  "World",
+  "Year"
+ ]
+}

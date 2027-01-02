@@ -1,5 +1,5 @@
 /** Ties it together: which screen is open, what it shows, and when the news is fetched again. */
-import { fetchDigest, server, setServer } from "./api.js";
+import { fetchDigest, onPhone, server, setServer, tryAgainNow } from "./api.js";
 import { showBriefing, wireBriefing } from "./briefing.js";
 import { row, storyItem } from "./cards.js";
 import { whatChanged } from "./changes.js";
@@ -294,11 +294,11 @@ function starting(title, text, ...actions) {
   say(title, text, ...actions);
 }
 
-/** On a phone that has never reached a server, the first thing to do is to say where it is. */
+/** An app that cannot rank the news itself, or never reached its server, has to be told where one is. */
 function askForServer() {
   const input = el("input", { value: server(), inputMode: "url", autocapitalize: "none", spellcheck: false, autocomplete: "off", "aria-label": "Server address", placeholder: "192.168.1.5:8000" });
   const note = el("p", { className: "hint", role: "status" });
-  starting("Connect to your news", "This app shows the news of a NewsMetric server. Start one on your computer, then enter its address.",
+  starting("Connect to your news", "The news comes from a NewsMetric server here. Start one on your computer, then enter its address.",
     el("form", { className: "add", onsubmit: async (event) => {
       event.preventDefault();
       input.blur();
@@ -313,8 +313,10 @@ async function load() {
   clearTimeout(timer);
   let wait = 5 * 60_000;
   let fine = false;
+  document.documentElement.classList.toggle("alone", onPhone());
   try {
-    const { digest, collecting, offline } = await fetchDigest();
+    const { digest, collecting, offline, ranking } = await fetchDigest();
+    ranking?.then(load);
     if (collecting) {
       if (!state.digest) starting("Collecting today’s news", "The first ranking takes about a minute. This page will update by itself.");
       wait = 3000;
@@ -332,13 +334,15 @@ async function load() {
       } else if (turned && (screen === "today" || screen === "for-you")) drawStrip(state.ranked.slice(0, shown));
       if (screen === "settings") drawStatus();
     }
-  } catch {
+  } catch (error) {
+    const asking = native && (!onPhone() || error.code === "UNAVAILABLE"); // a few old phones cannot run the engine
     if (!state.digest) {
-      if (native) askForServer();
-      else starting("The news could not be loaded", "Check your connection, then try again.", button("Try again", load));
+      if (asking) askForServer();
+      else starting("The news could not be loaded", "Check your connection, then try again.", button("Try again", () => { tryAgainNow(); load(); }));
     }
-    wait = native && !state.digest ? 24 * 3600_000 : 30_000; // do not wipe an address while it is being typed
+    wait = asking && !state.digest ? 24 * 3600_000 : 30_000; // do not wipe an address while it is being typed
   }
+  clearTimeout(timer); // of a load that overlapped with this one
   timer = setTimeout(load, wait);
   return fine;
 }

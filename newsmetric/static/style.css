@@ -15,7 +15,7 @@
 :root[data-mode=light] { color-scheme: light; --page: #efebf6; --raised: #fcfaff; --lifted: #e0d8ec; --line: #c9bdd9; --ink: #25102f; --soft: #625070; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-[hidden] { display: none !important; }
+[hidden], .alone .needs-server { display: none !important; }
 html { scrollbar-color: var(--line) transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--page); }
 html:has(dialog[open]) { overflow: hidden; }
 body { margin: 0; min-height: 100svh; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }

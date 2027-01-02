@@ -1,0 +1,49 @@
+[package]
+name = "newsmetric"
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Ranks the day's news events by how much they matter, and shows why: a website, a command line, and the engine of the phone apps"
+publish = false
+
+[lib]
+name = "newsmetric_engine"
+
+[[bin]]
+name = "newsmetric"
+path = "src/main.rs"
+
+[dependencies]
+ahash = "0.8"
+encoding_rs = "0.8"
+fancy-regex = "0.22"
+flate2 = "1"
+half = "2"
+html-escape = "0.3"
+icu_normalizer = "2"
+kodama = "0.3"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-rustls"] }
+quick-xml = "0.43"
+rayon = "1"
+regex = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tokenizers = { version = "1", default-features = false, features = ["convert", "normalizers", "parallelism", "unigram", "wordpiece"] }
+ureq = "3"
+
+# The website and the command line. A phone has pages of its own.
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+include_dir = "0.7"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

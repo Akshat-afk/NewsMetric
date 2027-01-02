@@ -1,7 +1,7 @@
 /** What a phone can do that a web page cannot. Every function also works, or quietly does nothing, in a browser. */
 const bridge = globalThis.Capacitor;
 export const native = bridge?.isNativePlatform?.() ?? false;
-const call = (plugin, method, options = {}) => bridge.nativePromise(plugin, method, options);
+export const call = (plugin, method, options = {}) => bridge.nativePromise(plugin, method, options);
 
 /** A light tick under the finger when something was chosen. */
 export function tick(style = "LIGHT") {

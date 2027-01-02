@@ -1,5 +1,5 @@
 /** Settings: appearance, what was learned, where the news comes from. */
-import { server, setServer } from "./api.js";
+import { onPhone, server, setServer } from "./api.js";
 import { $, el } from "./dom.js";
 import { native, tick } from "./native.js";
 import { describe } from "./personal.js";
@@ -60,7 +60,8 @@ export function drawSettings() {
   drawLearned();
   $("switches").replaceChildren(
     toggle("learn", "Learn from what I open", "Shapes only your own page, on this device."),
-    toggle("share", "Help improve the ranking", "Sends only “this story was opened, the one above it was not”. No name, no id, no history."));
+    toggle("share", "Help improve the ranking", onPhone() ? "Counts only “this story was opened, the one above it was not”. It stays on this phone."
+      : "Sends only “this story was opened, the one above it was not”. No name, no id, no history."));
   drawInstall();
   $("server-box").hidden = !native;
   $("server").value = server();
@@ -76,7 +77,10 @@ export function wireSettings(load) {
     $("server").blur();
     if (setServer($("server").value) === null) { $("server-status").textContent = "That is not an address. Try something like 192.168.1.5:8000."; return; }
     $("server").value = server();
-    $("server-status").textContent = "Connecting";
-    $("server-status").textContent = await reload() ? "Connected." : "No answer from this address. Check that the server is running and that the phone is on the same network.";
+    $("server-status").textContent = onPhone() ? "Collecting the news" : "Connecting";
+    const fine = await reload();
+    $("server-status").textContent = onPhone() ? (fine ? "This phone now ranks the news itself." : "The news could not be collected. Check your connection.")
+      : fine ? "Connected." : "No answer from this address. Check that the server is running and that the phone is on the same network.";
+    drawSettings();
   });
 }

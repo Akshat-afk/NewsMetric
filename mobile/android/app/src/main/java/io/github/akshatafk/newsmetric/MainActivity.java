@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PagePlugin.class);
+        registerPlugin(EnginePlugin.class);
         super.onCreate(savedInstanceState);
         // No white flash between the launch screen and the first page.
         getBridge().getWebView().setBackgroundColor(ContextCompat.getColor(this, R.color.page));

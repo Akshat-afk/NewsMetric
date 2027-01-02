@@ -145,9 +145,9 @@
       <div id="switches"></div>
     </section>
     <section id="server-box" hidden>
-      <h2>Your NewsMetric server</h2>
-      <p>The app gets its news from this address.</p>
-      <form class="add" id="server-form"><input id="server" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Server address" placeholder="192.168.1.5:8000"><button class="button">Connect</button></form>
+      <h2>Where the news comes from</h2>
+      <p>Leave this empty and your phone reads the outlets and ranks the news itself. Or enter the address of a NewsMetric server.</p>
+      <form class="add" id="server-form"><input id="server" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Server address" placeholder="192.168.1.5:8000"><button class="button">Use this</button></form>
       <p class="hint" id="server-status" role="status"></p>
     </section>
     <section id="install-box" hidden>
@@ -171,7 +171,7 @@
       <p id="track-now"></p>
       <ol class="attempts" id="track"></ol>
     </section>
-    <section aria-labelledby="h-exam">
+    <section class="needs-server" aria-labelledby="h-exam">
       <h2 id="h-exam">Do we have what Wikipedia’s editors list?</h2>
       <p id="exam-now"></p>
       <ol class="attempts" id="exam"></ol>
@@ -198,7 +198,7 @@
       <dt>Newsroom interest</dt><dd>Is it the kind of story that newsrooms in other regions pick up? The app learns this by itself.</dd>
     </dl>
     <p data-needs-proof hidden>“Under-reported” lists events with at least 10 deaths, or a coup, famine, epidemic or mass abduction, of which we found fewer than six separate reports. We look through 14 days of our own headlines and of the GDELT list of news sites worldwide. If we cannot check all of that, we say nothing.</p>
-    <p>Headlines in Spanish, French and Arabic are translated on our own computer. A translation that changes a number, names a new country or looks unsure is thrown away.</p>
+    <p class="needs-server">Headlines in Spanish, French and Arabic are translated on our own computer. A translation that changes a number, names a new country or looks unsure is thrown away.</p>
     <p>Sport and culture count for about half in the world ranking, because popular is not the same as important. In “For you”, every topic is judged on its own scale instead. The ranking makes mistakes. Use the buttons in a story to say when it does.</p>
     <h2>The globe</h2>
     <p>Each of the top ten stories is a beam of light standing in the first country it names. The taller and hotter the beam, the higher the score. Coloured countries are in today’s news. Pinch, tap twice or use the plus button to come closer, until the smallest countries are easy to tap. The lit side of the planet is where the sun is up right now. Country shapes are from Natural Earth.</p>
